@@ -58,7 +58,7 @@ This project is **completely free with no copyright — for everyone**. If it be
 - **أي حدث** من أي متفاعل (تعليق/هدية/لايك/متابعة/مشاركة/دخول) يُدخل **صورته** في المجرة ويرفع رصيده الشخصي
 - النقاط الشخصية: تعليق **٥** (بتهدئة ٢٠ ثانية ضد التكرار)، متابعة **٨**، مشاركة **١٠**، لايك **نقطة كل ٥**، وهدية **ألماساتها ×٢**
 - **لا قائمة ولا صناديق بعد الآن**: الترتيب كله داخل المجرة — صورتك تتسلق بمدارك كلما تفاعلتَ أكثر، والثلاثة الأوائل تُعرض أسماؤهم **فوق صورهم** بحلقات ذهبية/فضية/برونزية، والأول 👑 في المنتصف الأكبر الأوضح
-- **مجرة صور واحدة** يمين الشاشة بصور أكبر (حتى ٢٤ متفاعلًا) بحركات هندسية متجددة في مكانها: مدار متنفس، حلقة، شبكة معينة، نجمة خماسية، أذرع حلزونية
+- **مجرة صور واحدة** يمين الشاشة بصور أكبر (حتى ٢٤ متفاعلًا) بتشكيلات هندسية متجددة في مكانها: مدار متنفس، حلقة، شبكة معينة، نجمة خماسية، أذرع حلزونية، و**أعلام تُصنع بالصور الملوّنة** (فلسطين ومصر) و**الربعة الإسلامية** — بتباعد مريح بين الصور
 - المجرة لا تنزل للأسفل أبدًا: تبقى يمينًا في مكانها وتتنوع تشكيلاتها الهندسية فقط، مع نبضة فورية لصورة كل متفاعل عند حدثه
 - صندوق الأرورا يردّ بذكاء على التحيات والصلاة على النبي **بنفس لغة التعليق** عربي/إنجليزي وبصيغ متعددة
 
@@ -120,7 +120,7 @@ The **web control panel** (`/control`) shows bridge/TikTok status, remote-contro
 - **Any event** from any viewer (comment/gift/like/follow/share/join) puts **their photo** into the galaxy and raises their personal score
 - Personal points: comment **5** (20s anti-spam cooldown), follow **8**, share **10**, likes **1 per 5**, gifts **diamonds ×2**
 - **No list and no boxes anymore**: the ranking lives inside the galaxy — your photo climbs its orbit as you interact more, and the **top 3 show their names above their photos** with gold/silver/bronze rings, the leader 👑 pinned largest at the center
-- One **photo galaxy** on the right side with bigger photos (up to 24 interactors) and renewing geometric motions in place: breathing orbit, ring, diamond grid, five-point star, spiral arms
+- One **photo galaxy** on the right side with bigger photos (up to 24 interactors) and renewing geometric formations in place: breathing orbit, ring, diamond grid, five-point star, spiral arms, **flags made of tinted photos** (Palestine & Egypt), and an **Islamic Rub el Hizb** — with comfortable spacing between photos
 - The galaxy **never descends**: it stays on the right side and only varies its geometric formations in place, with an instant pulse on the photo of whoever just interacted
 - The aurora box replies intelligently to greetings and blessings on the Prophet **in the commenter's own language** (Arabic/English), with varied wordings
 
@@ -166,5 +166,6 @@ IslamPrinterS-Countries/
 
 ![Countries galaxies](images/countries-galaxies.png)
 ![Ribbon wave mode](images/countries-ribbon.png)
+![Palestine flag made of photos](images/countries-flag.png)
 ![Flag train crossing the aurora area](images/countries-snake.png)
 ![Controls + themes](images/countries-controls.png)

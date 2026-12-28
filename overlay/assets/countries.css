@@ -726,7 +726,7 @@ body{font-family:'PS Arabic','IBM Plex Sans Arabic','P2 Arabic','Segoe UI',Tahom
 .country-bub.rank-1 .country-name{color:#ffd76a;text-shadow:0 2px 8px rgba(0,0,0,.9),0 0 18px rgba(255,200,60,.75)}
 .country-bub.rank-1 .country-stats{color:#ffe9b0}
 .galaxy-orb.galaxy-orb-leader .galaxy-photo-clip{border-color:#ffd76a;box-shadow:0 0 0 3px rgba(255,215,106,.9),0 0 26px rgba(255,200,60,.95),0 8px 22px rgba(0,0,0,.65)}
-.galaxy-orb.galaxy-photo{width:84px;height:84px;margin:-42px 0 0 -42px;overflow:visible}
+.galaxy-orb.galaxy-photo{width:76px;height:76px;margin:-38px 0 0 -38px;overflow:visible}
 .galaxy-photo-clip{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 32%,#2b5d7d,#12303a);border:2px solid rgba(255,233,184,.7);box-shadow:0 6px 18px rgba(0,0,0,.6)}
 .galaxy-photo-clip .av-init{font-size:28px;font-weight:900;color:#ffe9b8;line-height:1}
 .galaxy-photo-clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:brightness(1.12) saturate(1.18)}
@@ -741,6 +741,13 @@ body{font-family:'PS Arabic','IBM Plex Sans Arabic','P2 Arabic','Segoe UI',Tahom
 .galaxy-orb-top2 .galaxy-orb-name{color:#e6eef8;text-shadow:0 2px 8px rgba(0,0,0,.95),0 0 12px rgba(210,225,245,.55)}
 .galaxy-orb-top3 .galaxy-photo-clip{border-color:#f0b285;box-shadow:0 0 0 2px rgba(224,150,90,.8),0 0 20px rgba(224,150,90,.6),0 6px 16px rgba(0,0,0,.6)}
 .galaxy-orb-top3 .galaxy-orb-name{color:#f0b285;text-shadow:0 2px 8px rgba(0,0,0,.95),0 0 12px rgba(224,150,90,.55)}
+/* تلوين مناطق تشكيلات الأعلام والشكل الإسلامي فوق الصور (موزاييك ضوئي) */
+.galaxy-photo-clip::after{content:'';position:absolute;inset:0;border-radius:50%;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.galaxy-photo-clip.zone-black::after{background:#181818;opacity:.62;mix-blend-mode:multiply}
+.galaxy-photo-clip.zone-white::after{background:#f4f4f4;opacity:.5;mix-blend-mode:soft-light}
+.galaxy-photo-clip.zone-green::after{background:#0a7a3d;opacity:.55;mix-blend-mode:multiply}
+.galaxy-photo-clip.zone-red::after{background:#c8102e;opacity:.55;mix-blend-mode:multiply}
+.galaxy-photo-clip.zone-gold::after{background:#d4a017;opacity:.38;mix-blend-mode:soft-light}
 /* تبديل الأماكن: منصة الصورة وبطاقتها لليسار، ولوحة الدول لليمين (أرتب للعين) */
 .stage{translate:-480px 0}
 .gift-card{zoom:1.12}

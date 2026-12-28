@@ -1319,10 +1319,10 @@
     const loop = (t) => {
       if (!document.hidden && galaxyOrbs.length) {
         const ss = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
-        /* تشكيلات هندسية نجمية متزامنة (دورة 48 ثانية):
-           مدار متنفس ← حلقة ← شبكة معينة ← نجمة خماسية ← أذرع حلزونية ← عودة */
-        const cycM = t % 48000;
-        let wO = 0, wRing = 0, wDia = 0, wStar = 0, wSpiral = 0;
+        /* تشكيلات هندسية متزامنة (دورة 84 ثانية):
+           مدار متنفس ← حلقة ← شبكة معينة ← نجمة خماسية ← أذرع حلزونية ← علم فلسطين ← علم مصر ← الربعة الإسلامية ← عودة */
+        const cycM = t % 84000;
+        let wO = 0, wRing = 0, wDia = 0, wStar = 0, wSpiral = 0, wPS = 0, wEG = 0, wRub = 0;
         if (cycM < 10500) wO = 1;
         else if (cycM < 12000) { const f = ss((cycM - 10500) / 1500); wO = 1 - f; wRing = f; }
         else if (cycM < 19500) wRing = 1;
@@ -1332,7 +1332,28 @@
         else if (cycM < 37500) wStar = 1;
         else if (cycM < 39000) { const f = ss((cycM - 37500) / 1500); wStar = 1 - f; wSpiral = f; }
         else if (cycM < 46500) wSpiral = 1;
-        else { const f = ss((cycM - 46500) / 1500); wSpiral = 1 - f; wO = f; }
+        else if (cycM < 48000) { const f = ss((cycM - 46500) / 1500); wSpiral = 1 - f; wPS = f; }
+        else if (cycM < 57000) wPS = 1;
+        else if (cycM < 58500) { const f = ss((cycM - 57000) / 1500); wPS = 1 - f; wEG = f; }
+        else if (cycM < 67500) wEG = 1;
+        else if (cycM < 69000) { const f = ss((cycM - 67500) / 1500); wEG = 1 - f; wRub = f; }
+        else if (cycM < 78000) wRub = 1;
+        else if (cycM < 79500) { const f = ss((cycM - 78000) / 1500); wRub = 1 - f; wO = f; }
+        else wO = 1;
+        /* محيط الربعة الإسلامية: مربعان متداخلان (0° و45°) */
+        const rubPts = [];
+        for (let sq = 0; sq < 2; sq++) {
+          const rot = sq * Math.PI / 4, half = 168;
+          const corners = [[-half, -half], [half, -half], [half, half], [-half, half]];
+          for (let e = 0; e < 4; e++) {
+            const c1 = corners[e], c2 = corners[(e + 1) % 4];
+            for (let k2 = 0; k2 < 15; k2++) {
+              const fr2 = k2 / 15;
+              const lx = c1[0] + (c2[0] - c1[0]) * fr2, ly = c1[1] + (c2[1] - c1[1]) * fr2;
+              rubPts.push([260 + lx * Math.cos(rot) - ly * Math.sin(rot), 425 + lx * Math.sin(rot) + ly * Math.cos(rot)]);
+            }
+          }
+        }
         /* محيط النجمة الخماسية (لتشكيل النجمة) */
         const starPts = [];
         for (let vi = 0; vi < 10; vi++) {
@@ -1366,8 +1387,8 @@
           const gCols = 6, gRows = Math.max(1, Math.ceil(nOrbs / gCols));
           const gCol = oi % gCols, gRow = Math.floor(oi / gCols);
           const rowCount = (gRow === gRows - 1) ? Math.max(1, nOrbs - (gRows - 1) * gCols) : gCols;
-          const diaX = o.cx + (gCol - (rowCount - 1) / 2) * 76;
-          const diaY = o.cy + (gRow - (gRows - 1) / 2) * 66;
+          const diaX = o.cx + (gCol - (rowCount - 1) / 2) * 88;
+          const diaY = o.cy + (gRow - (gRows - 1) / 2) * 78;
           /* نجمة خماسية: توزيع الصور على محيطها بالتساوي */
           let starX = ringX, starY = ringY;
           {
@@ -1385,12 +1406,40 @@
           }
           /* أذرع حلزونية ثلاثية */
           const armId = oi % 3, armRank = Math.floor(oi / 3);
-          const armRad = 26 + armRank * 24, armAng = armId * (Math.PI * 2 / 3) + armRank * 0.55;
-          const spiralX = o.cx + Math.cos(armAng) * armRad * 1.5;
-          const spiralY = o.cy + Math.sin(armAng) * armRad * 0.85;
-          let tx = orbitX * wO + ringX * wRing + diaX * wDia + starX * wStar + spiralX * wSpiral;
-          let ty = orbitY * wO + ringY * wRing + diaY * wDia + starY * wStar + spiralY * wSpiral;
-          let sc = (0.85 + front * 0.35) * (wO + wRing * 1.05 + wDia + wStar * 1.08 + wSpiral * 1.03);
+          const armRad = 24 + armRank * 26, armAng = armId * (Math.PI * 2 / 3) + armRank * 0.55;
+          const spiralX = o.cx + Math.cos(armAng) * armRad * 1.05;
+          const spiralY = o.cy + Math.sin(armAng) * armRad * 0.8;
+          /* أعلام بالصور: شبكة 6 أعمدة داخل مستطيل العلم (440×246 حول المركز) */
+          const fCols = 6, fRows = Math.max(1, Math.ceil(nOrbs / fCols));
+          const fCol = oi % fCols, fRow = Math.floor(oi / fCols);
+          const fRowCount = (fRow === fRows - 1) ? Math.max(1, nOrbs - (fRows - 1) * fCols) : fCols;
+          const flagX = o.cx + (fCol - (fRowCount - 1) / 2) * 78;
+          const flagY = o.cy + (fRow - (fRows - 1) / 2) * 72;
+          const flagNY = Math.max(0, Math.min(1, (flagY - (o.cy - 123)) / 246));
+          const flagNX = Math.max(0, Math.min(1, (flagX - (o.cx - 220)) / 440));
+          /* zones للتلوين: فلسطين (مثلث أحمر يسار + أسود/أبيض/أخضر) ومصر (أحمر/أبيض/أسود) */
+          let zonePS = 'zone-black';
+          const triEdge = 0.4 * (1 - Math.abs(flagNY - 0.5) * 2);
+          if (flagNX < triEdge) zonePS = 'zone-red';
+          else if (flagNY >= 1 / 3 && flagNY < 2 / 3) zonePS = 'zone-white';
+          else if (flagNY >= 2 / 3) zonePS = 'zone-green';
+          const zoneEG = flagNY < 1 / 3 ? 'zone-red' : (flagNY < 2 / 3 ? 'zone-white' : 'zone-black');
+          let zone = '';
+          if (wPS >= wEG && wPS >= wRub && wPS > 0.05) zone = zonePS;
+          else if (wEG >= wRub && wEG > 0.05) zone = zoneEG;
+          else if (wRub > 0.05) zone = 'zone-gold';
+          const wantZone = zone || 'none';
+          if (o._zone !== wantZone) {
+            o.clip.classList.remove('zone-black', 'zone-white', 'zone-green', 'zone-red', 'zone-gold');
+            if (zone) o.clip.classList.add(zone);
+            o._zone = wantZone;
+          }
+          /* ربعة إسلامية: توزيع الصور على محيطي المربعين */
+          const rubIdx = Math.floor((oi / Math.max(1, nOrbs)) * rubPts.length) % rubPts.length;
+          const rubX = rubPts[rubIdx][0], rubY = rubPts[rubIdx][1];
+          let tx = orbitX * wO + ringX * wRing + diaX * wDia + starX * wStar + spiralX * wSpiral + flagX * (wPS + wEG) + rubX * wRub;
+          let ty = orbitY * wO + ringY * wRing + diaY * wDia + starY * wStar + spiralY * wSpiral + flagY * (wPS + wEG) + rubY * wRub;
+          let sc = (0.85 + front * 0.35) * (wO + wRing * 1.05 + wDia + wStar * 1.08 + wSpiral * 1.03 + wPS + wEG + wRub * 1.05);
           if (o.el.classList.contains('galaxy-orb-top2')) sc *= 1.14;
           else if (o.el.classList.contains('galaxy-orb-top3')) sc *= 1.08;
           /* الأكثر تفاعلًا: ينساب لمنتصف المجرة فوق النواة، أكبر وأوضح الجميع، ونبض خفيف */
@@ -2350,7 +2399,7 @@
       countryOf: (t) => detectCountry(t),
       resetBoard: () => { resetBoard(); return true; },
       testNow: () => { testCountriesBoard(); return true; },
-      galaxyMode: () => { const c = performance.now() % 48000; return c < 12000 ? 'orbit' : c < 21000 ? 'ring' : c < 30000 ? 'diamond' : c < 39000 ? 'star' : 'spiral'; },
+      galaxyMode: () => { const c = performance.now() % 84000; return c < 12000 ? 'orbit' : c < 21000 ? 'ring' : c < 30000 ? 'diamond' : c < 39000 ? 'star' : c < 48000 ? 'spiral' : c < 57000 ? 'palestine' : c < 67500 ? 'egypt' : c < 79500 ? 'rub' : 'orbit'; },
       maskName: (t) => maskSensitive(t),
       auroraTrigger: (t) => isAuroraTrigger(t),
       auroraKind: (t) => auroraTriggerKind(t),
