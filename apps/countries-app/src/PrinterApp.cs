@@ -1,4 +1,4 @@
-// IslamCountries.exe — standalone "طابعة خاصة" desktop renderer (Islam Arena)
+﻿// IslamCountries.exe — standalone "طابعة خاصة" desktop renderer (Islam Arena)
 // Renders http://localhost:8080/printer with WebView2 at a pixel-exact 1080x1920
 // capture mode so TikTok LIVE Studio / OBS can capture the window directly.
 // Build: tools\printer-app\build.ps1  (C# 5 compatible, .NET Framework 4.x, x64)
@@ -1173,7 +1173,7 @@ namespace IslamArena
             AppPaths.Log("shown capture=" + captureMode + " client=" + ClientSize.Width + "x" + ClientSize.Height + " selftest=" + selftest);
             StartWebViewInit();
             /* فتح صفحة التحكم الويب تلقائيًا في المتصفح عند تشغيل التطبيق (وضع المعاينة فقط) */
-            if (!captureMode && !selftest)
+            if (!selftest)
             {
                 Task.Delay(3500).ContinueWith((t) =>
                 {
@@ -1282,7 +1282,7 @@ namespace IslamArena
         [STAThread]
         private static int Main(string[] args)
         {
-            bool capture = false;
+            bool capture = true; /* الافتراضي: وضع الالتقاط 1080x1920 للبث عالي الجودة (--preview للمعاينة المصغرة) */
             bool selftest = false;
             string selftestOut = null;
             for (int i = 0; i < args.Length; i++)

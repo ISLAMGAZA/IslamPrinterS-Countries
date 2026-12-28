@@ -31,14 +31,16 @@ This project is **completely free with no copyright — for everyone**. If it be
 3. في لوحة التحكم اكتب **اسم مستخدم تيك توك الخاص بك** (بدون `@`) واضغط **اتصال**. سيُحفظ محليًا في `bridge/bridge-settings.json` ويتصل تلقائيًا في كل تشغيل قادم. (يمكنك أيضًا كتابة `"tiktokUser": "your_name"` في ذلك الملف يدويًا.)
 4. ابدأ البث من تيك توك، ثم أضف العرض في أداة البث (الخطوة التالية).
 
-### إضافة العرض إلى البث
-**الطريقة الأفضل — TikTok LIVE Studio أو OBS (مصدر متصفح / Browser Source):**
+### إضافة العرض إلى البث (على الكمبيوتر — جودة أصلية)
+**الطريقة الموصى بها — تطبيقات سطح المكتب (جودة كاملة بلا ضغط متصفح):**
+1. شغّل **`IslamCountries.exe`** أو **`IslamPrinterS.exe`** (الجاهزان في جذر الحزمة، أو ابنِهما من `apps/`) — يفتح مباشرة **بوضع الالتقاط**: نافذة **1080×1920** كاملة الدقة بلا شريط عنوان، جاهزة للالتقاط. (للمعاينة المصغّرة ونافذة قابلة للتحكم شغّله بـ `--preview`، وللعودة للالتقاط `--capture`.)
+2. في TikTok LIVE Studio أو OBS أضف **Window Capture (التقاط نافذة)** واختر نافذة التطبيق — ستحصل على صورة الأصل بكسل-بكسل، بينما مصدر المتصفح يُصغّر الصورة ويضغطها فتضعف الجودة.
+
+**بديل أسرع — مصدر متصفح (Browser Source) في LIVE Studio/OBS:**
 - أضف مصدر متصفح جديدًا بالمقاس **1080×1920** واكتب أحد الرابطين:
   - الطابعة الخاصة: `http://localhost:8080/printerS?clean=1&live=1`
   - لوحة الدول: `http://localhost:8080/countries?clean=1&live=1`
 - روابط `?clean=1` تخفي أزرار التحكم عن المشاهدين، و`live=1` تفعّل **الوضع المباشر** (استجابة فورية بلا انتظار طابور).
-
-**طريقة بديلة — تطبيقات سطح المكتب:** ابنِ أيًّا منهما من مجلد `apps/` (انظر «بناء التطبيقات») ثم شغّل ملف الـ exe وشارك نافذته في البث.
 
 **بدون كمبيوتر — من الموبايل فقط:** طريقتان كاملتان بالصور في دليل [`MOBILE.md`](MOBILE.md):
 ١) أندرويد: كل شيء على الهاتف نفسه عبر Termux (بلا أي سيرفر) — `mobile/termux/install-termux.sh`
@@ -59,7 +61,7 @@ This project is **completely free with no copyright — for everyone**. If it be
 - قبل أول دولة تدور **مجرّتا أعلام** في الخلفية (عربية رئيسية + أوروبية مصغّرة تتحولان دوريًا لقطار أعلام يعبر مكان صندوق الأرورا) ثم تذوبان خلف اللوحة
 - صندوق الأرورا يردّ بذكاء على التحيات والصلاة على النبي **بنفس لغة التعليق** عربي/إنجليزي وبصيغ متعددة
 
-### بناء تطبيقات سطح المكتب (اختياري)
+### بناء تطبيقات سطح المكتب (الطريقة الموصى بها للكمبيوتر)
 من مجلد `apps/printerS-app` أو `apps/countries-app` شغّل في PowerShell:
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build.ps1
@@ -91,13 +93,15 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 4. Start your TikTok live, then add the overlay in your streaming tool (next step).
 
 ### Adding the overlay to your stream
-**Recommended — TikTok LIVE Studio or OBS (Browser Source):**
+**Recommended — desktop apps (full quality, no browser compression):**
+1. Run **`IslamCountries.exe`** or **`IslamPrinterS.exe`** (prebuilt in the package root, or build from `apps/`) — it opens directly in **capture mode**: a full-resolution **1080×1920** window with no title bar, ready to capture. (Use `--preview` for a small controllable window, `--capture` to force capture mode.)
+2. In TikTok LIVE Studio or OBS add a **Window Capture** source and pick the app window — you get pixel-perfect source quality, while a browser source downscales and compresses the picture.
+
+**Quicker alternative — Browser Source in LIVE Studio/OBS:**
 - Add a new Browser Source sized **1080×1920** with one of:
   - Printer S: `http://localhost:8080/printerS?clean=1&live=1`
   - Countries: `http://localhost:8080/countries?clean=1&live=1`
 - `?clean=1` hides control buttons from viewers; `live=1` enables **Live Mode** (instant responses, no queue wait).
-
-**Alternative — desktop apps:** build either one from `apps/` (see below), run the exe, and capture its window in your stream.
 
 **No PC — phone only:** two complete illustrated methods in [`MOBILE.md`](MOBILE.md):
 1) Android: everything on the phone itself via Termux (no server) — `mobile/termux/install-termux.sh`
@@ -118,7 +122,7 @@ The **web control panel** (`/control`) shows bridge/TikTok status, remote-contro
 - Before the first country, two rotating **flag galaxies** (Arab main + smaller European) fill the space, periodically forming a flag train that crosses the aurora strip area, then melt behind the board
 - The aurora box replies intelligently to greetings and blessings on the Prophet **in the commenter's own language** (Arabic/English), with varied wordings
 
-### Building the desktop apps (optional)
+### Building the desktop apps (recommended on PC)
 From `apps/printerS-app` or `apps/countries-app` run in PowerShell:
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build.ps1
