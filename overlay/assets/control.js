@@ -21,9 +21,21 @@
       var saved = (s.settings && s.settings.tiktokUser) || tt.user || '';
       if (saved && document.activeElement !== userInput) userInput.value = saved;
       if (userHint) {
-        userHint.firstChild.textContent = tt.connected
-          ? 'متصل الآن بحساب @' + (tt.user || saved) + ' — '
-          : 'غير متصل ببث مباشر حاليًا — ';
+        var msg;
+        if (tt.connected) {
+          msg = 'متصل الآن ببث @' + (tt.user || saved) + ' — الأحداث تصل للعرض مباشرة. ';
+        } else if (tt.connecting) {
+          msg = 'جارٍ الاتصال بالبث… ';
+        } else if (tt.error && /isn't online|not online|offline/i.test(tt.error)) {
+          msg = 'الحساب @' + (tt.user || saved) + ' ليس مباشرًا الآن — الجسر يحاول تلقائيًا كل ثوانٍ وسيتصل لحظة بدء البث (لا حاجة لإعادة شيء). Account is not live yet — the bridge retries automatically and connects the moment you go live. ';
+        } else if (tt.error) {
+          msg = 'خطأ الاتصال: ' + tt.error + ' — ';
+        } else if (saved) {
+          msg = 'الاسم محفوظ (@' + saved + ') — عندما تبدأ البث سيتصل الجسر تلقائيًا. ';
+        } else {
+          msg = 'اكتب اسم مستخدم تيك توك ثم اضغط اتصال. ';
+        }
+        userHint.firstChild.textContent = msg;
       }
     } catch (e) {
       setPill(bridgePill, 'bad');

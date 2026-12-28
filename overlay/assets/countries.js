@@ -68,11 +68,11 @@
     const fromParam = params.get('theme') || '';
     applyTheme(THEMES.indexOf(fromParam) >= 0 ? fromParam : saved, false);
     if (themeDotsEl) {
-      if (params.has('obs') || params.has('clean')) themeDotsEl.style.display = 'none';
+      if ((params.has('obs') || params.has('clean')) && !params.has('presenter') && !params.has('app')) themeDotsEl.style.display = 'none';
       themeDotsEl.querySelectorAll('.theme-dot').forEach((d) => d.addEventListener('click', () => { applyTheme(d.dataset.setTheme); setThemeAuto(false); }));
     }
     if (themeAutoBtnEl) {
-      if (params.has('obs') || params.has('clean')) themeAutoBtnEl.style.display = 'none';
+      if ((params.has('obs') || params.has('clean')) && !params.has('presenter') && !params.has('app')) themeAutoBtnEl.style.display = 'none';
       themeAutoBtnEl.addEventListener('click', () => setThemeAuto(!themeAuto));
     }
     paintThemeAutoBtn();
@@ -1175,55 +1175,10 @@
   }
   /* القائمة اليمنى: صفوف أشخاص عائمة بلا صناديق (صورة + اسم + نقاط فقط،
      بلا خلفية ولا حدود ولا ظل صندوق) فوق مجرة الصور */
-  function ensureBoardEl(key) {
-    let rec = boardEls[key];
-    if (rec) return rec;
-    const el = div('rc lane-l country-bub');
-    const av = span('person-av');
-    const body = div('rc-body');
-    const nameEl = div('country-name');
-    const statsEl = div('country-stats');
-    body.append(nameEl, statsEl);
-    el.append(av, body);
-    el.style.bottom = SIDE_BASE + 'px';
-    el.style.setProperty('--jx', '0px');
-    el.style.setProperty('--rot', '0deg');
-    tapeLines.appendChild(el);
-    rec = { el: el, nameEl: nameEl, statsEl: statsEl, avEl: av, avSrc: undefined };
-    boardEls[key] = rec;
-    return rec;
-  }
+  /* القائمة اليمنى بلا صناديق ولا فقاعات إطلاقًا: الأشخاص يعيشون داخل مجرة الصور فقط
+     (الأكثر تفاعلًا في المنتصف، والثلاثة الأوائل بأسمائهم فوق صورهم) — البيانات تبقى محفوظة لقيادة المجرة */
   function renderBoard() {
-    const sorted = sortedPersons();
-    sorted.forEach((p, idx) => {
-      const key = boardKeyOf(p.name);
-      const rec = ensureBoardEl(key);
-      rec.el.classList.remove('rank-1', 'rank-2', 'rank-3', 'rank-4', 'rank-5');
-      rec.el.classList.add('rank-' + (idx + 1));
-      rec.el.style.display = idx < BOARD_TOP_N ? '' : 'none';
-      rec.el.dataset.user = key;
-      rec.nameEl.textContent = (idx === 0 ? '👑 ' : '') + (idx + 1) + '. ' + p.name;
-      rec.statsEl.textContent = fmt(p.score) + ' نقطة تفاعل';
-      rec.statsEl.style.whiteSpace = 'nowrap';
-      if (rec.avSrc !== (p.avatar || '')) {
-        rec.avEl.innerHTML = '';
-        fillAvatar(rec.avEl, p.avatar || '', p.name);
-        rec.avSrc = p.avatar || '';
-      }
-    });
-    /* آخر الترتيب في الأسفل والأول (الصدر) في الأعلى */
-    let y = SIDE_BASE;
-    const visN = Math.min(sorted.length, BOARD_TOP_N);
-    for (let i = visN - 1; i >= 0; i--) {
-      const rec = boardEls[boardKeyOf(sorted[i].name)];
-      if (!rec || rec.el.style.display === 'none') continue;
-      const h = rec.el.offsetHeight || 150;
-      rec.el.style.bottom = y + 'px';
-      y += h + SIDE_GAP;
-    }
-    for (const key in boardEls) {
-      if (!persons[key]) { boardEls[key].el.remove(); delete boardEls[key]; }
-    }
+    for (const key in boardEls) { boardEls[key].el.remove(); delete boardEls[key]; }
     updateGalaxy();
     updateLeaderFx();
   }
@@ -1294,7 +1249,7 @@
     const key = boardKeyOf(person.name);
     let o = galaxyByUser.get(key);
     if (o) return o;
-    if (galaxyOrbs.length >= 18) {
+    if (galaxyOrbs.length >= 24) {
       let mi = 0;
       for (let i = 1; i < galaxyOrbs.length; i++) {
         const si = persons[galaxyOrbs[i].userKey] ? persons[galaxyOrbs[i].userKey].score : 0;
@@ -1317,8 +1272,8 @@
     orb.appendChild(nm);
     galaxyEl.appendChild(orb);
     const idx = galaxySeq++;
-    const rx = 150 + (idx % 5) * 46 + (idx % 3) * 8;
-    o = { el: orb, clip: clip, img: null, userKey: key, name: person.name, nameEl: nm, idx: idx, cx: 540, cy: 520, rx: rx, ry: Math.round(rx * 0.58), speed: 0.00016 * (1 + (idx % 4) * 0.18), phase: idx * (Math.PI * 2 / 18) };
+    const rx = 70 + (idx % 5) * 34 + (idx % 3) * 8;
+    o = { el: orb, clip: clip, img: null, userKey: key, name: person.name, nameEl: nm, idx: idx, cx: 260, cy: 425, rx: rx, ry: Math.round(rx * 0.58), speed: 0.00016 * (1 + (idx % 4) * 0.18), phase: idx * (Math.PI * 2 / 24) };
     if (person.avatar) setOrbPhoto(o, person.avatar);
     galaxyOrbs.push(o);
     galaxyByUser.set(key, o);
@@ -1327,6 +1282,7 @@
   function ensureGalaxyOrb(person) {
     const o = addGalaxyOrb(person);
     if (!o) return null;
+    o.pulseAt = performance.now(); /* نبضة تفاعل فورية عند كل حدث من هذا الشخص (نفس ساعة rAF) */
     o.name = person.name;
     if (o.nameEl) o.nameEl.textContent = person.name;
     if (person.avatar && (!o.img || o.img.getAttribute('src') !== person.avatar)) setOrbPhoto(o, person.avatar);
@@ -1363,28 +1319,34 @@
     const loop = (t) => {
       if (!document.hidden && galaxyOrbs.length) {
         const ss = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
-        /* الحركات الأربع المتزامنة (دورة 36 ثانية): مدار متنفس ← دوامة نابضة ← شريط موجي ← إمالة جيروسكوبية */
-        const cycM = t % 36000;
-        let wO = 0, wS = 0, wR = 0, wT = 0;
+        /* تشكيلات هندسية نجمية متزامنة (دورة 48 ثانية):
+           مدار متنفس ← حلقة ← شبكة معينة ← نجمة خماسية ← أذرع حلزونية ← عودة */
+        const cycM = t % 48000;
+        let wO = 0, wRing = 0, wDia = 0, wStar = 0, wSpiral = 0;
         if (cycM < 10500) wO = 1;
-        else if (cycM < 12000) { const f = ss((cycM - 10500) / 1500); wO = 1 - f; wS = f; }
-        else if (cycM < 18500) wS = 1;
-        else if (cycM < 20000) { const f = ss((cycM - 18500) / 1500); wS = 1 - f; wR = f; }
-        else if (cycM < 26500) wR = 1;
-        else if (cycM < 28000) { const f = ss((cycM - 26500) / 1500); wR = 1 - f; wT = f; }
-        else if (cycM < 34500) wT = 1;
-        else { const f = ss((cycM - 34500) / 1500); wT = 1 - f; wO = f; }
-        const spiralP = (cycM >= 12000 && cycM < 20000) ? (cycM - 12000) / 6500 : 0;
-        const tiltP = (cycM >= 28000 && cycM < 36000) ? (cycM - 28000) / 6500 : 0;
-        /* الانسياب الهادئ: دورة 30 ثانية — هبوط بطيء ناعم كشلال صور حتى فوق صندوق الأرورا،
-           تمايل هادئ، ثم صعود بطيء. إذا ظهر الصندوق تعود فورًا حتى لا تحجب الدعاء. */
-        const cycS = t % 30000;
-        let gStream = 0;
-        if (cycS > 15000 && cycS < 21000) gStream = ss((cycS - 15000) / 6000);
-        else if (cycS >= 21000 && cycS < 25000) gStream = 1;
-        else if (cycS >= 25000) gStream = 1 - ss((cycS - 25000) / 5000);
-        if (auroraStripEl && auroraStripEl.classList.contains('show')) gStream = 0;
-        galaxyEl.style.zIndex = gStream > 0 ? '15' : '2';
+        else if (cycM < 12000) { const f = ss((cycM - 10500) / 1500); wO = 1 - f; wRing = f; }
+        else if (cycM < 19500) wRing = 1;
+        else if (cycM < 21000) { const f = ss((cycM - 19500) / 1500); wRing = 1 - f; wDia = f; }
+        else if (cycM < 28500) wDia = 1;
+        else if (cycM < 30000) { const f = ss((cycM - 28500) / 1500); wDia = 1 - f; wStar = f; }
+        else if (cycM < 37500) wStar = 1;
+        else if (cycM < 39000) { const f = ss((cycM - 37500) / 1500); wStar = 1 - f; wSpiral = f; }
+        else if (cycM < 46500) wSpiral = 1;
+        else { const f = ss((cycM - 46500) / 1500); wSpiral = 1 - f; wO = f; }
+        /* محيط النجمة الخماسية (لتشكيل النجمة) */
+        const starPts = [];
+        for (let vi = 0; vi < 10; vi++) {
+          const va = -Math.PI / 2 + vi * Math.PI / 5;
+          const vr = (vi % 2 === 0) ? 212 : 92;
+          starPts.push([260 + Math.cos(va) * vr, 425 + Math.sin(va) * vr * 0.62]);
+        }
+        const starCum = [0];
+        for (let vi = 0; vi < 10; vi++) {
+          const p1 = starPts[vi], p2 = starPts[(vi + 1) % 10];
+          starCum.push(starCum[vi] + Math.hypot(p2[0] - p1[0], p2[1] - p1[1]));
+        }
+        const starTotal = starCum[10];
+        /* بلا أي نزول للأسفل بعد الآن: المجرة تبقى في مكانها باليمين وتتنوع حركتها فيه فقط */
         for (let oi = 0; oi < galaxyOrbs.length; oi++) {
           const o = galaxyOrbs[oi];
           if (!o.el.isConnected) continue;
@@ -1396,40 +1358,51 @@
           const ex = Math.cos(a) * o.rx * breathe;
           const ey = Math.sin(a) * o.ry * breathe;
           const orbitX = o.cx + ex, orbitY = o.cy + ey + bob;
-          const spK = Math.sin(Math.min(1, Math.max(0, spiralP)) * Math.PI);
-          const spScale = 1 - 0.35 * spK, spTwist = 0.85 * spK;
-          const sex = ex * spScale, sey = ey * spScale;
-          const spiralX = o.cx + sex * Math.cos(spTwist) - sey * Math.sin(spTwist);
-          const spiralY = o.cy + sex * Math.sin(spTwist) + sey * Math.cos(spTwist) + bob;
-          const ribbonX = 70 + oi * 64;
-          const ribbonY = o.cy + Math.sin(oi * 0.75 - t * 0.006) * 70;
-          const tiltA = 0.42 * Math.sin(Math.min(1, Math.max(0, tiltP)) * Math.PI * 2);
-          const tiltX = o.cx + ex * Math.cos(tiltA) - ey * Math.sin(tiltA);
-          const tiltY = o.cy + ex * Math.sin(tiltA) + ey * Math.cos(tiltA) + bob;
-          let tx = orbitX * wO + spiralX * wS + ribbonX * wR + tiltX * wT;
-          let ty = orbitY * wO + spiralY * wS + ribbonY * wR + tiltY * wT;
-          let sc = (0.85 + front * 0.35) * (wO + wS * 1.06 + wR * 1.12 + wT);
-          let streamGi = 0;
+          const nOrbs = galaxyOrbs.length;
+          /* حلقة هندسية متساوية */
+          const ringA = oi * (Math.PI * 2 / Math.max(1, nOrbs)) - Math.PI / 2;
+          const ringX = o.cx + Math.cos(ringA) * 212, ringY = o.cy + Math.sin(ringA) * 132;
+          /* شبكة معينة منتظمة (٦ أعمدة) */
+          const gCols = 6, gRows = Math.max(1, Math.ceil(nOrbs / gCols));
+          const gCol = oi % gCols, gRow = Math.floor(oi / gCols);
+          const rowCount = (gRow === gRows - 1) ? Math.max(1, nOrbs - (gRows - 1) * gCols) : gCols;
+          const diaX = o.cx + (gCol - (rowCount - 1) / 2) * 76;
+          const diaY = o.cy + (gRow - (gRows - 1) / 2) * 66;
+          /* نجمة خماسية: توزيع الصور على محيطها بالتساوي */
+          let starX = ringX, starY = ringY;
+          {
+            let dist = (oi / Math.max(1, nOrbs)) * starTotal;
+            for (let vi = 0; vi < 10; vi++) {
+              if (dist <= starCum[vi + 1] || vi === 9) {
+                const p1 = starPts[vi], p2 = starPts[(vi + 1) % 10];
+                const segLen = Math.max(1, starCum[vi + 1] - starCum[vi]);
+                const fr = Math.max(0, Math.min(1, (dist - starCum[vi]) / segLen));
+                starX = p1[0] + (p2[0] - p1[0]) * fr;
+                starY = p1[1] + (p2[1] - p1[1]) * fr;
+                break;
+              }
+            }
+          }
+          /* أذرع حلزونية ثلاثية */
+          const armId = oi % 3, armRank = Math.floor(oi / 3);
+          const armRad = 26 + armRank * 24, armAng = armId * (Math.PI * 2 / 3) + armRank * 0.55;
+          const spiralX = o.cx + Math.cos(armAng) * armRad * 1.5;
+          const spiralY = o.cy + Math.sin(armAng) * armRad * 0.85;
+          let tx = orbitX * wO + ringX * wRing + diaX * wDia + starX * wStar + spiralX * wSpiral;
+          let ty = orbitY * wO + ringY * wRing + diaY * wDia + starY * wStar + spiralY * wSpiral;
+          let sc = (0.85 + front * 0.35) * (wO + wRing * 1.05 + wDia + wStar * 1.08 + wSpiral * 1.03);
+          if (o.el.classList.contains('galaxy-orb-top2')) sc *= 1.14;
+          else if (o.el.classList.contains('galaxy-orb-top3')) sc *= 1.08;
           /* الأكثر تفاعلًا: ينساب لمنتصف المجرة فوق النواة، أكبر وأوضح الجميع، ونبض خفيف */
           if (isL) { tx = o.cx; ty = o.cy - 18; sc = 1.32 * (1 + 0.05 * Math.sin(t * 0.004)); }
-          if (gStream > 0) {
-            const gi = ss(gStream * 1.3 - oi * 0.015);
-            streamGi = gi;
-            /* عنقود ضوئي هادئ: الصور تتجمع كعنقود دائري نابض فوق مكان صندوق الأرورا (بدل خط الثعبان) */
-            const cAng = oi * 2.399963;
-            const cRad = 16 * Math.sqrt(oi + 1) * (1 + 0.06 * Math.sin(t * 0.002));
-            const sx = 540 + Math.cos(cAng) * cRad * 1.6;
-            const sy = 1335 + Math.sin(cAng) * cRad * 0.62;
-            tx = tx + (sx - tx) * gi;
-            ty = ty + (sy - ty) * gi;
-            sc = sc * (1 - gi) + 1.12 * gi;
-          }
+          /* نبضة التفاعل: تكبر صورة الفاعل لحظيًا عند حدثه ثم تعود */
+          if (o.pulseAt) { const pp = Math.max(0, 1 - (t - o.pulseAt) / 700); sc *= 1 + 0.35 * pp * pp; }
           if (o.x === undefined) { o.x = tx; o.y = ty; }
           const k = isL ? 0.07 : 0.4;
           o.x += (tx - o.x) * k;
           o.y += (ty - o.y) * k;
           o.el.style.transform = 'translate(' + o.x.toFixed(1) + 'px,' + o.y.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
-          o.el.style.opacity = isL ? '1' : (streamGi > 0 ? ((0.88 + front * 0.12) * (1 - streamGi) + streamGi).toFixed(2) : (0.88 + front * 0.12).toFixed(2));
+          o.el.style.opacity = isL ? '1' : (0.88 + front * 0.12).toFixed(2);
           o.el.style.zIndex = isL ? '20' : String(1 + Math.round(front * 10));
         }
       }
@@ -1440,12 +1413,19 @@
   /* تأثير الأكثر تفاعلًا في المجرة: صورته أكبر بحلقة ذهبية واسمه معروض تحتها في المنتصف */
   function updateLeaderFx() {
     const sorted = sortedPersons();
-    const top = sorted.length && sorted[0].score > 0 ? sorted[0] : null;
-    const lk = top ? boardKeyOf(top.name) : null;
+    const rankOf = (key) => {
+      for (let i = 0; i < sorted.length; i++) if (boardKeyOf(sorted[i].name) === key) return i + 1;
+      return 99;
+    };
     for (const o of galaxyOrbs) {
-      const isL = o.userKey === lk;
-      o.el.classList.toggle('galaxy-orb-leader', isL);
-      if (o.nameEl) o.nameEl.style.display = isL ? '' : 'none';
+      const rank = rankOf(o.userKey);
+      o.el.classList.toggle('galaxy-orb-leader', rank === 1);
+      o.el.classList.toggle('galaxy-orb-top2', rank === 2);
+      o.el.classList.toggle('galaxy-orb-top3', rank === 3);
+      if (o.nameEl) {
+        o.nameEl.style.display = rank <= 3 ? '' : 'none';
+        if (rank <= 3) o.nameEl.textContent = o.name;
+      }
     }
   }
   initGalaxy();
@@ -1467,7 +1447,7 @@
   }
   const countriesResetBtn = $('countriesResetBtn');
   const countriesTestBtn = $('countriesTestBtn');
-  if (params.has('obs') || params.has('clean')) {
+  if ((params.has('obs') || params.has('clean')) && !params.has('presenter') && !params.has('app')) {
     if (countriesResetBtn) countriesResetBtn.style.display = 'none';
     if (countriesTestBtn) countriesTestBtn.style.display = 'none';
   } else {
@@ -2370,7 +2350,7 @@
       countryOf: (t) => detectCountry(t),
       resetBoard: () => { resetBoard(); return true; },
       testNow: () => { testCountriesBoard(); return true; },
-      galaxyMode: () => { const c = performance.now() % 36000; return c < 12000 ? 'orbit' : c < 20000 ? 'spiral' : c < 28000 ? 'ribbon' : 'tilt'; },
+      galaxyMode: () => { const c = performance.now() % 48000; return c < 12000 ? 'orbit' : c < 21000 ? 'ring' : c < 30000 ? 'diamond' : c < 39000 ? 'star' : 'spiral'; },
       maskName: (t) => maskSensitive(t),
       auroraTrigger: (t) => isAuroraTrigger(t),
       auroraKind: (t) => auroraTriggerKind(t),
@@ -2506,7 +2486,7 @@
     paintSimBtn();
   }
   if (simBtnEl) {
-    if (params.has('obs') || params.has('clean')) simBtnEl.style.display = 'none';
+    if ((params.has('obs') || params.has('clean')) && !params.has('presenter') && !params.has('app')) simBtnEl.style.display = 'none';
     else simBtnEl.addEventListener('click', () => setSimulate(!simOn));
   }
   paintSimBtn();
@@ -2525,7 +2505,7 @@
     if (liveMode) pump();
   }
   if (liveBtnEl) {
-    if (params.has('obs') || params.has('clean')) liveBtnEl.style.display = 'none';
+    if ((params.has('obs') || params.has('clean')) && !params.has('presenter') && !params.has('app')) liveBtnEl.style.display = 'none';
     else liveBtnEl.addEventListener('click', () => setLiveMode(!liveMode));
   }
   paintLiveBtn();

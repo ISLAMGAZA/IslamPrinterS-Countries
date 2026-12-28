@@ -706,7 +706,7 @@ body{font-family:'PS Arabic','IBM Plex Sans Arabic','P2 Arabic','Segoe UI',Tahom
 .country-bub .country-top{flex-wrap:nowrap}
 .rc.lane-l.country-bub{left:auto;right:16px}
 /* ===== مجرة الدول: أعلام تدور في مكان اللوحة قبل أول دولة، ثم تذوب شفافة خلفها ===== */
-.country-galaxy{position:absolute;left:0;top:0;width:1080px;height:1280px;z-index:2;pointer-events:none;transition:opacity .9s ease,transform .9s ease,filter .9s ease;--gcx:540px;--gcy:520px}
+.country-galaxy{position:absolute;right:16px;left:auto;top:395px;width:520px;height:850px;z-index:11;pointer-events:none;transition:opacity .9s ease,transform .9s ease,filter .9s ease;--gcx:260px;--gcy:425px}
 #countryGalaxy .galaxy-core{left:var(--gcx);top:var(--gcy)}
 .country-galaxy-eu .galaxy-core{width:104px;height:104px;margin:-52px 0 0 -52px}
 .country-galaxy-eu .galaxy-orb{width:46px;height:32px;margin:-16px 0 0 -23px}
@@ -726,7 +726,7 @@ body{font-family:'PS Arabic','IBM Plex Sans Arabic','P2 Arabic','Segoe UI',Tahom
 .country-bub.rank-1 .country-name{color:#ffd76a;text-shadow:0 2px 8px rgba(0,0,0,.9),0 0 18px rgba(255,200,60,.75)}
 .country-bub.rank-1 .country-stats{color:#ffe9b0}
 .galaxy-orb.galaxy-orb-leader .galaxy-photo-clip{border-color:#ffd76a;box-shadow:0 0 0 3px rgba(255,215,106,.9),0 0 26px rgba(255,200,60,.95),0 8px 22px rgba(0,0,0,.65)}
-.galaxy-orb.galaxy-photo{width:74px;height:74px;margin:-37px 0 0 -37px;overflow:visible}
+.galaxy-orb.galaxy-photo{width:84px;height:84px;margin:-42px 0 0 -42px;overflow:visible}
 .galaxy-photo-clip{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 32%,#2b5d7d,#12303a);border:2px solid rgba(255,233,184,.7);box-shadow:0 6px 18px rgba(0,0,0,.6)}
 .galaxy-photo-clip .av-init{font-size:28px;font-weight:900;color:#ffe9b8;line-height:1}
 .galaxy-photo-clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:brightness(1.12) saturate(1.18)}
@@ -735,7 +735,12 @@ body{font-family:'PS Arabic','IBM Plex Sans Arabic','P2 Arabic','Segoe UI',Tahom
 .person-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .person-av{position:relative}
 .country-bub.rank-1 .person-av{animation:leaderFlagPulse 1.6s ease-in-out infinite;border-color:#ffd76a}
-.galaxy-orb-name{position:absolute;left:50%;top:calc(100% + 3px);transform:translateX(-50%);font-size:17px;font-weight:900;line-height:1.2;color:#ffd76a;text-shadow:0 2px 8px rgba(0,0,0,.95),0 0 12px rgba(255,200,60,.6);white-space:nowrap}
+.galaxy-orb-name{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);font-size:19px;font-weight:900;line-height:1.2;color:#ffd76a;text-shadow:0 2px 8px rgba(0,0,0,.95),0 0 12px rgba(255,200,60,.6);white-space:nowrap}
+/* الثلاثة الأوائل: أسماؤهم فوق صورهم بحلقات فضية وبرونزية */
+.galaxy-orb-top2 .galaxy-photo-clip{border-color:#dfe8f2;box-shadow:0 0 0 2px rgba(220,232,248,.8),0 0 20px rgba(210,225,245,.65),0 6px 16px rgba(0,0,0,.6)}
+.galaxy-orb-top2 .galaxy-orb-name{color:#e6eef8;text-shadow:0 2px 8px rgba(0,0,0,.95),0 0 12px rgba(210,225,245,.55)}
+.galaxy-orb-top3 .galaxy-photo-clip{border-color:#f0b285;box-shadow:0 0 0 2px rgba(224,150,90,.8),0 0 20px rgba(224,150,90,.6),0 6px 16px rgba(0,0,0,.6)}
+.galaxy-orb-top3 .galaxy-orb-name{color:#f0b285;text-shadow:0 2px 8px rgba(0,0,0,.95),0 0 12px rgba(224,150,90,.55)}
 /* تبديل الأماكن: منصة الصورة وبطاقتها لليسار، ولوحة الدول لليمين (أرتب للعين) */
 .stage{translate:-480px 0}
 .gift-card{zoom:1.12}

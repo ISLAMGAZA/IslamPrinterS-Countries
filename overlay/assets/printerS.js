@@ -68,11 +68,11 @@
     const fromParam = params.get('theme') || '';
     applyTheme(THEMES.indexOf(fromParam) >= 0 ? fromParam : saved, false);
     if (themeDotsEl) {
-      if (params.has('obs') || params.has('clean')) themeDotsEl.style.display = 'none';
+      if ((params.has('obs') || params.has('clean')) && !params.has('presenter') && !params.has('app')) themeDotsEl.style.display = 'none';
       themeDotsEl.querySelectorAll('.theme-dot').forEach((d) => d.addEventListener('click', () => { applyTheme(d.dataset.setTheme); setThemeAuto(false); }));
     }
     if (themeAutoBtnEl) {
-      if (params.has('obs') || params.has('clean')) themeAutoBtnEl.style.display = 'none';
+      if ((params.has('obs') || params.has('clean')) && !params.has('presenter') && !params.has('app')) themeAutoBtnEl.style.display = 'none';
       themeAutoBtnEl.addEventListener('click', () => setThemeAuto(!themeAuto));
     }
     paintThemeAutoBtn();
@@ -1833,7 +1833,7 @@
     paintSimBtn();
   }
   if (simBtnEl) {
-    if (params.has('obs') || params.has('clean')) simBtnEl.style.display = 'none';
+    if ((params.has('obs') || params.has('clean')) && !params.has('presenter') && !params.has('app')) simBtnEl.style.display = 'none';
     else simBtnEl.addEventListener('click', () => setSimulate(!simOn));
   }
   paintSimBtn();
@@ -1852,7 +1852,7 @@
     if (liveMode) pump();
   }
   if (liveBtnEl) {
-    if (params.has('obs') || params.has('clean')) liveBtnEl.style.display = 'none';
+    if ((params.has('obs') || params.has('clean')) && !params.has('presenter') && !params.has('app')) liveBtnEl.style.display = 'none';
     else liveBtnEl.addEventListener('click', () => setLiveMode(!liveMode));
   }
   paintLiveBtn();
