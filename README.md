@@ -1,8 +1,8 @@
-# Islam Printer S + لوحة الدول — Islam Printer S & Countries
+# Islam Printer S + مجرة المتفاعلين — Islam Printer S & Galaxy
 
-عرضان عموديان (1080×1920) لبث تيك توك المباشر يشتغلان من جهازك: الطابعة تطبع أحداث البث (تعليقات/هدايا/متابعات) كبطاقات حية مع صندوق أرورا للدعاء الخاص وثيمات متعددة، ولوحة الدول تحوّل العمود الأيمن للعبة ترتيب دول تفاعلية بالأعلام.
+عرضان عموديان (1080×1920) لبث تيك توك المباشر يشتغلان من جهازك: الطابعة تطبع أحداث البث (تعليقات/هدايا/متابعات) كبطاقات حية مع صندوق أرورا للدعاء الخاص وثيمات متعددة، ومجرّة المتفاعلين تحوّل العمود الأيمن إلى ترتيب **الأشخاص الأكثر تفاعلًا** بصورهم، ومجرة صور دوّارة بالخلفية.
 
-Two vertical (1080×1920) TikTok LIVE overlays running locally on your PC: **Printer S** prints stream events (comments/gifts/follows) as live cards with a special-dua aurora strip and themes, and **Countries** turns the right column into an interactive flag leaderboard game.
+Two vertical (1080×1920) TikTok LIVE overlays running locally on your PC: **Printer S** prints stream events (comments/gifts/follows) as live cards with a special-dua aurora strip and themes, and **Galaxy** turns the right column into a most-interactive **people** leaderboard with their photos, plus a rotating photo galaxy in the background.
 
 ## الدعم — Support ☕
 
@@ -54,12 +54,12 @@ This project is **completely free with no copyright — for everyone**. If it be
 
 **لوحة التحكم الويب** (`/control`) تتحكم بالنوافذ المفتوحة في نفس المتصفح (ثيمات/مباشر/محاكاة/تيست/تصفير)، وتعرض حالة الجسر واتصال تيك توك، وفيها معاينة حية للعرضين. مع تطبيقات سطح المكتب استخدم الأزرار داخل نافذة العرض نفسها.
 
-### كيف تعمل لوحة الدول؟
-- المتابع يكتب **اسم دولته** (عربي/إنجليزي) أو رمزها أو **علمها** 🇪🇬 في تعليق فيُسجَّل لها، وأول دولة يذكرها في اللايف **تُقفل عليه لآخر اللايف**
-- النقاط: تعليق بالدولة **٥**، متابعة **٨**، مشاركة **١٠**، لايك **نقطة كل ٥**، وهدية **ألماساتها ×٢**
-- تظهر **الخمس الأولى** في عمود أيمن عريض (٥٢٠px) بعلم حقيقي واسم ونقاط وأكثر داعم — والأولى بتاج ذهبي 👑
-- **مجرّتا أعلام خلفية** واسعتان تملآن الثلثين العلويين خلف البطاقة والقائمة (عربية رئيسية + أوروبية مصغّرة) بحركات متزامنة متجددة: مدار متنفس، دوامة نابضة، شريط موجي، إمالة جيروسكوبية — وتتحولان بالتناوب دوريًا إلى قطار أعلام يعبر مكان صندوق الأرورا ثم يعودان، وتذوبان جزئيًا خلف اللوحة عند وجود دول
-- الأكثر دعمًا لكل دولة يظهر **بصورته فقط**، وفقاعات الخمسة الأوائل بظلال ملوّنة حسب المركز (ذهبي/فضي/برونزي…)
+### كيف تعمل مجرة المتفاعلين وترتيب الأشخاص؟
+- **أي حدث** من أي متفاعل (تعليق/هدية/لايك/متابعة/مشاركة/دخول) يُدخل **صورته** في المجرة ويرفع رصيده الشخصي
+- النقاط الشخصية: تعليق **٥** (بتهدئة ٢٠ ثانية ضد التكرار)، متابعة **٨**، مشاركة **١٠**، لايك **نقطة كل ٥**، وهدية **ألماساتها ×٢**
+- العمود الأيمن يعرض **الأشخاص الخمسة الأكثر تفاعلًا**: صورتهم الدائرية واسمهم ونقاطهم — والأول بتاج ذهبي 👑 وظلال ملوّنة حسب المركز (ذهبي/فضي/برونزي…)
+- **مجرة صور واحدة** واسعة تملأ الثلثين العلويين خلف البطاقة والقائمة بحركات متجددة: مدار متنفس، دوامة نابضة، شريط موجي، إمالة جيروسكوبية — وصاحب الرصيد الأعلى في منتصفها الأكبر الأوضح باسمه تحت صورته
+- دوريًا تنحدر الصور بانسياب هادئ كشلال حتى فوق صندوق الأرورا ثم تعود مجرة، وتذوب جزئيًا خلف اللوحة عند وجود متفاعلين
 - صندوق الأرورا يردّ بذكاء على التحيات والصلاة على النبي **بنفس لغة التعليق** عربي/إنجليزي وبصيغ متعددة
 
 ### بناء تطبيقات سطح المكتب (الطريقة الموصى بها للكمبيوتر)
@@ -74,7 +74,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 |---|---|
 | صفحة بيضاء / لا تعمل الروابط | الجسر غير شغال — شغّل `START.bat` واترك نافذته مفتوحة |
 | لا أحداث من تيك توك | تحقق من اسم المستخدم في لوحة التحكم ومن أن البث مباشر فعليًا |
-| الأعلام تظهر رموزًا (EG) | لا إنترنت — تُجلب الأعلام من FlagCDN، وبدون نت تظهر الرموز بدلًا منها |
+| صور المتفاعلين تظهر حروفًا فقط | طبيعي لمن لا صورة بروفايل له — يظهر حرفه الأول تلقائيًا |
 | الأزرار ظاهرة على البث | استخدم رابط `?clean=1` كمصدر متصفح |
 | منفذ 8080 مشغول | أغلق أي جسر آخر شغال ثم أعد التشغيل |
 
@@ -116,12 +116,12 @@ Every overlay window has on-screen controls at the bottom-left (hidden with `?cl
 
 The **web control panel** (`/control`) shows bridge/TikTok status, remote-controls same-browser windows (theme/live/simulate/test/reset), and includes a live preview of both overlays. With the desktop apps, use the buttons inside the overlay window itself.
 
-### How the Countries board works
-- A viewer writes their **country name** (Arabic/English), its **code**, or sends its **flag** 🇪🇬 in a comment to register for that country — their **first choice locks for the whole live**
-- Points: country comment **5**, follow **8**, share **10**, likes **1 per 5**, gifts **diamonds ×2**
-- The **top 5** show in a wide right column with a real flag image, name, points, follower count and top supporter — the leader gets a 👑 golden effect
-- Two wide background **flag galaxies** fill the upper two-thirds behind the card and board (Arab main + smaller European) with synchronized renewing motions: breathing orbit, pulsing spiral, sine ribbon, gyroscope tilt — and they periodically alternate as a flag train crossing the aurora strip area, then melt partly behind the board
-- Each country's top supporter shows as **photo only**, and the top-5 bubbles have rank-colored shadows (gold/silver/bronze…)
+### How the people galaxy & leaderboard work
+- **Any event** from any viewer (comment/gift/like/follow/share/join) puts **their photo** into the galaxy and raises their personal score
+- Personal points: comment **5** (20s anti-spam cooldown), follow **8**, share **10**, likes **1 per 5**, gifts **diamonds ×2**
+- The right column shows the **top 5 most-interactive people**: circular photo, name and points — the leader with a 👑 crown and rank-colored shadows (gold/silver/bronze…)
+- One wide **photo galaxy** fills the upper two-thirds behind the card and board with renewing motions: breathing orbit, pulsing spiral, sine ribbon, gyroscope tilt — the highest scorer stays pinned at its center, largest and clearest, with their name under their photo
+- Periodically the photos gently stream down like a calm waterfall to just above the aurora strip, then return to orbit — and they melt partly behind the board when people are ranked
 - The aurora box replies intelligently to greetings and blessings on the Prophet **in the commenter's own language** (Arabic/English), with varied wordings
 
 ### Building the desktop apps (recommended on PC)
@@ -136,7 +136,7 @@ Produces `IslamPrinterS.exe` / `IslamCountries.exe` in the folder root plus a de
 |---|---|
 | Blank page / links don't load | Bridge isn't running — launch `START.bat` and keep its window open |
 | No TikTok events | Check your username in the control panel and that you are actually live |
-| Flags show as letters (EG) | No internet — flags come from FlagCDN; offline they fall back to codes |
+| People show as initials only | Normal for viewers without a profile photo — their initial shows automatically |
 | Buttons visible on stream | Use the `?clean=1` URL as your browser source |
 | Port 8080 busy | Close any other running bridge, then relaunch |
 

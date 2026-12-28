@@ -1107,157 +1107,121 @@
     return best;
   }
 
-  const BOARD_KEY = 'countries-board-v1';
+  /* ===== لوحة الأكثر تفاعلًا: الأشخاص لا الدول (بلا أعلام) ===== */
+  const BOARD_KEY = 'interactors-board-v1';
+  const OLD_BOARD_KEY = 'countries-board-v1';
   const BOARD_TOP_N = 5;
-  const PTS = { comment: 5, follow: 8, share: 10, likePer: 5, giftDiamond: 2 };
-  let board = {};
-  let userLastCountry = {};
-  let userCountryLock = {}; /* أول دولة ذكرها المتابع في اللايف هي دولته لآخر اللايف (لا تتبدل أبدًا) */
+  const PTS = { comment: 5, follow: 8, share: 10, likePer: 5, giftDiamond: 2, join: 1 };
+  let persons = {}; /* key -> {name, avatar, score, carry, lastC, lastF, lastS, lastAt} */
   const boardEls = {};
   let boardSaveT = null;
   function boardKeyOf(u) { return cleanName(u).toLowerCase(); }
-  function boardEntry(code) {
-    if (!board[code]) board[code] = { code: code, points: 0, members: {} };
-    return board[code];
-  }
-  function boardMember(entry, user, avatar) {
+  function personEntry(user, avatar) {
     const k = boardKeyOf(user);
-    let mem = entry.members[k];
-    if (!mem) {
-      mem = { name: cleanName(user), avatar: avatar || '', pts: 0, lastC: 0, lastF: 0, lastS: 0, carry: 0, joinedAt: Date.now() };
-      entry.members[k] = mem;
+    let p = persons[k];
+    if (!p) {
+      p = { name: cleanName(user), avatar: avatar || '', score: 0, carry: 0, lastC: 0, lastF: 0, lastS: 0, lastAt: Date.now() };
+      persons[k] = p;
     } else {
-      mem.name = cleanName(user);
-      if (avatar) mem.avatar = avatar;
+      p.name = cleanName(user);
+      if (avatar) p.avatar = avatar;
     }
-    return mem;
+    return p;
   }
-  function boardAward(entry, mem, add) {
+  function personAward(p, add) {
     if (!add) return 0;
-    entry.points += add;
-    mem.pts += add;
+    p.score += add;
+    p.lastAt = Date.now();
     renderBoard();
     saveBoardSoon();
     return add;
   }
-  function boardComment(user, avatar, code) {
-    const uk = boardKeyOf(user);
-    /* قفل الاختيار الأول: من اختار دولة أول اللايف تبقى دولته لآخره —
-       ذكر دولة أخرى لاحقًا لا ينقله ولا يضيف نقاطًا لها */
-    const lock = userCountryLock[uk];
-    if (lock && lock !== code) return 0;
-    if (!lock) userCountryLock[uk] = code;
-    const e = boardEntry(code);
-    const mem = boardMember(e, user, avatar);
-    userLastCountry[uk] = code;
+  /* أي حدث من شخص يرفع رصيده ويدخله مجرة الصور ـ الهدية الأقوى تأثيرًا */
+  function personTouch(user, avatar, kind, msg) {
+    msg = msg || {};
+    const p = personEntry(user, avatar);
+    if (typeof ensureGalaxyOrb === 'function') ensureGalaxyOrb(p);
     const now = Date.now();
-    if (now - (mem.lastC || 0) < 20000) { renderBoard(); return 0; }
-    mem.lastC = now;
-    return boardAward(e, mem, PTS.comment);
-  }
-  function boardAction(user, avatar, kind) {
-    const code = userLastCountry[boardKeyOf(user)];
-    if (!code || !board[code]) return 0;
-    const e = board[code];
-    const mem = boardMember(e, user, avatar);
-    const now = Date.now();
-    const field = kind === 'follow' ? 'lastF' : 'lastS';
-    if (now - (mem[field] || 0) < 15000) return 0;
-    mem[field] = now;
-    return boardAward(e, mem, kind === 'follow' ? PTS.follow : PTS.share);
-  }
-  function boardGift(user, avatar, diamonds, count) {
-    const code = userLastCountry[boardKeyOf(user)];
-    if (!code || !board[code]) return 0;
-    const e = board[code];
-    const mem = boardMember(e, user, avatar);
-    const per = Math.max(2, (Number(diamonds) || 0) * PTS.giftDiamond);
-    return boardAward(e, mem, per * Math.max(1, Number(count) || 1));
-  }
-  function boardLike(user, avatar, count) {
-    const code = userLastCountry[boardKeyOf(user)];
-    if (!code || !board[code]) return 0;
-    const e = board[code];
-    const mem = boardMember(e, user, avatar);
-    mem.carry += Math.max(0, Number(count) || 0);
-    const add = Math.floor(mem.carry / PTS.likePer);
-    mem.carry = mem.carry % PTS.likePer;
-    return boardAward(e, mem, add);
-  }
-  function sortedBoard() {
-    return Object.keys(board).map((c) => board[c]).sort((a, b) =>
-      (b.points - a.points) || (Object.keys(b.members).length - Object.keys(a.members).length));
-  }
-  function topMemberOf(e) {
-    let best = null;
-    for (const k in e.members) {
-      const mem = e.members[k];
-      if (!best || mem.pts > best.pts) best = mem;
+    if (kind === 'comment') {
+      if (now - (p.lastC || 0) < 20000) { renderBoard(); return 0; }
+      p.lastC = now;
+      return personAward(p, PTS.comment);
     }
-    return best;
+    if (kind === 'follow') {
+      if (now - (p.lastF || 0) < 15000) return 0;
+      p.lastF = now;
+      return personAward(p, PTS.follow);
+    }
+    if (kind === 'share') {
+      if (now - (p.lastS || 0) < 15000) return 0;
+      p.lastS = now;
+      return personAward(p, PTS.share);
+    }
+    if (kind === 'join') return personAward(p, PTS.join);
+    if (kind === 'gift') {
+      const per = Math.max(2, (Number(msg.diamonds) || 0) * PTS.giftDiamond);
+      return personAward(p, per * Math.max(1, Number(msg.count) || 1));
+    }
+    if (kind === 'like') {
+      p.carry = (p.carry || 0) + Math.max(0, Number(msg.count) || 0);
+      const add = Math.floor(p.carry / PTS.likePer);
+      p.carry = p.carry % PTS.likePer;
+      return personAward(p, add);
+    }
+    return 0;
   }
-  function ensureBoardEl(code) {
-    let rec = boardEls[code];
+  function sortedPersons() {
+    return Object.keys(persons).map((k) => persons[k]).sort((a, b) => b.score - a.score);
+  }
+  function ensureBoardEl(key) {
+    let rec = boardEls[key];
     if (rec) return rec;
     const el = div('rc lane-l country-bub');
-    /* صورة علم حقيقية (FlagCDN) — ويندوز يعرض رموز 🇪🇬 كحروف، والبديل عند غياب النت: الرمز نفسه */
-    const fl = span('country-flag');
-    const flImg = document.createElement('img');
-    flImg.className = 'country-flag-img';
-    flImg.alt = code;
-    flImg.src = 'https://flagcdn.com/w160/' + code.toLowerCase() + '.png';
-    const flCode = span('country-flag-code');
-    flCode.textContent = flagOf(code);
-    flCode.style.display = 'none';
-    flImg.addEventListener('error', () => { flImg.style.display = 'none'; flCode.style.display = ''; });
-    fl.append(flImg, flCode);
+    /* الشخص نفسه: صورته الدائرية أولًا بلا أي علم أو رمز دولة */
+    const av = span('person-av');
     const body = div('rc-body');
     const nameEl = div('country-name');
     const statsEl = div('country-stats');
-    const topEl = div('country-top');
-    body.append(nameEl, statsEl, topEl);
-    el.append(fl, body);
+    body.append(nameEl, statsEl);
+    el.append(av, body);
     el.style.bottom = SIDE_BASE + 'px';
     el.style.setProperty('--jx', '0px');
     el.style.setProperty('--rot', '0deg');
     tapeLines.appendChild(el);
-    rec = { el: el, nameEl: nameEl, statsEl: statsEl, topEl: topEl };
-    boardEls[code] = rec;
+    rec = { el: el, nameEl: nameEl, statsEl: statsEl, avEl: av, avSrc: undefined };
+    boardEls[key] = rec;
     return rec;
   }
   function renderBoard() {
-    const sorted = sortedBoard();
-    sorted.forEach((e, idx) => {
-      const rec = ensureBoardEl(e.code);
-      const def = COUNTRY_MAP[e.code];
+    const sorted = sortedPersons();
+    sorted.forEach((p, idx) => {
+      const key = boardKeyOf(p.name);
+      const rec = ensureBoardEl(key);
       rec.el.classList.remove('rank-1', 'rank-2', 'rank-3', 'rank-4', 'rank-5');
       rec.el.classList.add('rank-' + (idx + 1));
       rec.el.style.display = idx < BOARD_TOP_N ? '' : 'none';
-      rec.el.dataset.code = e.code;
-      rec.nameEl.textContent = (idx === 0 ? '👑 ' : '') + (idx + 1) + '. ' + (def ? def.ar : e.code);
-      rec.statsEl.textContent = fmt(e.points) + ' نقطة • ' + fmt(Object.keys(e.members).length) + ' متابع';
+      rec.el.dataset.user = key;
+      rec.nameEl.textContent = (idx === 0 ? '👑 ' : '') + (idx + 1) + '. ' + p.name;
+      rec.statsEl.textContent = fmt(p.score) + ' نقطة تفاعل';
       rec.statsEl.style.whiteSpace = 'nowrap';
-      const tm = topMemberOf(e);
-      rec.topEl.innerHTML = '';
-      if (tm) {
-        /* الأكثر دعمًا: صورته فقط بلا اسم ولا نقاط */
-        const av = span('country-top-av');
-        fillAvatar(av, tm.avatar, tm.name);
-        rec.topEl.appendChild(av);
+      if (rec.avSrc !== (p.avatar || '')) {
+        rec.avEl.innerHTML = '';
+        fillAvatar(rec.avEl, p.avatar || '', p.name);
+        rec.avSrc = p.avatar || '';
       }
     });
     /* آخر الترتيب في الأسفل والأول (الصدر) في الأعلى */
     let y = SIDE_BASE;
     const visN = Math.min(sorted.length, BOARD_TOP_N);
     for (let i = visN - 1; i >= 0; i--) {
-      const rec = boardEls[sorted[i].code];
+      const rec = boardEls[boardKeyOf(sorted[i].name)];
       if (!rec || rec.el.style.display === 'none') continue;
       const h = rec.el.offsetHeight || 150;
       rec.el.style.bottom = y + 'px';
       y += h + SIDE_GAP;
     }
-    for (const code in boardEls) {
-      if (!board[code]) { boardEls[code].el.remove(); delete boardEls[code]; }
+    for (const key in boardEls) {
+      if (!persons[key]) { boardEls[key].el.remove(); delete boardEls[key]; }
     }
     updateGalaxy();
     updateLeaderFx();
@@ -1266,99 +1230,144 @@
     if (boardSaveT) return;
     boardSaveT = setTimeout(() => {
       boardSaveT = null;
-      try { localStorage.setItem(BOARD_KEY, JSON.stringify(board)); } catch (e) {}
+      try { localStorage.setItem(BOARD_KEY, JSON.stringify(persons)); } catch (e) {}
     }, 250);
   }
   function loadBoard() {
     try {
       const raw = localStorage.getItem(BOARD_KEY);
-      if (raw) board = JSON.parse(raw) || {};
-    } catch (e) { board = {}; }
-    /* اشتقاق أقفال الاختيار الأول من الأعضاء المحفوظين (الأقدم انضمامًا) */
-    userCountryLock = {};
-    const lockAt = {};
-    for (const code in board) {
-      const e = board[code];
-      if (!e || !e.members) continue;
-      for (const k in e.members) {
-        const ja = (e.members[k] && e.members[k].joinedAt) || 0;
-        if (!userCountryLock[k] || ja < lockAt[k]) { userCountryLock[k] = code; lockAt[k] = ja; }
+      if (raw) { persons = JSON.parse(raw) || {}; return; }
+    } catch (e) { persons = {}; }
+    /* هجرة أولى من لوحة الدول القديمة: مجموع نقاط كل عضو يصبح رصيده الشخصي */
+    try {
+      const oldRaw = localStorage.getItem(OLD_BOARD_KEY);
+      if (oldRaw) {
+        const old = JSON.parse(oldRaw) || {};
+        for (const code in old) {
+          const e = old[code];
+          if (!e || !e.members) continue;
+          for (const k in e.members) {
+            const m = e.members[k];
+            if (!m || !m.name) continue;
+            const p = personEntry(m.name, m.avatar || '');
+            p.score += (Number(m.pts) || 0);
+          }
+        }
+        if (Object.keys(persons).length) saveBoardSoon();
       }
-    }
-    userLastCountry = {};
-    for (const k in userCountryLock) userLastCountry[k] = userCountryLock[k];
-    renderBoard();
+    } catch (e) { /* تجاهل بيانات قديمة تالفة */ }
   }
   function resetBoard() {
-    board = {};
-    userLastCountry = {};
-    userCountryLock = {};
+    persons = {};
     try { localStorage.removeItem(BOARD_KEY); } catch (e) {}
     renderBoard();
+    clearGalaxyOrbs();
   }
 
-  /* ===== مجرة الدول: أعلام أبرز الدول تدور بمدارات إهليجية في مكان اللوحة قبل أول تسجيل،
-     وعند أول حدث تذوب شفافة ومموهة خلف اللوحة (ومضة خفيفة مع كل حدث) ===== */
+  /* ===== مجرة المتفاعلين: صور المشاركين تدور بمدارات إهليجية بالخلفية،
+     والأكثر تفاعلًا في المنتصف الأكبر الأوضح — وتذوب جزئيًا خلف اللوحة ===== */
   const galaxyEl = $('countryGalaxy');
-  const galaxyEuEl = $('countryGalaxyEu');
   const galaxyOrbs = [];
+  const galaxyByUser = new Map();
+  let galaxySeq = 0;
   let galaxyFlashT = null;
   function updateGalaxy() {
-    const has = Object.keys(board).length > 0;
-    for (const g of [galaxyEl, galaxyEuEl]) {
-      if (!g) continue;
-      g.classList.toggle('galaxy-dim', has);
-      if (has) g.classList.add('galaxy-flash');
-    }
+    if (!galaxyEl) return;
+    const has = Object.keys(persons).length > 0;
+    galaxyEl.classList.toggle('galaxy-dim', has);
     if (has) {
+      galaxyEl.classList.add('galaxy-flash');
       if (galaxyFlashT) clearTimeout(galaxyFlashT);
-      galaxyFlashT = setTimeout(() => { if (galaxyEl) galaxyEl.classList.remove('galaxy-flash'); if (galaxyEuEl) galaxyEuEl.classList.remove('galaxy-flash'); }, 650);
+      galaxyFlashT = setTimeout(() => galaxyEl.classList.remove('galaxy-flash'), 650);
     }
   }
-  function buildGalaxy(container, codes, cx, cy, ryF, ringRx, starCount, rxBase, rxStep, isEu, snakeOff) {
-    if (!container) return;
-    ringRx.forEach((rx) => {
+  function setOrbPhoto(o, avatar) {
+    const old = o.clip.querySelector('img');
+    if (old) old.remove();
+    o.img = null;
+    if (avatar) {
+      const img = document.createElement('img');
+      img.alt = o.name;
+      img.src = avatar;
+      img.addEventListener('error', () => img.remove());
+      o.clip.appendChild(img);
+      o.img = img;
+    }
+  }
+  function addGalaxyOrb(person) {
+    const key = boardKeyOf(person.name);
+    let o = galaxyByUser.get(key);
+    if (o) return o;
+    if (galaxyOrbs.length >= 18) {
+      let mi = 0;
+      for (let i = 1; i < galaxyOrbs.length; i++) {
+        const si = persons[galaxyOrbs[i].userKey] ? persons[galaxyOrbs[i].userKey].score : 0;
+        const sm = persons[galaxyOrbs[mi].userKey] ? persons[galaxyOrbs[mi].userKey].score : 0;
+        if (si < sm) mi = i;
+      }
+      const ev = galaxyOrbs.splice(mi, 1)[0];
+      ev.el.remove();
+      galaxyByUser.delete(ev.userKey);
+    }
+    const orb = div('galaxy-orb galaxy-photo');
+    const clip = span('galaxy-photo-clip');
+    const init = span('av-init');
+    init.textContent = (String(person.name || '').trim().charAt(0) || '?');
+    clip.appendChild(init);
+    orb.appendChild(clip);
+    const nm = span('galaxy-orb-name');
+    nm.textContent = person.name;
+    nm.style.display = 'none';
+    orb.appendChild(nm);
+    galaxyEl.appendChild(orb);
+    const idx = galaxySeq++;
+    const rx = 150 + (idx % 5) * 46 + (idx % 3) * 8;
+    o = { el: orb, clip: clip, img: null, userKey: key, name: person.name, nameEl: nm, idx: idx, cx: 540, cy: 430, rx: rx, ry: Math.round(rx * 0.58), speed: 0.00016 * (1 + (idx % 4) * 0.18), phase: idx * (Math.PI * 2 / 18) };
+    if (person.avatar) setOrbPhoto(o, person.avatar);
+    galaxyOrbs.push(o);
+    galaxyByUser.set(key, o);
+    return o;
+  }
+  function ensureGalaxyOrb(person) {
+    const o = addGalaxyOrb(person);
+    if (!o) return null;
+    o.name = person.name;
+    if (o.nameEl) o.nameEl.textContent = person.name;
+    if (person.avatar && (!o.img || o.img.getAttribute('src') !== person.avatar)) setOrbPhoto(o, person.avatar);
+    return o;
+  }
+  function clearGalaxyOrbs() {
+    for (const o of galaxyOrbs) o.el.remove();
+    galaxyOrbs.length = 0;
+    galaxyByUser.clear();
+  }
+  function seedGalaxyFromBoard() {
+    sortedPersons().slice(0, 12).reverse().forEach((p) => { if (p.score > 0) addGalaxyOrb(p); });
+    updateLeaderFx();
+  }
+  function initGalaxy() {
+    if (!galaxyEl) return;
+    [170, 270, 355].forEach((rx) => {
       const ring = div('galaxy-ring');
       ring.style.width = rx * 2 + 'px';
-      ring.style.height = Math.round(rx * ryF * 2) + 'px';
-      container.appendChild(ring);
+      ring.style.height = Math.round(rx * 1.16) + 'px';
+      galaxyEl.appendChild(ring);
     });
-    const contW = container.clientWidth || 1080;
-    const contH = container.clientHeight || 1280;
-    for (let i = 0; i < starCount; i++) {
+    const contW = galaxyEl.clientWidth || 1080;
+    const contH = galaxyEl.clientHeight || 1280;
+    for (let i = 0; i < 30; i++) {
       const st = div('galaxy-star');
       st.style.left = (20 + Math.random() * (contW - 40)) + 'px';
       st.style.top = (16 + Math.random() * (contH - 32)) + 'px';
       st.style.animationDelay = (-Math.random() * 2.6).toFixed(2) + 's';
       const sc = 0.6 + Math.random() * 1.1;
       st.style.transform = 'scale(' + sc.toFixed(2) + ')';
-      container.appendChild(st);
+      galaxyEl.appendChild(st);
     }
-    codes.forEach((code, i) => {
-      const orb = div('galaxy-orb');
-      const img = document.createElement('img');
-      img.alt = code;
-      img.src = 'https://flagcdn.com/w160/' + code.toLowerCase() + '.png';
-      img.addEventListener('error', () => orb.remove());
-      const nm = span('galaxy-orb-name');
-      nm.textContent = COUNTRY_MAP[code] ? COUNTRY_MAP[code].ar : code;
-      nm.style.display = 'none';
-      orb.appendChild(img);
-      orb.appendChild(nm);
-      container.appendChild(orb);
-      const rx = rxBase + (i % 5) * rxStep + (i % 3) * 8;
-      galaxyOrbs.push({ el: orb, code: code, nameEl: nm, eu: !!isEu, idx: i, cx: cx, cy: cy, snakeOff: snakeOff || 0, rx: rx, ry: Math.round(rx * ryF), speed: 0.00016 * (1 + (i % 4) * 0.18), phase: i * (Math.PI * 2 / codes.length) });
-    });
-  }
-  function initGalaxy() {
-    /* المجرة الرئيسية: أعلام عربية خالصة — والمصغرة أسفلها: أعلام أوروبا */
-    buildGalaxy(galaxyEl, ['EG', 'SA', 'PS', 'AE', 'QA', 'JO', 'KW', 'BH', 'OM', 'LB', 'MA', 'DZ', 'TN', 'IQ', 'SY', 'YE'], 540, 430, 0.58, [170, 270, 355], 34, 150, 46, false, 13000);
-    buildGalaxy(galaxyEuEl, ['GB', 'FR', 'DE', 'IT', 'ES', 'PT', 'NL', 'IE', 'SE', 'DK', 'FI', 'PL', 'CZ', 'GR', 'UA', 'TR'], 790, 950, 0.55, [100, 170, 240], 18, 95, 34, true, 0);
     const loop = (t) => {
       if (!document.hidden && galaxyOrbs.length) {
         const ss = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
-        /* أوزان الحركات الأربع المتزامنة للمجرتين (دورة 36 ثانية):
-           مدار أساسي ← دوامة نابضة ← شريط موجي ← إمالة جيروسكوبية ← عودة */
+        /* الحركات الأربع المتزامنة (دورة 36 ثانية): مدار متنفس ← دوامة نابضة ← شريط موجي ← إمالة جيروسكوبية */
         const cycM = t % 36000;
         let wO = 0, wS = 0, wR = 0, wT = 0;
         if (cycM < 10500) wO = 1;
@@ -1371,66 +1380,57 @@
         else { const f = ss((cycM - 34500) / 1500); wT = 1 - f; wO = f; }
         const spiralP = (cycM >= 12000 && cycM < 20000) ? (cycM - 12000) / 6500 : 0;
         const tiltP = (cycM >= 28000 && cycM < 36000) ? (cycM - 28000) / 6500 : 0;
-        /* رحلة القطار الخاصة لكل مجرة (منزاحة 13 ثانية بينهما) — أثناءها ترتفع فوق صندوق الأرورا */
-        const trainG = (off) => {
-          const cyc = (t + off) % 26000;
-          let g = 0;
-          if (cyc > 16000 && cyc < 19000) g = ss((cyc - 16000) / 3000);
-          else if (cyc >= 19000 && cyc < 22500) g = 1;
-          else if (cyc >= 22500) g = 1 - ss((cyc - 22500) / 3500);
-          if (auroraStripEl && auroraStripEl.classList.contains('show')) g = 0;
-          return g;
-        };
-        const gMain = trainG(13000), gEu = trainG(0);
-        if (galaxyEl) galaxyEl.style.zIndex = gMain > 0 ? '15' : '2';
-        if (galaxyEuEl) galaxyEuEl.style.zIndex = gEu > 0 ? '15' : '3';
-        for (const o of galaxyOrbs) {
+        /* الانسياب الهادئ: دورة 30 ثانية — هبوط بطيء ناعم كشلال صور حتى فوق صندوق الأرورا،
+           تمايل هادئ، ثم صعود بطيء. إذا ظهر الصندوق تعود فورًا حتى لا تحجب الدعاء. */
+        const cycS = t % 30000;
+        let gStream = 0;
+        if (cycS > 15000 && cycS < 21000) gStream = ss((cycS - 15000) / 6000);
+        else if (cycS >= 21000 && cycS < 25000) gStream = 1;
+        else if (cycS >= 25000) gStream = 1 - ss((cycS - 25000) / 5000);
+        if (auroraStripEl && auroraStripEl.classList.contains('show')) gStream = 0;
+        galaxyEl.style.zIndex = gStream > 0 ? '15' : '2';
+        for (let oi = 0; oi < galaxyOrbs.length; oi++) {
+          const o = galaxyOrbs[oi];
           if (!o.el.isConnected) continue;
           const a = t * o.speed + o.phase;
           const front = (Math.sin(a) + 1) / 2;
           const isL = o.el.classList.contains('galaxy-orb-leader');
-          const breathe = 1 + (o.eu ? 0.05 : 0.07) * Math.sin(t * 0.0011 + o.phase * 2);
-          const bob = Math.sin(t * 0.0022 + o.phase * 3) * (o.eu ? 5 : 8);
+          const breathe = 1 + 0.07 * Math.sin(t * 0.0011 + o.phase * 2);
+          const bob = Math.sin(t * 0.0022 + o.phase * 3) * 8;
           const ex = Math.cos(a) * o.rx * breathe;
           const ey = Math.sin(a) * o.ry * breathe;
           const orbitX = o.cx + ex, orbitY = o.cy + ey + bob;
-          /* دوامة نابضة: انكماش + التفاف */
           const spK = Math.sin(Math.min(1, Math.max(0, spiralP)) * Math.PI);
           const spScale = 1 - 0.35 * spK, spTwist = 0.85 * spK;
           const sex = ex * spScale, sey = ey * spScale;
           const spiralX = o.cx + sex * Math.cos(spTwist) - sey * Math.sin(spTwist);
           const spiralY = o.cy + sex * Math.sin(spTwist) + sey * Math.cos(spTwist) + bob;
-          /* شريط موجي أفقي عبر الخلفية */
-          const ribbonX = 90 + o.idx * 58;
-          const ribbonY = o.cy + Math.sin(o.idx * 0.75 - t * 0.006) * 70;
-          /* إمالة جيروسكوبية: تدوير محوري الإهليج */
+          const ribbonX = 70 + oi * 58;
+          const ribbonY = o.cy + Math.sin(oi * 0.75 - t * 0.006) * 70;
           const tiltA = 0.42 * Math.sin(Math.min(1, Math.max(0, tiltP)) * Math.PI * 2);
           const tiltX = o.cx + ex * Math.cos(tiltA) - ey * Math.sin(tiltA);
           const tiltY = o.cy + ex * Math.sin(tiltA) + ey * Math.cos(tiltA) + bob;
           let tx = orbitX * wO + spiralX * wS + ribbonX * wR + tiltX * wT;
           let ty = orbitY * wO + spiralY * wS + ribbonY * wR + tiltY * wT;
           let sc = (0.85 + front * 0.35) * (wO + wS * 1.06 + wR * 1.12 + wT);
-          let snakeGi = 0;
-          /* الأكثر شعبية: ينساب لمنتصف مجرّته فوق النواة، أكبر وأوضح الجميع، ونبض خفيف */
+          let streamGi = 0;
+          /* الأكثر تفاعلًا: ينساب لمنتصف المجرة فوق النواة، أكبر وأوضح الجميع، ونبض خفيف */
           if (isL) { tx = o.cx; ty = o.cy - 18; sc = 1.32 * (1 + 0.05 * Math.sin(t * 0.004)); }
-          /* القطار الدوري: ينزلق لمكان صندوق الأرورا ثم يعود — وإذا ظهر الصندوق يعود فورًا */
-          const g = o.eu ? gEu : gMain;
-          if (g > 0) {
-            const gi = ss(g * 1.35 - o.idx * 0.022);
-            snakeGi = gi;
-            const sx = 120 + o.idx * 54;
-            const sy = 1330 + Math.sin(o.idx * 0.85 - t * 0.007) * 26;
+          if (gStream > 0) {
+            const gi = ss(gStream * 1.3 - oi * 0.015);
+            streamGi = gi;
+            const sx = o.cx + Math.sin(oi * 0.7 - t * 0.002) * 80;
+            const sy = 760 + oi * 26;
             tx = tx + (sx - tx) * gi;
             ty = ty + (sy - ty) * gi;
-            sc = sc * (1 - gi) + 1.18 * gi;
+            sc = sc * (1 - gi) + 1.12 * gi;
           }
           if (o.x === undefined) { o.x = tx; o.y = ty; }
           const k = isL ? 0.07 : 0.4;
           o.x += (tx - o.x) * k;
           o.y += (ty - o.y) * k;
           o.el.style.transform = 'translate(' + o.x.toFixed(1) + 'px,' + o.y.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
-          /* وضوح الأعلام أثناء الحركة: أرضية شفافية عالية، وفي القطار وضوح كامل */
-          o.el.style.opacity = isL ? '1' : (snakeGi > 0 ? ((0.88 + front * 0.12) * (1 - snakeGi) + snakeGi).toFixed(2) : (0.88 + front * 0.12).toFixed(2));
+          o.el.style.opacity = isL ? '1' : (streamGi > 0 ? ((0.88 + front * 0.12) * (1 - streamGi) + streamGi).toFixed(2) : (0.88 + front * 0.12).toFixed(2));
           o.el.style.zIndex = isL ? '20' : String(1 + Math.round(front * 10));
         }
       }
@@ -1438,18 +1438,21 @@
     };
     requestAnimationFrame(loop);
   }
-  /* تأثير الدولة الأكثر شعبية في المجرة: علمها أكبر بحلقة ذهبية واسمها معروض تحتها */
+  /* تأثير الأكثر تفاعلًا في المجرة: صورته أكبر بحلقة ذهبية واسمه معروض تحتها في المنتصف */
   function updateLeaderFx() {
-    const sorted = sortedBoard();
-    const code = sorted.length && sorted[0].points > 0 ? sorted[0].code : null;
+    const sorted = sortedPersons();
+    const top = sorted.length && sorted[0].score > 0 ? sorted[0] : null;
+    const lk = top ? boardKeyOf(top.name) : null;
     for (const o of galaxyOrbs) {
-      const isL = o.code === code;
+      const isL = o.userKey === lk;
       o.el.classList.toggle('galaxy-orb-leader', isL);
       if (o.nameEl) o.nameEl.style.display = isL ? '' : 'none';
     }
   }
   initGalaxy();
   loadBoard();
+  seedGalaxyFromBoard();
+  renderBoard();
   /* زر التيست: جولة كاملة للّوحة بضغطة واحدة (تعليقات دول + هدية + لايك + مشاركة + متابعة) */
   function testCountriesBoard() {
     const acts = [
@@ -2254,11 +2257,11 @@
     const userLevel = Number(msg.level) || 0;
     const fanLevel = Number(msg.fanLevel) || 0;
     const effLevel = noteUserLevel(user, userLevel);
-    if (kind === 'gift') { boardGift(user, avatar, msg.diamonds, msg.count); handleGift(msg); return; }
-    if (kind === 'like') { maybeVipAurora(user, effLevel, avatar); onLike(user, msg.count, avatar); boardLike(user, avatar, msg.count); return; }
+    if (kind === 'gift') { personTouch(user, avatar, 'gift', msg); handleGift(msg); return; }
+    if (kind === 'like') { maybeVipAurora(user, effLevel, avatar); onLike(user, msg.count, avatar); personTouch(user, avatar, 'like', msg); return; }
     /* لوحة الدول: التعليق بالدولة يسجّل صاحبه، والمتابعة/المشاركة ترفع دولته الأخيرة */
-    if (kind === 'comment') { const __ct = detectCountry(msg.text || ''); if (__ct) boardComment(user, avatar, __ct); }
-    else if (kind === 'follow' || kind === 'share') boardAction(user, avatar, kind);
+    if (kind === 'comment') personTouch(user, avatar, 'comment', msg);
+    else if (kind === 'follow' || kind === 'share') personTouch(user, avatar, kind, msg);
     if (isDuplicate(kind, user)) return;
 
     /* كل حدث يُسجَّل في اللوحة ويُطبع كبطاقة ورقية من الطابعة */
@@ -2335,6 +2338,7 @@
         enqueuePrint('share', { user, avatar, level: userLevel, fanLevel: fanLevel, icon: '🔁', label: 'بارك الله فيه' });
       }
     } else if (kind === 'join') {
+      personTouch(user, avatar, 'join', msg);
       maybeVipAurora(user, effLevel, avatar);
       queueOne('join', '👋', user, 'أهلاً وسهلاً', 0, avatar, { level: 0, userLevel: userLevel, fanLevel: fanLevel });
       enqueuePrint('join', { user, avatar, level: userLevel, fanLevel: fanLevel, icon: '👋', label: 'أهلاً وسهلاً' });
@@ -2363,7 +2367,7 @@
         replaced: queueReplaced,
         bursts: pileBursts,
       }),
-      board: () => sortedBoard().map((e) => ({ code: e.code, ar: COUNTRY_MAP[e.code] ? COUNTRY_MAP[e.code].ar : e.code, points: e.points, members: Object.keys(e.members).length, top: topMemberOf(e) ? topMemberOf(e).name : '' })),
+      board: () => sortedPersons().map((p) => ({ name: p.name, points: p.score, avatar: p.avatar || '' })),
       countryOf: (t) => detectCountry(t),
       resetBoard: () => { resetBoard(); return true; },
       testNow: () => { testCountriesBoard(); return true; },
