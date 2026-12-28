@@ -68,11 +68,11 @@
     const fromParam = params.get('theme') || '';
     applyTheme(THEMES.indexOf(fromParam) >= 0 ? fromParam : saved, false);
     if (themeDotsEl) {
-      if ((params.has('obs') || params.has('clean')) && !params.has('presenter')) themeDotsEl.style.display = 'none';
+      if ((params.has('obs') || params.has('clean') || params.has('app')) && !params.has('presenter') && !params.has('preview')) themeDotsEl.style.display = 'none';
       themeDotsEl.querySelectorAll('.theme-dot').forEach((d) => d.addEventListener('click', () => { applyTheme(d.dataset.setTheme); setThemeAuto(false); }));
     }
     if (themeAutoBtnEl) {
-      if ((params.has('obs') || params.has('clean')) && !params.has('presenter')) themeAutoBtnEl.style.display = 'none';
+      if ((params.has('obs') || params.has('clean') || params.has('app')) && !params.has('presenter') && !params.has('preview')) themeAutoBtnEl.style.display = 'none';
       themeAutoBtnEl.addEventListener('click', () => setThemeAuto(!themeAuto));
     }
     paintThemeAutoBtn();
@@ -1845,7 +1845,7 @@
     paintSimBtn();
   }
   if (simBtnEl) {
-    if ((params.has('obs') || params.has('clean')) && !params.has('presenter')) simBtnEl.style.display = 'none';
+    if ((params.has('obs') || params.has('clean') || params.has('app')) && !params.has('presenter') && !params.has('preview')) simBtnEl.style.display = 'none';
     else simBtnEl.addEventListener('click', () => setSimulate(!simOn));
   }
   paintSimBtn();
@@ -1864,7 +1864,7 @@
     if (liveMode) pump();
   }
   if (liveBtnEl) {
-    if ((params.has('obs') || params.has('clean')) && !params.has('presenter')) liveBtnEl.style.display = 'none';
+    if ((params.has('obs') || params.has('clean') || params.has('app')) && !params.has('presenter') && !params.has('preview')) liveBtnEl.style.display = 'none';
     else liveBtnEl.addEventListener('click', () => setLiveMode(!liveMode));
   }
   paintLiveBtn();

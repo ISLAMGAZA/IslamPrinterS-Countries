@@ -34,7 +34,7 @@ This project is **completely free with no copyright — for everyone**. If it be
 ### إضافة العرض إلى البث (على الكمبيوتر — جودة أصلية)
 **الطريقة الموصى بها — تطبيقات سطح المكتب (جودة كاملة بلا ضغط متصفح):**
 1. شغّل **`IslamCountries.exe`** أو **`IslamPrinterS.exe`** (الجاهزان في جذر الحزمة، أو ابنِهما من `apps/`) — يفتح مباشرة **بوضع الالتقاط**: نافذة **1080×1920** كاملة الدقة بلا شريط عنوان، جاهزة للالتقاط.
-   - للبث النظيف: أضِف وسيط **`--clean`** (مثل: `IslamCountries.exe --clean`) فتختفي أدوات التحكم من النافذة تمامًا خلال البث، وتتحكم بها من **صفحة التحكم الويب** (`/control`) التي تصل أوامرها للتطبيق عبر الجسر.
+   - في **وضع الالتقاط الافتراضي أدوات التحكم مخفية أصلًا** عن النافذة الملتقطة (لا تظهر للبث أبدًا) وتتحكم بها من **صفحة التحكم الويب** (`/control`) التي تصل أوامرها للتطبيق عبر الجسر. (وسيط `--clean` اختياري لمن يريد إخفاءها أيضًا في المعاينة.)
    - للمعاينة المصغّرة بأزرار ظاهرة أمامك: شغّله بـ `--preview` (الأزرار تبقى مرئية لك في نافذة المعاينة غير الملتقطة).
 2. في TikTok LIVE Studio أو OBS أضف **Window Capture (التقاط نافذة)** واختر نافذة التطبيق — ستحصل على صورة الأصل بكسل-بكسل، بينما مصدر المتصفح يُصغّر الصورة ويضغطها فتضعف الجودة.
 
@@ -98,7 +98,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ### Adding the overlay to your stream
 **Recommended — desktop apps (full quality, no browser compression):**
 1. Run **`IslamCountries.exe`** or **`IslamPrinterS.exe`** (prebuilt in the package root, or build from `apps/`) — it opens directly in **capture mode**: a full-resolution **1080×1920** window with no title bar, ready to capture.
-   - For a clean stream: add the **`--clean`** flag (e.g. `IslamCountries.exe --clean`) so no control buttons appear in the captured window at all, and operate everything from the **web control panel** (`/control`), whose commands reach the app through the bridge.
+   - In the **default capture mode the control buttons are already hidden** from the captured window (never shown on stream); operate everything from the **web control panel** (`/control`), whose commands reach the app through the bridge. (`--clean` is optional if you also want them hidden in preview.)
    - For a small preview window with on-screen buttons for yourself: launch with `--preview` (buttons stay visible in that preview window, which you don't capture).
 2. In TikTok LIVE Studio or OBS add a **Window Capture** source and pick the app window — you get pixel-perfect source quality, while a browser source downscales and compresses the picture.
 
