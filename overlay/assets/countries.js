@@ -898,7 +898,7 @@
   /* مكدّس جانبي ملاصق للصورة المطبوعة: فقاعات متراصة بارتفاعاتها الحقيقية وفجوة صغيرة ثابتة بينها
      (بلا فراغات بعيدة وبلا تداخل)، وعند اختفاء فقاعة ينزل الباقي بانسياب ليغلق مكانها. */
   const SIDE_LIFE_MS = (DEMO || SIMULATE) ? 9000 : 60000;   // عمر كل حدث جانبي (التجريبي/المحاكاة ٩ ثوانٍ، اللايف دقيقة)
-  const SIDE_BASE = 590;        // قاع أدنى فقاعة من أسفل الحاوية (فوق سطر الذكر مباشرة)
+  const SIDE_BASE = 510;        // قاع أدنى صف من القائمة اليمنى (ينتهي فوق صندوق الأرورا مباشرة)
   const SIDE_GAP = 18;          // فجوة ثابتة صغيرة بين الفقاعات المتراصة
   const SIDE_MAX = 4;           // أقصى فقاعات ظاهرة معًا (٤ لتناسق الشكل)
   const SIDE_TOP_MAX = 1460;    // أقصى امتداد رأسي للمكدس (يبقي قمته أسفل اللوحة العلوية)
@@ -1318,7 +1318,7 @@
     galaxyEl.appendChild(orb);
     const idx = galaxySeq++;
     const rx = 150 + (idx % 5) * 46 + (idx % 3) * 8;
-    o = { el: orb, clip: clip, img: null, userKey: key, name: person.name, nameEl: nm, idx: idx, cx: 540, cy: 430, rx: rx, ry: Math.round(rx * 0.58), speed: 0.00016 * (1 + (idx % 4) * 0.18), phase: idx * (Math.PI * 2 / 18) };
+    o = { el: orb, clip: clip, img: null, userKey: key, name: person.name, nameEl: nm, idx: idx, cx: 540, cy: 520, rx: rx, ry: Math.round(rx * 0.58), speed: 0.00016 * (1 + (idx % 4) * 0.18), phase: idx * (Math.PI * 2 / 18) };
     if (person.avatar) setOrbPhoto(o, person.avatar);
     galaxyOrbs.push(o);
     galaxyByUser.set(key, o);
@@ -1401,7 +1401,7 @@
           const sex = ex * spScale, sey = ey * spScale;
           const spiralX = o.cx + sex * Math.cos(spTwist) - sey * Math.sin(spTwist);
           const spiralY = o.cy + sex * Math.sin(spTwist) + sey * Math.cos(spTwist) + bob;
-          const ribbonX = 70 + oi * 58;
+          const ribbonX = 70 + oi * 64;
           const ribbonY = o.cy + Math.sin(oi * 0.75 - t * 0.006) * 70;
           const tiltA = 0.42 * Math.sin(Math.min(1, Math.max(0, tiltP)) * Math.PI * 2);
           const tiltX = o.cx + ex * Math.cos(tiltA) - ey * Math.sin(tiltA);
@@ -1415,8 +1415,11 @@
           if (gStream > 0) {
             const gi = ss(gStream * 1.3 - oi * 0.015);
             streamGi = gi;
-            const sx = 120 + oi * 54;
-            const sy = 1330 + Math.sin(oi * 0.85 - t * 0.007) * 26;
+            /* عنقود ضوئي هادئ: الصور تتجمع كعنقود دائري نابض فوق مكان صندوق الأرورا (بدل خط الثعبان) */
+            const cAng = oi * 2.399963;
+            const cRad = 16 * Math.sqrt(oi + 1) * (1 + 0.06 * Math.sin(t * 0.002));
+            const sx = 540 + Math.cos(cAng) * cRad * 1.6;
+            const sy = 1335 + Math.sin(cAng) * cRad * 0.62;
             tx = tx + (sx - tx) * gi;
             ty = ty + (sy - ty) * gi;
             sc = sc * (1 - gi) + 1.12 * gi;
