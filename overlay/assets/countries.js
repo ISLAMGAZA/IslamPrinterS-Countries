@@ -1316,13 +1316,32 @@
       st.style.transform = 'scale(' + sc.toFixed(2) + ')';
       galaxyEl.appendChild(st);
     }
+    /* نقاط منحنى القلب موزعة بالتساوي على طول القوس (تباعد مريح حتى عند قمة القلب) */
+    const heartPts = [], heartCum = [0];
+    for (let hi = 0; hi < 360; hi++) {
+      const ht2 = (hi / 360) * Math.PI * 2 - Math.PI / 2;
+      const hx2 = 260 + (16 * Math.pow(Math.sin(ht2), 3)) * 11.5;
+      const hy2 = 425 - (13 * Math.cos(ht2) - 5 * Math.cos(2 * ht2) - 2 * Math.cos(3 * ht2) - Math.cos(4 * ht2)) * 11 + 12;
+      heartPts.push([hx2, hy2]);
+      if (hi > 0) heartCum.push(heartCum[hi - 1] + Math.hypot(hx2 - heartPts[hi - 1][0], hy2 - heartPts[hi - 1][1]));
+    }
+    const heartTotal = heartCum[heartCum.length - 1] + Math.hypot(heartPts[0][0] - heartPts[359][0], heartPts[0][1] - heartPts[359][1]);
+    function heartPointAt(dist) {
+      let d = ((dist % heartTotal) + heartTotal) % heartTotal;
+      let lo = 0, hi2 = heartCum.length - 1;
+      while (lo < hi2 - 1) { const mid = (lo + hi2) >> 1; if (heartCum[mid] <= d) lo = mid; else hi2 = mid; }
+      const segLen = Math.max(1, heartCum[lo + 1] - heartCum[lo]);
+      const fr = Math.max(0, Math.min(1, (d - heartCum[lo]) / segLen));
+      const p1 = heartPts[lo], p2 = heartPts[(lo + 1) % 360];
+      return [p1[0] + (p2[0] - p1[0]) * fr, p1[1] + (p2[1] - p1[1]) * fr];
+    }
     const loop = (t) => {
       if (!document.hidden && galaxyOrbs.length) {
         const ss = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
-        /* تشكيلات هندسية متزامنة (دورة 84 ثانية):
-           مدار متنفس ← حلقة ← شبكة معينة ← نجمة خماسية ← أذرع حلزونية ← علم فلسطين ← علم مصر ← الربعة الإسلامية ← عودة */
-        const cycM = t % 84000;
-        let wO = 0, wRing = 0, wDia = 0, wStar = 0, wSpiral = 0, wPS = 0, wEG = 0, wRub = 0;
+        /* تشكيلات هندسية هادئة متزامنة (دورة 114 ثانية):
+           مدار ← حلقة ← شبكة ← نجمة ← أذرع ← فلسطين ← مصر ← ربعة ← قلب ← هلال ← زهرة لوتس ← عودة */
+        const cycM = t % 114000;
+        let wO = 0, wRing = 0, wDia = 0, wStar = 0, wSpiral = 0, wPS = 0, wEG = 0, wRub = 0, wHeart = 0, wCres = 0, wLotus = 0;
         if (cycM < 10500) wO = 1;
         else if (cycM < 12000) { const f = ss((cycM - 10500) / 1500); wO = 1 - f; wRing = f; }
         else if (cycM < 19500) wRing = 1;
@@ -1338,7 +1357,13 @@
         else if (cycM < 67500) wEG = 1;
         else if (cycM < 69000) { const f = ss((cycM - 67500) / 1500); wEG = 1 - f; wRub = f; }
         else if (cycM < 78000) wRub = 1;
-        else if (cycM < 79500) { const f = ss((cycM - 78000) / 1500); wRub = 1 - f; wO = f; }
+        else if (cycM < 79500) { const f = ss((cycM - 78000) / 1500); wRub = 1 - f; wHeart = f; }
+        else if (cycM < 88500) wHeart = 1;
+        else if (cycM < 90000) { const f = ss((cycM - 88500) / 1500); wHeart = 1 - f; wCres = f; }
+        else if (cycM < 99000) wCres = 1;
+        else if (cycM < 100500) { const f = ss((cycM - 99000) / 1500); wCres = 1 - f; wLotus = f; }
+        else if (cycM < 109500) wLotus = 1;
+        else if (cycM < 111000) { const f = ss((cycM - 109500) / 1500); wLotus = 1 - f; wO = f; }
         else wO = 1;
         /* محيط الربعة الإسلامية: مربعان متداخلان (0° و45°) */
         const rubPts = [];
@@ -1437,9 +1462,28 @@
           /* ربعة إسلامية: توزيع الصور على محيطي المربعين */
           const rubIdx = Math.floor((oi / Math.max(1, nOrbs)) * rubPts.length) % rubPts.length;
           const rubX = rubPts[rubIdx][0], rubY = rubPts[rubIdx][1];
-          let tx = orbitX * wO + ringX * wRing + diaX * wDia + starX * wStar + spiralX * wSpiral + flagX * (wPS + wEG) + rubX * wRub;
-          let ty = orbitY * wO + ringY * wRing + diaY * wDia + starY * wStar + spiralY * wSpiral + flagY * (wPS + wEG) + rubY * wRub;
-          let sc = (0.85 + front * 0.35) * (wO + wRing * 1.05 + wDia + wStar * 1.08 + wSpiral * 1.03 + wPS + wEG + wRub * 1.05);
+          /* قلب: توزيع بالتساوي على طول قوس منحنى القلب */
+          const heartPt = heartPointAt((oi / Math.max(1, nOrbs)) * heartTotal);
+          const heartX = heartPt[0], heartY = heartPt[1];
+          /* هلال: قوسان دائريان متعاكسان */
+          const cresSplit = Math.max(1, Math.ceil(nOrbs * 0.6));
+          let cresX, cresY;
+          if (oi < cresSplit) {
+            const ca = (-60 + 300 * (oi / Math.max(1, cresSplit - 1))) * Math.PI / 180;
+            cresX = o.cx + Math.cos(ca) * 170; cresY = o.cy + Math.sin(ca) * 170 * 0.92;
+          } else {
+            const cj = oi - cresSplit;
+            const ca = (240 - 300 * (cj / Math.max(1, nOrbs - cresSplit - 1))) * Math.PI / 180;
+            cresX = o.cx + 60 + Math.cos(ca) * 132; cresY = o.cy + Math.sin(ca) * 132 * 0.92;
+          }
+          /* زهرة لوتس: وردة قطبية خماسية البتلات */
+          const lotTh = (oi / Math.max(1, nOrbs)) * Math.PI * 2;
+          const lotR = 185 * Math.sin(5 * lotTh);
+          const lotusX = o.cx + Math.cos(lotTh) * lotR * 1.05;
+          const lotusY = o.cy + Math.sin(lotTh) * lotR * 0.66;
+          let tx = orbitX * wO + ringX * wRing + diaX * wDia + starX * wStar + spiralX * wSpiral + flagX * (wPS + wEG) + rubX * wRub + heartX * wHeart + cresX * wCres + lotusX * wLotus;
+          let ty = orbitY * wO + ringY * wRing + diaY * wDia + starY * wStar + spiralY * wSpiral + flagY * (wPS + wEG) + rubY * wRub + heartY * wHeart + cresY * wCres + lotusY * wLotus;
+          let sc = (0.85 + front * 0.35) * (wO + wRing * 1.05 + wDia + wStar * 1.08 + wSpiral * 1.03 + wPS + wEG + wRub * 1.05 + wHeart * 1.05 + wCres + wLotus * 1.05);
           if (o.el.classList.contains('galaxy-orb-top2')) sc *= 1.14;
           else if (o.el.classList.contains('galaxy-orb-top3')) sc *= 1.08;
           /* الأكثر تفاعلًا: بين الصور في تشكيله كغيره (لا فوقهم في المنتصف)،
@@ -1448,7 +1492,7 @@
           /* نبضة التفاعل: تكبر صورة الفاعل لحظيًا عند حدثه ثم تعود */
           if (o.pulseAt) { const pp = Math.max(0, 1 - (t - o.pulseAt) / 700); sc *= 1 + 0.35 * pp * pp; }
           if (o.x === undefined) { o.x = tx; o.y = ty; }
-          const k = isL ? 0.07 : 0.4;
+          const k = 0.4;
           o.x += (tx - o.x) * k;
           o.y += (ty - o.y) * k;
           o.el.style.transform = 'translate(' + o.x.toFixed(1) + 'px,' + o.y.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
@@ -2400,7 +2444,7 @@
       countryOf: (t) => detectCountry(t),
       resetBoard: () => { resetBoard(); return true; },
       testNow: () => { testCountriesBoard(); return true; },
-      galaxyMode: () => { const c = performance.now() % 84000; return c < 12000 ? 'orbit' : c < 21000 ? 'ring' : c < 30000 ? 'diamond' : c < 39000 ? 'star' : c < 48000 ? 'spiral' : c < 57000 ? 'palestine' : c < 67500 ? 'egypt' : c < 79500 ? 'rub' : 'orbit'; },
+      galaxyMode: () => { const c = performance.now() % 114000; return c < 12000 ? 'orbit' : c < 21000 ? 'ring' : c < 30000 ? 'diamond' : c < 39000 ? 'star' : c < 48000 ? 'spiral' : c < 57000 ? 'palestine' : c < 67500 ? 'egypt' : c < 79500 ? 'rub' : c < 90000 ? 'heart' : c < 100500 ? 'crescent' : c < 111000 ? 'lotus' : 'orbit'; },
       maskName: (t) => maskSensitive(t),
       auroraTrigger: (t) => isAuroraTrigger(t),
       auroraKind: (t) => auroraTriggerKind(t),
