@@ -1,4 +1,4 @@
-/* =========================================================
+﻿/* =========================================================
    طابعة الأذكار — منطق المشهد
    - بطاقات الهدايا تخرج من فتحة الطابعة (خطوات تغذية) وتستقر في رزمة
    - إيصال أحداث مستمر: انضمام/متابعة/مشاركة/إعجاب مجمّع/تعليقات/هدايا
@@ -1779,7 +1779,7 @@
      خيار المحاكاة (?simulate=1): أحداث متنوعة مستمرة بأسماء حقيقية وصور بروفايل حقيقية للفحص
      ========================================================= */
   const SIM_PEOPLE = [
-    ['أحمد الشمري', 'men/32'], ['سارة العتيبي', 'women/44'], ['John Smith', 'men/85'], ['Maria Garcia', 'women/68'],
+    ['أحمد الشمري', 'men/32'], ['سارة العتيبي', ''], ['John Smith', 'men/85'], ['Maria Garcia', 'women/68'],
     ['محمد حسن', 'men/22'], ['Fatima Noor', 'women/12'], ['خالد المنصور', 'men/45'], ['Layla Hassan', 'women/33'],
     ['عمر فاروق', 'men/56'], ['Nour Eldin', 'women/21'], ['يوسف حمدان', 'men/77'], ['Sara Mohamed', 'women/50'],
     ['Khalil Omar', 'men/11'], ['ريم السبيعي', 'women/8'], ['Karim Adel', 'men/64'], ['Hana Khalil', 'women/29'],
@@ -1797,7 +1797,7 @@
   function simFire() {
     const person = SIM_PEOPLE[simPerson++ % SIM_PEOPLE.length];
     const name = person[0];
-    const avatar = 'https://randomuser.me/api/portraits/' + person[1] + '.jpg';
+    const avatar = person[1] ? 'https://randomuser.me/api/portraits/' + person[1] + '.jpg' : '';
     const fanLevel = (simPerson % 4 === 3) ? (2 + (simPerson % 6)) : 0;
     const userLevel = 8 + ((simPerson * 7) % 40);
     const type = SIM_TYPES[simType++ % SIM_TYPES.length];
