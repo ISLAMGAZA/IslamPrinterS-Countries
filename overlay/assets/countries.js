@@ -1230,7 +1230,7 @@
     sorted.forEach((e, idx) => {
       const rec = ensureBoardEl(e.code);
       const def = COUNTRY_MAP[e.code];
-      rec.el.classList.remove('rank-1', 'rank-2', 'rank-3', 'rank-4');
+      rec.el.classList.remove('rank-1', 'rank-2', 'rank-3', 'rank-4', 'rank-5');
       rec.el.classList.add('rank-' + (idx + 1));
       rec.el.style.display = idx < BOARD_TOP_N ? '' : 'none';
       rec.el.dataset.code = e.code;
@@ -1240,9 +1240,10 @@
       const tm = topMemberOf(e);
       rec.topEl.innerHTML = '';
       if (tm) {
+        /* الأكثر دعمًا: صورته فقط بلا اسم ولا نقاط */
         const av = span('country-top-av');
         fillAvatar(av, tm.avatar, tm.name);
-        rec.topEl.append(av, span('country-top-name', 'الأكثر دعمًا: ' + tm.name + ' (' + fmt(tm.pts) + ')'));
+        rec.topEl.appendChild(av);
       }
     });
     /* آخر الترتيب في الأسفل والأول (الصدر) في الأعلى */
@@ -1322,10 +1323,12 @@
       ring.style.height = Math.round(rx * ryF * 2) + 'px';
       container.appendChild(ring);
     });
+    const contW = container.clientWidth || 1080;
+    const contH = container.clientHeight || 1280;
     for (let i = 0; i < starCount; i++) {
       const st = div('galaxy-star');
-      st.style.left = (20 + Math.random() * 480) + 'px';
-      st.style.top = (16 + Math.random() * (cy * 2 - 20)) + 'px';
+      st.style.left = (20 + Math.random() * (contW - 40)) + 'px';
+      st.style.top = (16 + Math.random() * (contH - 32)) + 'px';
       st.style.animationDelay = (-Math.random() * 2.6).toFixed(2) + 's';
       const sc = 0.6 + Math.random() * 1.1;
       st.style.transform = 'scale(' + sc.toFixed(2) + ')';
@@ -1349,43 +1352,77 @@
   }
   function initGalaxy() {
     /* المجرة الرئيسية: أعلام عربية خالصة — والمصغرة أسفلها: أعلام أوروبا */
-    buildGalaxy(galaxyEl, ['EG', 'SA', 'PS', 'AE', 'QA', 'JO', 'KW', 'BH', 'OM', 'LB', 'MA', 'DZ', 'TN', 'IQ', 'SY', 'YE'], 260, 300, 0.62, [105, 175, 232], 26, 82, 34, false, 13000);
-    buildGalaxy(galaxyEuEl, ['GB', 'FR', 'DE', 'IT', 'ES', 'PT', 'NL', 'IE', 'SE', 'DK', 'FI', 'PL', 'CZ', 'GR', 'UA', 'TR'], 260, 122, 0.55, [78, 132, 182], 16, 68, 30, true);
+    buildGalaxy(galaxyEl, ['EG', 'SA', 'PS', 'AE', 'QA', 'JO', 'KW', 'BH', 'OM', 'LB', 'MA', 'DZ', 'TN', 'IQ', 'SY', 'YE'], 540, 430, 0.58, [170, 270, 355], 34, 150, 46, false, 13000);
+    buildGalaxy(galaxyEuEl, ['GB', 'FR', 'DE', 'IT', 'ES', 'PT', 'NL', 'IE', 'SE', 'DK', 'FI', 'PL', 'CZ', 'GR', 'UA', 'TR'], 790, 950, 0.55, [100, 170, 240], 18, 95, 34, true, 0);
     const loop = (t) => {
       if (!document.hidden && galaxyOrbs.length) {
+        const ss = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+        /* أوزان الحركات الأربع المتزامنة للمجرتين (دورة 36 ثانية):
+           مدار أساسي ← دوامة نابضة ← شريط موجي ← إمالة جيروسكوبية ← عودة */
+        const cycM = t % 36000;
+        let wO = 0, wS = 0, wR = 0, wT = 0;
+        if (cycM < 10500) wO = 1;
+        else if (cycM < 12000) { const f = ss((cycM - 10500) / 1500); wO = 1 - f; wS = f; }
+        else if (cycM < 18500) wS = 1;
+        else if (cycM < 20000) { const f = ss((cycM - 18500) / 1500); wS = 1 - f; wR = f; }
+        else if (cycM < 26500) wR = 1;
+        else if (cycM < 28000) { const f = ss((cycM - 26500) / 1500); wR = 1 - f; wT = f; }
+        else if (cycM < 34500) wT = 1;
+        else { const f = ss((cycM - 34500) / 1500); wT = 1 - f; wO = f; }
+        const spiralP = (cycM >= 12000 && cycM < 20000) ? (cycM - 12000) / 6500 : 0;
+        const tiltP = (cycM >= 28000 && cycM < 36000) ? (cycM - 28000) / 6500 : 0;
+        /* رحلة القطار الخاصة لكل مجرة (منزاحة 13 ثانية بينهما) — أثناءها ترتفع فوق صندوق الأرورا */
+        const trainG = (off) => {
+          const cyc = (t + off) % 26000;
+          let g = 0;
+          if (cyc > 16000 && cyc < 19000) g = ss((cyc - 16000) / 3000);
+          else if (cyc >= 19000 && cyc < 22500) g = 1;
+          else if (cyc >= 22500) g = 1 - ss((cyc - 22500) / 3500);
+          if (auroraStripEl && auroraStripEl.classList.contains('show')) g = 0;
+          return g;
+        };
+        const gMain = trainG(13000), gEu = trainG(0);
+        if (galaxyEl) galaxyEl.style.zIndex = gMain > 0 ? '15' : '2';
+        if (galaxyEuEl) galaxyEuEl.style.zIndex = gEu > 0 ? '15' : '3';
         for (const o of galaxyOrbs) {
           if (!o.el.isConnected) continue;
           const a = t * o.speed + o.phase;
           const front = (Math.sin(a) + 1) / 2;
           const isL = o.el.classList.contains('galaxy-orb-leader');
+          const breathe = 1 + (o.eu ? 0.05 : 0.07) * Math.sin(t * 0.0011 + o.phase * 2);
+          const bob = Math.sin(t * 0.0022 + o.phase * 3) * (o.eu ? 5 : 8);
+          const ex = Math.cos(a) * o.rx * breathe;
+          const ey = Math.sin(a) * o.ry * breathe;
+          const orbitX = o.cx + ex, orbitY = o.cy + ey + bob;
+          /* دوامة نابضة: انكماش + التفاف */
+          const spK = Math.sin(Math.min(1, Math.max(0, spiralP)) * Math.PI);
+          const spScale = 1 - 0.35 * spK, spTwist = 0.85 * spK;
+          const sex = ex * spScale, sey = ey * spScale;
+          const spiralX = o.cx + sex * Math.cos(spTwist) - sey * Math.sin(spTwist);
+          const spiralY = o.cy + sex * Math.sin(spTwist) + sey * Math.cos(spTwist) + bob;
+          /* شريط موجي أفقي عبر الخلفية */
+          const ribbonX = 90 + o.idx * 58;
+          const ribbonY = o.cy + Math.sin(o.idx * 0.75 - t * 0.006) * 70;
+          /* إمالة جيروسكوبية: تدوير محوري الإهليج */
+          const tiltA = 0.42 * Math.sin(Math.min(1, Math.max(0, tiltP)) * Math.PI * 2);
+          const tiltX = o.cx + ex * Math.cos(tiltA) - ey * Math.sin(tiltA);
+          const tiltY = o.cy + ex * Math.sin(tiltA) + ey * Math.cos(tiltA) + bob;
+          let tx = orbitX * wO + spiralX * wS + ribbonX * wR + tiltX * wT;
+          let ty = orbitY * wO + spiralY * wS + ribbonY * wR + tiltY * wT;
+          let sc = (0.85 + front * 0.35) * (wO + wS * 1.06 + wR * 1.12 + wT);
+          let snakeGi = 0;
           /* الأكثر شعبية: ينساب لمنتصف مجرّته فوق النواة، أكبر وأوضح الجميع، ونبض خفيف */
-          /* المجرة العلوية: حركة تنفّس موجية في مكانها (المدارات تتمدد وتنقبض كموجة + تمايل عمودي خفيف) */
-          const breathe = o.eu ? 1 : (1 + 0.07 * Math.sin(t * 0.0011 + o.phase * 2));
-          let tx = o.cx + Math.cos(a) * o.rx * breathe;
-          let ty = o.cy + Math.sin(a) * o.ry * breathe + (o.eu ? 0 : Math.sin(t * 0.0022 + o.phase * 3) * 8);
-          let sc = 0.85 + front * 0.35;
-          let euGi = 0;
           if (isL) { tx = o.cx; ty = o.cy - 18; sc = 1.32 * (1 + 0.05 * Math.sin(t * 0.004)); }
-          /* كل مجرة تتحول دوريًا لقطار/ثعبان أعلام ينزلق لمكان صندوق الأرورا ثم يعود مجرة —
-             العلوية منزاحة ٩ ثوانٍ عن السفلية فتتعاقب الرحلتان ولا تجتمعان أبدًا،
-             وإذا ظهر صندوق الأرورا نفسه يعود القطار فورًا لمجرّته حتى لا يحجب الدعاء */
-          {
-            const ss = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
-            const cyc = (t + (o.snakeOff || 0)) % 26000;
-            let g = 0;
-            if (cyc > 16000 && cyc < 19000) g = ss((cyc - 16000) / 3000);
-            else if (cyc >= 19000 && cyc < 22500) g = 1;
-            else if (cyc >= 22500) g = 1 - ss((cyc - 22500) / 3500);
-            if (auroraStripEl && auroraStripEl.classList.contains('show')) g = 0;
-            if (g > 0) {
-              const gi = ss(g * 1.35 - o.idx * 0.022);
-              euGi = gi;
-              const sx = -430 + o.idx * 54;
-              const sy = (o.eu ? 330 : 960) + Math.sin(o.idx * 0.85 - t * 0.007) * 26;
-              tx = tx + (sx - tx) * gi;
-              ty = ty + (sy - ty) * gi;
-              sc = sc * (1 - gi) + 1.18 * gi;
-            }
+          /* القطار الدوري: ينزلق لمكان صندوق الأرورا ثم يعود — وإذا ظهر الصندوق يعود فورًا */
+          const g = o.eu ? gEu : gMain;
+          if (g > 0) {
+            const gi = ss(g * 1.35 - o.idx * 0.022);
+            snakeGi = gi;
+            const sx = 120 + o.idx * 54;
+            const sy = 1330 + Math.sin(o.idx * 0.85 - t * 0.007) * 26;
+            tx = tx + (sx - tx) * gi;
+            ty = ty + (sy - ty) * gi;
+            sc = sc * (1 - gi) + 1.18 * gi;
           }
           if (o.x === undefined) { o.x = tx; o.y = ty; }
           const k = isL ? 0.07 : 0.4;
@@ -1393,7 +1430,7 @@
           o.y += (ty - o.y) * k;
           o.el.style.transform = 'translate(' + o.x.toFixed(1) + 'px,' + o.y.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
           /* وضوح الأعلام أثناء الحركة: أرضية شفافية عالية، وفي القطار وضوح كامل */
-          o.el.style.opacity = isL ? '1' : (euGi > 0 ? ((0.88 + front * 0.12) * (1 - euGi) + 1 * euGi).toFixed(2) : (0.88 + front * 0.12).toFixed(2));
+          o.el.style.opacity = isL ? '1' : (snakeGi > 0 ? ((0.88 + front * 0.12) * (1 - snakeGi) + snakeGi).toFixed(2) : (0.88 + front * 0.12).toFixed(2));
           o.el.style.zIndex = isL ? '20' : String(1 + Math.round(front * 10));
         }
       }
@@ -2330,6 +2367,7 @@
       countryOf: (t) => detectCountry(t),
       resetBoard: () => { resetBoard(); return true; },
       testNow: () => { testCountriesBoard(); return true; },
+      galaxyMode: () => { const c = performance.now() % 36000; return c < 12000 ? 'orbit' : c < 20000 ? 'spiral' : c < 28000 ? 'ribbon' : 'tilt'; },
       maskName: (t) => maskSensitive(t),
       auroraTrigger: (t) => isAuroraTrigger(t),
       auroraKind: (t) => auroraTriggerKind(t),
@@ -2397,7 +2435,7 @@
       [5400, () => handleActivity({ kind: 'follow', user: 'عبد الرحمن' })],
       [6400, () => handleActivity({ kind: 'gift', user: 'خالد بن الوليد', icon: '🦁', giftName: 'أسد', count: 1, diamonds: 60 })],
       [8000, () => handleActivity({ kind: 'share', user: 'فاطمة' })],
-      [9400, () => handleActivity({ kind: 'comment', user: 'ضيفنا الكريم', text: 'سبحان الله وبحمده سبحان الله العظيم' })],
+      [9400, () => handleActivity({ kind: 'comment', user: 'ISLAM JAMEL🍉', text: 'سبحان الله وبحمده سبحان الله العظيم' })],
       [11100, () => handleActivity({ kind: 'comment', user: 'أبو يوسف', text: '٧' })],
       [12700, () => handleActivity({ kind: 'gift', user: 'أمير المؤمنين', icon: '🚀', giftName: 'صاروخ', count: 1, diamonds: 150 })],
       [14100, () => handleActivity({ kind: 'comment', user: 'نور', text: 'اللهم صل على محمد' })],

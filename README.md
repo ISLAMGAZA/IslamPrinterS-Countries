@@ -58,7 +58,8 @@ This project is **completely free with no copyright — for everyone**. If it be
 - المتابع يكتب **اسم دولته** (عربي/إنجليزي) أو رمزها أو **علمها** 🇪🇬 في تعليق فيُسجَّل لها، وأول دولة يذكرها في اللايف **تُقفل عليه لآخر اللايف**
 - النقاط: تعليق بالدولة **٥**، متابعة **٨**، مشاركة **١٠**، لايك **نقطة كل ٥**، وهدية **ألماساتها ×٢**
 - تظهر **الخمس الأولى** في عمود أيمن عريض (٥٢٠px) بعلم حقيقي واسم ونقاط وأكثر داعم — والأولى بتاج ذهبي 👑
-- قبل أول دولة تدور **مجرّتا أعلام** في الخلفية (عربية رئيسية + أوروبية مصغّرة تتحولان دوريًا لقطار أعلام يعبر مكان صندوق الأرورا) ثم تذوبان خلف اللوحة
+- **مجرّتا أعلام خلفية** واسعتان تملآن الثلثين العلويين خلف البطاقة والقائمة (عربية رئيسية + أوروبية مصغّرة) بحركات متزامنة متجددة: مدار متنفس، دوامة نابضة، شريط موجي، إمالة جيروسكوبية — وتتحولان بالتناوب دوريًا إلى قطار أعلام يعبر مكان صندوق الأرورا ثم يعودان، وتذوبان جزئيًا خلف اللوحة عند وجود دول
+- الأكثر دعمًا لكل دولة يظهر **بصورته فقط**، وفقاعات الخمسة الأوائل بظلال ملوّنة حسب المركز (ذهبي/فضي/برونزي…)
 - صندوق الأرورا يردّ بذكاء على التحيات والصلاة على النبي **بنفس لغة التعليق** عربي/إنجليزي وبصيغ متعددة
 
 ### بناء تطبيقات سطح المكتب (الطريقة الموصى بها للكمبيوتر)
@@ -119,7 +120,8 @@ The **web control panel** (`/control`) shows bridge/TikTok status, remote-contro
 - A viewer writes their **country name** (Arabic/English), its **code**, or sends its **flag** 🇪🇬 in a comment to register for that country — their **first choice locks for the whole live**
 - Points: country comment **5**, follow **8**, share **10**, likes **1 per 5**, gifts **diamonds ×2**
 - The **top 5** show in a wide right column with a real flag image, name, points, follower count and top supporter — the leader gets a 👑 golden effect
-- Before the first country, two rotating **flag galaxies** (Arab main + smaller European) fill the space, periodically forming a flag train that crosses the aurora strip area, then melt behind the board
+- Two wide background **flag galaxies** fill the upper two-thirds behind the card and board (Arab main + smaller European) with synchronized renewing motions: breathing orbit, pulsing spiral, sine ribbon, gyroscope tilt — and they periodically alternate as a flag train crossing the aurora strip area, then melt partly behind the board
+- Each country's top supporter shows as **photo only**, and the top-5 bubbles have rank-colored shadows (gold/silver/bronze…)
 - The aurora box replies intelligently to greetings and blessings on the Prophet **in the commenter's own language** (Arabic/English), with varied wordings
 
 ### Building the desktop apps (recommended on PC)
@@ -163,5 +165,6 @@ IslamPrinterS-Countries/
 ```
 
 ![Countries galaxies](images/countries-galaxies.png)
+![Ribbon wave mode](images/countries-ribbon.png)
 ![Flag train crossing the aurora area](images/countries-snake.png)
 ![Controls + themes](images/countries-controls.png)
