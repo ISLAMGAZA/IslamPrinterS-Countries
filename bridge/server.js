@@ -44,7 +44,7 @@ const store = {
     diamonds: 0, gifts: 0, combo: 0, comboAt: 0, maxCombo: 0, goal: 1000,
     goalHits: 0, comments: 0, joins: 0, shares: 0, likes: 0, startedAt: Date.now(),
   },
-  settings: { rounds: 1, champion: 'Scorp', roundTime: 75, aiLevel: 7, tiktokUser: '' },
+  settings: { rounds: 1, champion: 'Scorp', roundTime: 75, aiLevel: 7, tiktokUser: process.env.TIKTOK_USER || '' },
   seq: 0,
   lastRosterKey: '',
   roster: [],

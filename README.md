@@ -40,6 +40,10 @@ This project is **completely free with no copyright — for everyone**. If it be
 
 **طريقة بديلة — تطبيقات سطح المكتب:** ابنِ أيًّا منهما من مجلد `apps/` (انظر «بناء التطبيقات») ثم شغّل ملف الـ exe وشارك نافذته في البث.
 
+**بدون كمبيوتر — من الموبايل فقط:** طريقتان كاملتان بالصور في دليل [`MOBILE.md`](MOBILE.md):
+١) أندرويد: كل شيء على الهاتف نفسه عبر Termux (بلا أي سيرفر) — `mobile/termux/install-termux.sh`
+٢) أي هاتف (أندرويد/آيفون): سيرفر سحابي مجاني (Render عبر `render.yaml`) + صفحة بكامل الشاشة + بث الشاشة
+
 ### التحكم أثناء البث وبعده
 في كل نافذة عرض أزرار ظاهرة أسفل اليسار (تختفي مع `?clean=1`):
 - **نقاط الثيمات الخمس** + زر **تبديل الثيمات** (تبديل تلقائي بطيء) — يُحفظ اختيارك لكل عرض على حدة
@@ -95,6 +99,10 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 **Alternative — desktop apps:** build either one from `apps/` (see below), run the exe, and capture its window in your stream.
 
+**No PC — phone only:** two complete illustrated methods in [`MOBILE.md`](MOBILE.md):
+1) Android: everything on the phone itself via Termux (no server) — `mobile/termux/install-termux.sh`
+2) Any phone (Android/iPhone): free cloud server (Render via `render.yaml`) + fullscreen page + screen broadcast
+
 ### Controls
 Every overlay window has on-screen controls at the bottom-left (hidden with `?clean=1`):
 - **5 theme dots** + **auto-cycle button** — saved per overlay
@@ -136,6 +144,9 @@ IslamPrinterS-Countries/
 ├─ README.md                  ← هذا الدليل / This guide
 ├─ bridge/                    ← خادم الجسر (تيك توك ← ويب) / Bridge server (TikTok → web)
 │  ├─ server.js  tiktok.js  package.json  bridge-settings.json (username = "" فارغ لك)
+├─ MOBILE.md                  ← البث من الموبايل (Termux / سحابة) / Mobile-only streaming guide
+├─ render.yaml                ← نشر سحابي مجاني بضغطة / One-click free cloud deploy (Render)
+├─ mobile/termux/             ← سكربتات أندرويد Termux / Android scripts
 ├─ overlay/
 │  ├─ printerS.html           ← الطابعة الخاصة / Printer S
 │  ├─ countries.html          ← لوحة الدول / Countries board
