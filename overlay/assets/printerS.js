@@ -25,7 +25,7 @@
   const SIMULATE = params.has('simulate');   // خيار المحاكاة: أحداث متنوعة بأسماء وصور حقيقية (?simulate=1)
 
   /* ---------------- ثيمات الألوان الخمس (تُحفظ محليًا، ويمكن تثبيتها بـ ?theme=blue مثلًا للبث) ---------------- */
-  const THEMES = ['emerald', 'blue', 'purple', 'rose', 'amber'];
+  const THEMES = ['emerald', 'blue', 'purple', 'rose', 'amber', 'snow', 'velvet', 'midnight', 'desert', 'forest'];
   const THEME_KEY = 'printerS-theme-v1';
   const themeDotsEl = $('themeDots');
   function paintThemeDots() {
@@ -57,7 +57,7 @@
     try { localStorage.setItem(THEME_AUTO_KEY, themeAuto ? '1' : '0'); } catch (e) {}
     if (themeAuto) {
       if (!themeAutoTimer) {
-        themeAutoTimer = setInterval(() => { if (!document.hidden) advanceThemeStep(); }, 60000);
+        themeAutoTimer = setInterval(() => { if (!document.hidden) advanceThemeStep(); }, 40000);
       }
     } else if (themeAutoTimer) { clearInterval(themeAutoTimer); themeAutoTimer = null; }
     paintThemeAutoBtn();

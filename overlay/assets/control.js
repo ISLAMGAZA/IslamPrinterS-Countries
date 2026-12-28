@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
+  /* قاعدة الجسر: نسبية عند التقديم من الجسر نفسه، ومطلقة عند فتح الصفحة كملف مباشر */
+  var BASE = (location.protocol === 'http:' || location.protocol === 'https:') ? '' : 'http://localhost:8080';
 
   /* ---------- الحالة (الجسر + تيك توك + الاسم المحفوظ) ---------- */
   var bridgePill = $('bridgePill'), ttPill = $('ttPill'), userInput = $('ttUser'), userHint = $('userHint');
@@ -12,7 +14,7 @@
   }
   async function pollStatus() {
     try {
-      var r = await fetch('/api/status', { cache: 'no-store' });
+      var r = await fetch(BASE + '/api/status', { cache: 'no-store' });
       if (!r.ok) throw new Error('status ' + r.status);
       var s = await r.json();
       setPill(bridgePill, 'ok');
@@ -51,7 +53,7 @@
     ev.preventDefault();
     var u = (userInput.value || '').trim().replace(/^@/, '');
     try {
-      await fetch('/api/tiktok/connect', {
+      await fetch(BASE + '/api/tiktok/connect', {
         method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ user: u }),
       });
@@ -60,7 +62,7 @@
   });
   var discBtn = $('disconnectBtn');
   if (discBtn) discBtn.addEventListener('click', async function () {
-    try { await fetch('/api/tiktok/disconnect', { method: 'POST' }); } catch (e) {}
+    try { await fetch(BASE + '/api/tiktok/disconnect', { method: 'POST' }); } catch (e) {}
     setTimeout(pollStatus, 700);
   });
 
@@ -71,7 +73,7 @@
       localStorage.setItem('islam-control-cmd', JSON.stringify({ cmd: cmd, value: v, ts: Date.now() }));
     } catch (e) { /* ignore */ }
     try {
-      fetch('/api/control', {
+      fetch(BASE + '/api/control', {
         method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ cmd: cmd, value: v }),
       });
@@ -112,13 +114,19 @@
   window.addEventListener('resize', fitPreview);
   fitPreview();
 
+  /* فتح الصفحة كملف مباشر (file://): الروابط والمعاينة تذهب للجسر المحلي */
+  if (location.protocol === 'file:') {
+    if (frame) frame.src = BASE + '/printerS?debug=1';
+    document.querySelectorAll('a[href^="/"]').forEach(function (a) { a.href = BASE + a.getAttribute('href'); });
+  }
+
   var previewKind = 'printer';
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab[data-preview]'));
   tabs.forEach(function (t) {
     t.addEventListener('click', function () {
       previewKind = t.getAttribute('data-preview');
       tabs.forEach(function (x) { x.classList.toggle('on', x === t); });
-      frame.src = previewKind === 'countries' ? '/countries?debug=1' : '/printerS?debug=1';
+      frame.src = previewKind === 'countries' ? BASE + '/countries?debug=1' : BASE + '/printerS?debug=1';
     });
   });
   function frameDebug() {

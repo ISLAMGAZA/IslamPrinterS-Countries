@@ -25,7 +25,7 @@
   const SIMULATE = params.has('simulate');   // خيار المحاكاة: أحداث متنوعة بأسماء وصور حقيقية (?simulate=1)
 
   /* ---------------- ثيمات الألوان الخمس (تُحفظ محليًا، ويمكن تثبيتها بـ ?theme=blue مثلًا للبث) ---------------- */
-  const THEMES = ['emerald', 'blue', 'purple', 'rose', 'amber'];
+  const THEMES = ['emerald', 'blue', 'purple', 'rose', 'amber', 'snow', 'velvet', 'midnight', 'desert', 'forest'];
   const THEME_KEY = 'countries-theme-v1';
   const themeDotsEl = $('themeDots');
   function paintThemeDots() {
@@ -57,7 +57,7 @@
     try { localStorage.setItem(THEME_AUTO_KEY, themeAuto ? '1' : '0'); } catch (e) {}
     if (themeAuto) {
       if (!themeAutoTimer) {
-        themeAutoTimer = setInterval(() => { if (!document.hidden) advanceThemeStep(); }, 60000);
+        themeAutoTimer = setInterval(() => { if (!document.hidden) advanceThemeStep(); }, 40000);
       }
     } else if (themeAutoTimer) { clearInterval(themeAutoTimer); themeAutoTimer = null; }
     paintThemeAutoBtn();
@@ -1442,8 +1442,9 @@
           let sc = (0.85 + front * 0.35) * (wO + wRing * 1.05 + wDia + wStar * 1.08 + wSpiral * 1.03 + wPS + wEG + wRub * 1.05);
           if (o.el.classList.contains('galaxy-orb-top2')) sc *= 1.14;
           else if (o.el.classList.contains('galaxy-orb-top3')) sc *= 1.08;
-          /* الأكثر تفاعلًا: ينساب لمنتصف المجرة فوق النواة، أكبر وأوضح الجميع، ونبض خفيف */
-          if (isL) { tx = o.cx; ty = o.cy - 18; sc = 1.32 * (1 + 0.05 * Math.sin(t * 0.004)); }
+          /* الأكثر تفاعلًا: بين الصور في تشكيله كغيره (لا فوقهم في المنتصف)،
+             مميزًا بحلقة ذهبية واسم فوق صورته ونبض خفيف وأكبر قليلًا من أقرانه */
+          if (isL) { sc = 1.18 * (1 + 0.05 * Math.sin(t * 0.004)); }
           /* نبضة التفاعل: تكبر صورة الفاعل لحظيًا عند حدثه ثم تعود */
           if (o.pulseAt) { const pp = Math.max(0, 1 - (t - o.pulseAt) / 700); sc *= 1 + 0.35 * pp * pp; }
           if (o.x === undefined) { o.x = tx; o.y = ty; }
