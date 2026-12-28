@@ -33,7 +33,9 @@ This project is **completely free with no copyright — for everyone**. If it be
 
 ### إضافة العرض إلى البث (على الكمبيوتر — جودة أصلية)
 **الطريقة الموصى بها — تطبيقات سطح المكتب (جودة كاملة بلا ضغط متصفح):**
-1. شغّل **`IslamCountries.exe`** أو **`IslamPrinterS.exe`** (الجاهزان في جذر الحزمة، أو ابنِهما من `apps/`) — يفتح مباشرة **بوضع الالتقاط**: نافذة **1080×1920** كاملة الدقة بلا شريط عنوان، جاهزة للالتقاط. (للمعاينة المصغّرة ونافذة قابلة للتحكم شغّله بـ `--preview`، وللعودة للالتقاط `--capture`.)
+1. شغّل **`IslamCountries.exe`** أو **`IslamPrinterS.exe`** (الجاهزان في جذر الحزمة، أو ابنِهما من `apps/`) — يفتح مباشرة **بوضع الالتقاط**: نافذة **1080×1920** كاملة الدقة بلا شريط عنوان، جاهزة للالتقاط.
+   - للبث النظيف: أضِف وسيط **`--clean`** (مثل: `IslamCountries.exe --clean`) فتختفي أدوات التحكم من النافذة تمامًا خلال البث، وتتحكم بها من **صفحة التحكم الويب** (`/control`) التي تصل أوامرها للتطبيق عبر الجسر.
+   - للمعاينة المصغّرة بأزرار ظاهرة أمامك: شغّله بـ `--preview` (الأزرار تبقى مرئية لك في نافذة المعاينة غير الملتقطة).
 2. في TikTok LIVE Studio أو OBS أضف **Window Capture (التقاط نافذة)** واختر نافذة التطبيق — ستحصل على صورة الأصل بكسل-بكسل، بينما مصدر المتصفح يُصغّر الصورة ويضغطها فتضعف الجودة.
 
 **بديل أسرع — مصدر متصفح (Browser Source) في LIVE Studio/OBS:**
@@ -52,7 +54,7 @@ This project is **completely free with no copyright — for everyone**. If it be
 - **⚡ الوضع المباشر**، **▶ محاكاة الأحداث** (تجربة كاملة بلا بث)
 - في لوحة الدول فقط: **🧪 تيست الدول** (جولة كاملة: تعليقات دول + هدية + لايكات) و**🏳️ تصفير الدول**
 
-**لوحة التحكم الويب** (`/control`) تتحكم بالنوافذ المفتوحة في نفس المتصفح (ثيمات/مباشر/محاكاة/تيست/تصفير)، وتعرض حالة الجسر واتصال تيك توك، وفيها معاينة حية للعرضين. مع تطبيقات سطح المكتب استخدم الأزرار داخل نافذة العرض نفسها.
+**لوحة التحكم الويب** (`/control`) تتحكم بجميع العروض المتصلة بالجسر — تطبيقات سطح المكتب والمتصفحات معًا (ثيمات/مباشر/محاكاة/تيست/تصفير عبر الجسر)، وتعرض حالة الجسر واتصال تيك توك (بما فيه سبب عدم الاتصال عند غياب البث)، وفيها معاينة حية للعرضين. أزرار العرض نفسه تختفي في البث النظيف، وتبقى ظاهرة أمامك فقط في المعاينة أو مع `presenter=1` على رابط لا يُبث.
 
 ### كيف تعمل مجرة المتفاعلين وترتيب الأشخاص؟
 - **أي حدث** من أي متفاعل (تعليق/هدية/لايك/متابعة/مشاركة/دخول) يُدخل **صورته** في المجرة ويرفع رصيده الشخصي
@@ -95,7 +97,9 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 ### Adding the overlay to your stream
 **Recommended — desktop apps (full quality, no browser compression):**
-1. Run **`IslamCountries.exe`** or **`IslamPrinterS.exe`** (prebuilt in the package root, or build from `apps/`) — it opens directly in **capture mode**: a full-resolution **1080×1920** window with no title bar, ready to capture. (Use `--preview` for a small controllable window, `--capture` to force capture mode.)
+1. Run **`IslamCountries.exe`** or **`IslamPrinterS.exe`** (prebuilt in the package root, or build from `apps/`) — it opens directly in **capture mode**: a full-resolution **1080×1920** window with no title bar, ready to capture.
+   - For a clean stream: add the **`--clean`** flag (e.g. `IslamCountries.exe --clean`) so no control buttons appear in the captured window at all, and operate everything from the **web control panel** (`/control`), whose commands reach the app through the bridge.
+   - For a small preview window with on-screen buttons for yourself: launch with `--preview` (buttons stay visible in that preview window, which you don't capture).
 2. In TikTok LIVE Studio or OBS add a **Window Capture** source and pick the app window — you get pixel-perfect source quality, while a browser source downscales and compresses the picture.
 
 **Quicker alternative — Browser Source in LIVE Studio/OBS:**
@@ -114,7 +118,7 @@ Every overlay window has on-screen controls at the bottom-left (hidden with `?cl
 - **⚡ Live mode**, **▶ Simulate events** (full demo without going live)
 - Countries only: **🧪 Test countries** (full tour) and **🏳️ Reset board**
 
-The **web control panel** (`/control`) shows bridge/TikTok status, remote-controls same-browser windows (theme/live/simulate/test/reset), and includes a live preview of both overlays. With the desktop apps, use the buttons inside the overlay window itself.
+The **web control panel** (`/control`) shows bridge/TikTok status (including the exact offline reason), remote-controls **all** connected overlays — desktop apps and browsers alike — via the bridge (theme/live/simulate/test/reset), and includes a live preview of both overlays. On-screen overlay buttons stay hidden on clean streams and show only in preview or with `presenter=1` on a non-streamed preview link.
 
 ### How the people galaxy & leaderboard work
 - **Any event** from any viewer (comment/gift/like/follow/share/join) puts **their photo** into the galaxy and raises their personal score

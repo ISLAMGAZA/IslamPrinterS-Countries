@@ -875,6 +875,14 @@ const server = http.createServer(async (req, res) => {
     return json(res, 200, { ok: true });
   }
 
+  /* ---- أوامر لوحة التحكم الويب: تُبث لكل العروض المتصلة عبر SSE ---- */
+  if (p === '/api/control' && req.method === 'POST') {
+    const body = await bodyOf(req);
+    const cmd = String(body.cmd || '');
+    if (cmd) emit('control', { cmd: cmd, value: body.value });
+    return json(res, 200, { ok: true, cmd: cmd });
+  }
+
   if (p === '/api/debug') {
     let txt = '';
     try { txt = fs.readFileSync(P.debug, 'utf8').split(/\r?\n/).slice(-30).join('\n'); } catch (e) {}

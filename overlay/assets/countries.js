@@ -68,11 +68,11 @@
     const fromParam = params.get('theme') || '';
     applyTheme(THEMES.indexOf(fromParam) >= 0 ? fromParam : saved, false);
     if (themeDotsEl) {
-      if ((params.has('obs') || params.has('clean')) && !params.has('presenter') && !params.has('app')) themeDotsEl.style.display = 'none';
+      if ((params.has('obs') || params.has('clean')) && !params.has('presenter')) themeDotsEl.style.display = 'none';
       themeDotsEl.querySelectorAll('.theme-dot').forEach((d) => d.addEventListener('click', () => { applyTheme(d.dataset.setTheme); setThemeAuto(false); }));
     }
     if (themeAutoBtnEl) {
-      if ((params.has('obs') || params.has('clean')) && !params.has('presenter') && !params.has('app')) themeAutoBtnEl.style.display = 'none';
+      if ((params.has('obs') || params.has('clean')) && !params.has('presenter')) themeAutoBtnEl.style.display = 'none';
       themeAutoBtnEl.addEventListener('click', () => setThemeAuto(!themeAuto));
     }
     paintThemeAutoBtn();
@@ -1496,7 +1496,7 @@
   }
   const countriesResetBtn = $('countriesResetBtn');
   const countriesTestBtn = $('countriesTestBtn');
-  if ((params.has('obs') || params.has('clean')) && !params.has('presenter') && !params.has('app')) {
+  if ((params.has('obs') || params.has('clean')) && !params.has('presenter')) {
     if (countriesResetBtn) countriesResetBtn.style.display = 'none';
     if (countriesTestBtn) countriesTestBtn.style.display = 'none';
   } else {
@@ -2430,6 +2430,19 @@
     };
   }
 
+  /* أوامر لوحة التحكم الويب القادمة من الجسر (SSE): ثيم/مباشر/محاكاة/تصفير/تيست —
+     الأدوات نفسها مخفية من العرض في وضع البث، والتشغيل من صفحة التحكم */
+  function applyControlCmd(c) {
+    if (!c || !c.cmd) return;
+    try {
+      if (c.cmd === 'theme' && c.value) setTheme(c.value);
+      else if (c.cmd === 'live') setLiveMode(!!c.value);
+      else if (c.cmd === 'simulate') setSimulate(!!c.value);
+      else if (c.cmd === 'resetBoard' && typeof resetBoard === 'function') resetBoard();
+      else if (c.cmd === 'testNow' && typeof testCountriesBoard === 'function') testCountriesBoard();
+    } catch (e) { /* ignore */ }
+  }
+
   function connectBridge() {
     let es;
     try { es = new EventSource(BRIDGE_BASE + '/events'); } catch (e) { refreshStatus(); return; }
@@ -2446,6 +2459,7 @@
       }
       if (msg.type === 'stats') { onStats(msg); return; }
       if (msg.type === 'tiktok') { ttConnected = !!msg.connected; refreshStatus(); return; }
+      if (msg.type === 'control') { applyControlCmd(msg); return; }
       if (msg.type === 'activity' || msg.kind) handleActivity(msg);
     };
   }
@@ -2535,7 +2549,7 @@
     paintSimBtn();
   }
   if (simBtnEl) {
-    if ((params.has('obs') || params.has('clean')) && !params.has('presenter') && !params.has('app')) simBtnEl.style.display = 'none';
+    if ((params.has('obs') || params.has('clean')) && !params.has('presenter')) simBtnEl.style.display = 'none';
     else simBtnEl.addEventListener('click', () => setSimulate(!simOn));
   }
   paintSimBtn();
@@ -2554,7 +2568,7 @@
     if (liveMode) pump();
   }
   if (liveBtnEl) {
-    if ((params.has('obs') || params.has('clean')) && !params.has('presenter') && !params.has('app')) liveBtnEl.style.display = 'none';
+    if ((params.has('obs') || params.has('clean')) && !params.has('presenter')) liveBtnEl.style.display = 'none';
     else liveBtnEl.addEventListener('click', () => setLiveMode(!liveMode));
   }
   paintLiveBtn();

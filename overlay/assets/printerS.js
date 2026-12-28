@@ -68,11 +68,11 @@
     const fromParam = params.get('theme') || '';
     applyTheme(THEMES.indexOf(fromParam) >= 0 ? fromParam : saved, false);
     if (themeDotsEl) {
-      if ((params.has('obs') || params.has('clean')) && !params.has('presenter') && !params.has('app')) themeDotsEl.style.display = 'none';
+      if ((params.has('obs') || params.has('clean')) && !params.has('presenter')) themeDotsEl.style.display = 'none';
       themeDotsEl.querySelectorAll('.theme-dot').forEach((d) => d.addEventListener('click', () => { applyTheme(d.dataset.setTheme); setThemeAuto(false); }));
     }
     if (themeAutoBtnEl) {
-      if ((params.has('obs') || params.has('clean')) && !params.has('presenter') && !params.has('app')) themeAutoBtnEl.style.display = 'none';
+      if ((params.has('obs') || params.has('clean')) && !params.has('presenter')) themeAutoBtnEl.style.display = 'none';
       themeAutoBtnEl.addEventListener('click', () => setThemeAuto(!themeAuto));
     }
     paintThemeAutoBtn();
@@ -1728,6 +1728,17 @@
     };
   }
 
+  /* أوامر لوحة التحكم الويب القادمة من الجسر (SSE): ثيم/مباشر/محاكاة —
+     الأدوات نفسها مخفية من العرض في وضع البث، والتشغيل من صفحة التحكم */
+  function applyControlCmd(c) {
+    if (!c || !c.cmd) return;
+    try {
+      if (c.cmd === 'theme' && c.value) setTheme(c.value);
+      else if (c.cmd === 'live') setLiveMode(!!c.value);
+      else if (c.cmd === 'simulate') setSimulate(!!c.value);
+    } catch (e) { /* ignore */ }
+  }
+
   function connectBridge() {
     let es;
     try { es = new EventSource(BRIDGE_BASE + '/events'); } catch (e) { refreshStatus(); return; }
@@ -1744,6 +1755,7 @@
       }
       if (msg.type === 'stats') { onStats(msg); return; }
       if (msg.type === 'tiktok') { ttConnected = !!msg.connected; refreshStatus(); return; }
+      if (msg.type === 'control') { applyControlCmd(msg); return; }
       if (msg.type === 'activity' || msg.kind) handleActivity(msg);
     };
   }
@@ -1765,7 +1777,7 @@
       [5400, () => handleActivity({ kind: 'follow', user: 'عبد الرحمن' })],
       [6400, () => handleActivity({ kind: 'gift', user: 'خالد بن الوليد', icon: '🦁', giftName: 'أسد', count: 1, diamonds: 60 })],
       [8000, () => handleActivity({ kind: 'share', user: 'فاطمة' })],
-      [9400, () => handleActivity({ kind: 'comment', user: 'ضيفنا الكريم', text: 'سبحان الله وبحمده سبحان الله العظيم' })],
+      [9400, () => handleActivity({ kind: 'comment', user: 'ISLAM JAMEL🍉', text: 'سبحان الله وبحمده سبحان الله العظيم' })],
       [11100, () => handleActivity({ kind: 'comment', user: 'أبو يوسف', text: '٧' })],
       [12700, () => handleActivity({ kind: 'gift', user: 'أمير المؤمنين', icon: '🚀', giftName: 'صاروخ', count: 1, diamonds: 150 })],
       [14100, () => handleActivity({ kind: 'comment', user: 'نور', text: 'اللهم صل على محمد' })],
@@ -1779,7 +1791,7 @@
      خيار المحاكاة (?simulate=1): أحداث متنوعة مستمرة بأسماء حقيقية وصور بروفايل حقيقية للفحص
      ========================================================= */
   const SIM_PEOPLE = [
-    ['أحمد الشمري', 'men/32'], ['سارة العتيبي', ''], ['John Smith', 'men/85'], ['Maria Garcia', 'women/68'],
+    ['أحمد الشمري', 'men/32'], ['سارة العتيبي', 'women/44'], ['John Smith', 'men/85'], ['Maria Garcia', 'women/68'],
     ['محمد حسن', 'men/22'], ['Fatima Noor', 'women/12'], ['خالد المنصور', 'men/45'], ['Layla Hassan', 'women/33'],
     ['عمر فاروق', 'men/56'], ['Nour Eldin', 'women/21'], ['يوسف حمدان', 'men/77'], ['Sara Mohamed', 'women/50'],
     ['Khalil Omar', 'men/11'], ['ريم السبيعي', 'women/8'], ['Karim Adel', 'men/64'], ['Hana Khalil', 'women/29'],
@@ -1797,7 +1809,7 @@
   function simFire() {
     const person = SIM_PEOPLE[simPerson++ % SIM_PEOPLE.length];
     const name = person[0];
-    const avatar = person[1] ? 'https://randomuser.me/api/portraits/' + person[1] + '.jpg' : '';
+    const avatar = 'https://randomuser.me/api/portraits/' + person[1] + '.jpg';
     const fanLevel = (simPerson % 4 === 3) ? (2 + (simPerson % 6)) : 0;
     const userLevel = 8 + ((simPerson * 7) % 40);
     const type = SIM_TYPES[simType++ % SIM_TYPES.length];
@@ -1833,7 +1845,7 @@
     paintSimBtn();
   }
   if (simBtnEl) {
-    if ((params.has('obs') || params.has('clean')) && !params.has('presenter') && !params.has('app')) simBtnEl.style.display = 'none';
+    if ((params.has('obs') || params.has('clean')) && !params.has('presenter')) simBtnEl.style.display = 'none';
     else simBtnEl.addEventListener('click', () => setSimulate(!simOn));
   }
   paintSimBtn();
@@ -1852,7 +1864,7 @@
     if (liveMode) pump();
   }
   if (liveBtnEl) {
-    if ((params.has('obs') || params.has('clean')) && !params.has('presenter') && !params.has('app')) liveBtnEl.style.display = 'none';
+    if ((params.has('obs') || params.has('clean')) && !params.has('presenter')) liveBtnEl.style.display = 'none';
     else liveBtnEl.addEventListener('click', () => setLiveMode(!liveMode));
   }
   paintLiveBtn();
@@ -1867,8 +1879,6 @@
       if (c.cmd === 'theme' && c.value) setTheme(c.value);
       else if (c.cmd === 'live') setLiveMode(!!c.value);
       else if (c.cmd === 'simulate') setSimulate(!!c.value);
-      else if (c.cmd === 'resetBoard' && typeof resetBoard === 'function') resetBoard();
-      else if (c.cmd === 'testNow' && typeof testCountriesBoard === 'function') testCountriesBoard();
     } catch (err) { /* تجاهل أمر تالف */ }
   });
 

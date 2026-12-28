@@ -64,10 +64,17 @@
     setTimeout(pollStatus, 700);
   });
 
-  /* ---------- بث الأوامر للنوافذ المفتوحة في نفس المتصفح ---------- */
+  /* ---------- بث الأوامر: للجسر (SSE يصل للتطبيقات والمتصفحات) + لنفس المتصفح ---------- */
   function broadcast(cmd, value) {
+    var v = (value === undefined ? true : value);
     try {
-      localStorage.setItem('islam-control-cmd', JSON.stringify({ cmd: cmd, value: (value === undefined ? true : value), ts: Date.now() }));
+      localStorage.setItem('islam-control-cmd', JSON.stringify({ cmd: cmd, value: v, ts: Date.now() }));
+    } catch (e) { /* ignore */ }
+    try {
+      fetch('/api/control', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ cmd: cmd, value: v }),
+      });
     } catch (e) { /* ignore */ }
   }
   var dotBtns = Array.prototype.slice.call(document.querySelectorAll('.dot-btn'));

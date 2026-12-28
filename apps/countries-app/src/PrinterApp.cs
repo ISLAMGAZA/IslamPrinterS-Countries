@@ -393,7 +393,7 @@ namespace IslamArena
 
     internal sealed class PrinterForm : Form
     {
-        private const string PrinterUrl = "http://localhost:8080/countries?app=1";
+        private static readonly string PrinterUrl = "http://localhost:8080/countries?app=1" + (Environment.CommandLine.IndexOf("--clean", StringComparison.OrdinalIgnoreCase) >= 0 ? "&clean=1" : ""); /* --clean: بث نظيف بلا أدوات ظاهرة (التحكم من صفحة الويب) */
         private const string PanelUrl = "http://localhost:8080/panel";
         private const string BrowserArgs = "--autoplay-policy=no-user-gesture-required --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-renderer-backgrounding --disable-features=CalculateNativeWinOcclusion --force-color-profile=srgb";
         private const int HOTKEY_ID = 0xB001;
