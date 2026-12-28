@@ -1173,11 +1173,12 @@
   function sortedPersons() {
     return Object.keys(persons).map((k) => persons[k]).sort((a, b) => b.score - a.score);
   }
+  /* القائمة اليمنى: صفوف أشخاص عائمة بلا صناديق (صورة + اسم + نقاط فقط،
+     بلا خلفية ولا حدود ولا ظل صندوق) فوق مجرة الصور */
   function ensureBoardEl(key) {
     let rec = boardEls[key];
     if (rec) return rec;
     const el = div('rc lane-l country-bub');
-    /* الشخص نفسه: صورته الدائرية أولًا بلا أي علم أو رمز دولة */
     const av = span('person-av');
     const body = div('rc-body');
     const nameEl = div('country-name');
@@ -1272,14 +1273,9 @@
   let galaxySeq = 0;
   let galaxyFlashT = null;
   function updateGalaxy() {
+    /* بلا قائمة بعد الآن: المجرة تبقى كاملة الوضوح دائمًا (لا ذوبان خلف شيء) */
     if (!galaxyEl) return;
-    const has = Object.keys(persons).length > 0;
-    galaxyEl.classList.toggle('galaxy-dim', has);
-    if (has) {
-      galaxyEl.classList.add('galaxy-flash');
-      if (galaxyFlashT) clearTimeout(galaxyFlashT);
-      galaxyFlashT = setTimeout(() => galaxyEl.classList.remove('galaxy-flash'), 650);
-    }
+    galaxyEl.classList.remove('galaxy-dim', 'galaxy-flash');
   }
   function setOrbPhoto(o, avatar) {
     const old = o.clip.querySelector('img');
@@ -1419,8 +1415,8 @@
           if (gStream > 0) {
             const gi = ss(gStream * 1.3 - oi * 0.015);
             streamGi = gi;
-            const sx = o.cx + Math.sin(oi * 0.7 - t * 0.002) * 80;
-            const sy = 760 + oi * 26;
+            const sx = 120 + oi * 54;
+            const sy = 1330 + Math.sin(oi * 0.85 - t * 0.007) * 26;
             tx = tx + (sx - tx) * gi;
             ty = ty + (sy - ty) * gi;
             sc = sc * (1 - gi) + 1.12 * gi;

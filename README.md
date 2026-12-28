@@ -1,8 +1,8 @@
 # Islam Printer S + مجرة المتفاعلين — Islam Printer S & Galaxy
 
-عرضان عموديان (1080×1920) لبث تيك توك المباشر يشتغلان من جهازك: الطابعة تطبع أحداث البث (تعليقات/هدايا/متابعات) كبطاقات حية مع صندوق أرورا للدعاء الخاص وثيمات متعددة، ومجرّة المتفاعلين تحوّل العمود الأيمن إلى ترتيب **الأشخاص الأكثر تفاعلًا** بصورهم، ومجرة صور دوّارة بالخلفية.
+عرضان عموديان (1080×1920) لبث تيك توك المباشر يشتغلان من جهازك: الطابعة تطبع أحداث البث (تعليقات/هدايا/متابعات) كبطاقات حية مع صندوق أرورا للدعاء الخاص وثيمات متعددة، ومجرّة المتفاعلين تعرض **الأشخاص الأكثر تفاعلًا** بصورهم الدائرة بالخلفية وأسماءهم عائمة بلا صناديق ولا أعلام.
 
-Two vertical (1080×1920) TikTok LIVE overlays running locally on your PC: **Printer S** prints stream events (comments/gifts/follows) as live cards with a special-dua aurora strip and themes, and **Galaxy** turns the right column into a most-interactive **people** leaderboard with their photos, plus a rotating photo galaxy in the background.
+Two vertical (1080×1920) TikTok LIVE overlays running locally on your PC: **Printer S** prints stream events (comments/gifts/follows) as live cards with a special-dua aurora strip and themes, and **Galaxy** shows the most-interactive **people** as a rotating photo galaxy in the background (no list boxes, no flags).
 
 ## الدعم — Support ☕
 
@@ -57,9 +57,9 @@ This project is **completely free with no copyright — for everyone**. If it be
 ### كيف تعمل مجرة المتفاعلين وترتيب الأشخاص؟
 - **أي حدث** من أي متفاعل (تعليق/هدية/لايك/متابعة/مشاركة/دخول) يُدخل **صورته** في المجرة ويرفع رصيده الشخصي
 - النقاط الشخصية: تعليق **٥** (بتهدئة ٢٠ ثانية ضد التكرار)، متابعة **٨**، مشاركة **١٠**، لايك **نقطة كل ٥**، وهدية **ألماساتها ×٢**
-- العمود الأيمن يعرض **الأشخاص الخمسة الأكثر تفاعلًا**: صورتهم الدائرية واسمهم ونقاطهم — والأول بتاج ذهبي 👑 وظلال ملوّنة حسب المركز (ذهبي/فضي/برونزي…)
-- **مجرة صور واحدة** واسعة تملأ الثلثين العلويين خلف البطاقة والقائمة بحركات متجددة: مدار متنفس، دوامة نابضة، شريط موجي، إمالة جيروسكوبية — وصاحب الرصيد الأعلى في منتصفها الأكبر الأوضح باسمه تحت صورته
-- دوريًا تنحدر الصور بانسياب هادئ كشلال حتى فوق صندوق الأرورا ثم تعود مجرة، وتذوب جزئيًا خلف اللوحة عند وجود متفاعلين
+- في العمود الأيمن تطفو **أسماء الخمسة الأكثر تفاعلًا وصورهم فقط بلا أي صناديق** (بلا خلفية ولا حدود ولا ظلال) — والأول بتاج 👑، وصاحب الرصيد الأعلى أيضًا في منتصف المجرة الأكبر الأوضح باسمه تحت صورته
+- **مجرة صور واحدة** واسعة تملأ الثلثين العلويين خلف البطاقة بحركات متجددة: مدار متنفس، دوامة نابضة، شريط موجي، إمالة جيروسكوبية
+- دوريًا تنحدر الصور بانسياب هادئ متموّج حتى **مكان صندوق الأرورا نفسه** وتعبره ثم تعود مجرة — وتعود فورًا إن ظهر الصندوق حتى لا يحجب الدعاء
 - صندوق الأرورا يردّ بذكاء على التحيات والصلاة على النبي **بنفس لغة التعليق** عربي/إنجليزي وبصيغ متعددة
 
 ### بناء تطبيقات سطح المكتب (الطريقة الموصى بها للكمبيوتر)
@@ -119,9 +119,9 @@ The **web control panel** (`/control`) shows bridge/TikTok status, remote-contro
 ### How the people galaxy & leaderboard work
 - **Any event** from any viewer (comment/gift/like/follow/share/join) puts **their photo** into the galaxy and raises their personal score
 - Personal points: comment **5** (20s anti-spam cooldown), follow **8**, share **10**, likes **1 per 5**, gifts **diamonds ×2**
-- The right column shows the **top 5 most-interactive people**: circular photo, name and points — the leader with a 👑 crown and rank-colored shadows (gold/silver/bronze…)
-- One wide **photo galaxy** fills the upper two-thirds behind the card and board with renewing motions: breathing orbit, pulsing spiral, sine ribbon, gyroscope tilt — the highest scorer stays pinned at its center, largest and clearest, with their name under their photo
-- Periodically the photos gently stream down like a calm waterfall to just above the aurora strip, then return to orbit — and they melt partly behind the board when people are ranked
+- The right column floats the **top 5 most-interactive people's photos and names only — no boxes at all** (no background, borders or shadows) — the leader with a 👑 crown, also pinned largest at the galaxy center with their name under their photo
+- One wide **photo galaxy** fills the upper two-thirds behind the card with renewing motions: breathing orbit, pulsing spiral, sine ribbon, gyroscope tilt
+- Periodically the photos gently stream down in a calm wave **to the aurora strip place itself**, cross it, then return to orbit — returning instantly if the aurora box appears so the dua is never covered
 - The aurora box replies intelligently to greetings and blessings on the Prophet **in the commenter's own language** (Arabic/English), with varied wordings
 
 ### Building the desktop apps (recommended on PC)
