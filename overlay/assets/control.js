@@ -1,0 +1,121 @@
+/* لوحة تحكم الويب — Islam Printer S + Countries (نسخة النشر) */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- الحالة (الجسر + تيك توك + الاسم المحفوظ) ---------- */
+  var bridgePill = $('bridgePill'), ttPill = $('ttPill'), userInput = $('ttUser'), userHint = $('userHint');
+  function setPill(el, state) {
+    if (!el) return;
+    el.classList.toggle('ok', state === 'ok');
+    el.classList.toggle('bad', state === 'bad');
+  }
+  async function pollStatus() {
+    try {
+      var r = await fetch('/api/status', { cache: 'no-store' });
+      if (!r.ok) throw new Error('status ' + r.status);
+      var s = await r.json();
+      setPill(bridgePill, 'ok');
+      var tt = (s && s.tiktok) || {};
+      setPill(ttPill, tt.connected ? 'ok' : 'bad');
+      var saved = (s.settings && s.settings.tiktokUser) || tt.user || '';
+      if (saved && document.activeElement !== userInput) userInput.value = saved;
+      if (userHint) {
+        userHint.firstChild.textContent = tt.connected
+          ? 'متصل الآن بحساب @' + (tt.user || saved) + ' — '
+          : 'غير متصل ببث مباشر حاليًا — ';
+      }
+    } catch (e) {
+      setPill(bridgePill, 'bad');
+      setPill(ttPill, 'bad');
+    }
+  }
+  setInterval(pollStatus, 3000);
+  pollStatus();
+
+  /* ---------- اسم المستخدم: حفظ واتصال ---------- */
+  var userForm = $('userForm');
+  if (userForm) userForm.addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var u = (userInput.value || '').trim().replace(/^@/, '');
+    try {
+      await fetch('/api/tiktok/connect', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ user: u }),
+      });
+    } catch (e) { /* تظهر الحالة في الجولة التالية */ }
+    setTimeout(pollStatus, 700);
+  });
+  var discBtn = $('disconnectBtn');
+  if (discBtn) discBtn.addEventListener('click', async function () {
+    try { await fetch('/api/tiktok/disconnect', { method: 'POST' }); } catch (e) {}
+    setTimeout(pollStatus, 700);
+  });
+
+  /* ---------- بث الأوامر للنوافذ المفتوحة في نفس المتصفح ---------- */
+  function broadcast(cmd, value) {
+    try {
+      localStorage.setItem('islam-control-cmd', JSON.stringify({ cmd: cmd, value: (value === undefined ? true : value), ts: Date.now() }));
+    } catch (e) { /* ignore */ }
+  }
+  var dotBtns = Array.prototype.slice.call(document.querySelectorAll('.dot-btn'));
+  dotBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      dotBtns.forEach(function (x) { x.classList.toggle('active', x === b); });
+      broadcast('theme', b.getAttribute('data-theme'));
+    });
+  });
+  function wireToggle(id, cmd) {
+    var el = $(id);
+    if (!el) return;
+    var on = false;
+    el.addEventListener('click', function () {
+      on = !on;
+      el.classList.toggle('on', on);
+      broadcast(cmd, on);
+    });
+  }
+  wireToggle('liveToggleBtn', 'live');
+  wireToggle('simToggleBtn', 'simulate');
+  var testBtn = $('testBtn');
+  if (testBtn) testBtn.addEventListener('click', function () { broadcast('testNow', true); });
+  var resetBtn = $('resetBtn');
+  if (resetBtn) resetBtn.addEventListener('click', function () { broadcast('resetBoard', true); });
+
+  /* ---------- المعاينة الحية ---------- */
+  var stage = $('previewStage'), frame = $('previewFrame');
+  function fitPreview() {
+    if (!stage || !frame) return;
+    var scale = stage.clientWidth / 1080;
+    frame.style.transform = 'scale(' + scale + ')';
+  }
+  if (window.ResizeObserver && stage) new ResizeObserver(fitPreview).observe(stage);
+  window.addEventListener('resize', fitPreview);
+  fitPreview();
+
+  var previewKind = 'printer';
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab[data-preview]'));
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      previewKind = t.getAttribute('data-preview');
+      tabs.forEach(function (x) { x.classList.toggle('on', x === t); });
+      frame.src = previewKind === 'countries' ? '/countries?debug=1' : '/printerS?debug=1';
+    });
+  });
+  function frameDebug() {
+    try {
+      var w = frame.contentWindow;
+      return previewKind === 'countries' ? (w.__countriesDebug || null) : (w.__printerDebug || null);
+    } catch (e) { return null; }
+  }
+  var pvTest = $('pvTestBtn'), pvReset = $('pvResetBtn');
+  if (pvTest) pvTest.addEventListener('click', function () {
+    var d = frameDebug();
+    if (d && d.testNow) d.testNow();
+    else if (d && d.simulateNow) d.simulateNow();
+  });
+  if (pvReset) pvReset.addEventListener('click', function () {
+    var d = frameDebug();
+    if (d && d.resetBoard) d.resetBoard();
+  });
+})();

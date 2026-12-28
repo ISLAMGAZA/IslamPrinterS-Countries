@@ -1,0 +1,13 @@
+{
+  "name": "islam-printers-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Islam Printer S + Countries — TikTok LIVE bridge (comments/gifts/likes -> vertical overlays)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "tiktok-live-connector": "^2.1.0"
+  }
+}

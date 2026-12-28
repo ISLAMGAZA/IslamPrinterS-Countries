@@ -1,0 +1,152 @@
+# Islam Printer S + لوحة الدول — Islam Printer S & Countries
+
+عرضان عموديان (1080×1920) لبث تيك توك المباشر يشتغلان من جهازك: الطابعة تطبع أحداث البث (تعليقات/هدايا/متابعات) كبطاقات حية مع صندوق أرورا للدعاء الخاص وثيمات متعددة، ولوحة الدول تحوّل العمود الأيمن للعبة ترتيب دول تفاعلية بالأعلام.
+
+Two vertical (1080×1920) TikTok LIVE overlays running locally on your PC: **Printer S** prints stream events (comments/gifts/follows) as live cards with a special-dua aurora strip and themes, and **Countries** turns the right column into an interactive flag leaderboard game.
+
+## الدعم — Support ☕
+
+هذا العمل **مجاني بالكامل وبلا أي حقوق نشر — للجميع**، صدقة جارية لوجه الله، تُشاركه وتعدّله وتنشره كما تشاء.
+إن أعجبك العمل وانتفعـتَ به، يمكنك دعم استمراره وتطويره باختيارك الكريم عبر Ko-fi (لا يوجد أي مقابل أو التزام):
+
+**<https://ko-fi.com/islamjamel>**
+
+This project is **completely free with no copyright — for everyone**. If it benefited you, you may kindly support its continuation via Ko-fi (entirely optional): **<https://ko-fi.com/islamjamel>**
+
+![Printer S](images/printerS.png)
+![Countries board](images/countries-board.png)
+
+---
+
+## العربية — الإعداد خطوة بخطوة
+
+### المتطلبات
+- ويندوز + **Node.js (إصدار LTS)** من <https://nodejs.org>
+- متصفح Chrome أو Edge (للمعاينة)، وحساب تيك توك تبث منه مباشرة
+- اتصال إنترنت (لصور أعلام الدول وملفات البروفايل)
+
+### التشغيل (أسهل طريقة)
+1. فكّ ضغط المجلد أي مكان (مثال: `C:\IslamPrinterS-Countries`) — **لا يوجد أي اسم مستخدم مضبوط مسبقًا**، الحقل فارغ لك.
+2. شغّل **`START.bat`** — عند أول مرة يثبّت تبعيات الجسر تلقائيًا (`npm install`) ثم يفتح لوحة التحكم: <http://localhost:8080/control>
+3. في لوحة التحكم اكتب **اسم مستخدم تيك توك الخاص بك** (بدون `@`) واضغط **اتصال**. سيُحفظ محليًا في `bridge/bridge-settings.json` ويتصل تلقائيًا في كل تشغيل قادم. (يمكنك أيضًا كتابة `"tiktokUser": "your_name"` في ذلك الملف يدويًا.)
+4. ابدأ البث من تيك توك، ثم أضف العرض في أداة البث (الخطوة التالية).
+
+### إضافة العرض إلى البث
+**الطريقة الأفضل — TikTok LIVE Studio أو OBS (مصدر متصفح / Browser Source):**
+- أضف مصدر متصفح جديدًا بالمقاس **1080×1920** واكتب أحد الرابطين:
+  - الطابعة الخاصة: `http://localhost:8080/printerS?clean=1&live=1`
+  - لوحة الدول: `http://localhost:8080/countries?clean=1&live=1`
+- روابط `?clean=1` تخفي أزرار التحكم عن المشاهدين، و`live=1` تفعّل **الوضع المباشر** (استجابة فورية بلا انتظار طابور).
+
+**طريقة بديلة — تطبيقات سطح المكتب:** ابنِ أيًّا منهما من مجلد `apps/` (انظر «بناء التطبيقات») ثم شغّل ملف الـ exe وشارك نافذته في البث.
+
+### التحكم أثناء البث وبعده
+في كل نافذة عرض أزرار ظاهرة أسفل اليسار (تختفي مع `?clean=1`):
+- **نقاط الثيمات الخمس** + زر **تبديل الثيمات** (تبديل تلقائي بطيء) — يُحفظ اختيارك لكل عرض على حدة
+- **⚡ الوضع المباشر**، **▶ محاكاة الأحداث** (تجربة كاملة بلا بث)
+- في لوحة الدول فقط: **🧪 تيست الدول** (جولة كاملة: تعليقات دول + هدية + لايكات) و**🏳️ تصفير الدول**
+
+**لوحة التحكم الويب** (`/control`) تتحكم بالنوافذ المفتوحة في نفس المتصفح (ثيمات/مباشر/محاكاة/تيست/تصفير)، وتعرض حالة الجسر واتصال تيك توك، وفيها معاينة حية للعرضين. مع تطبيقات سطح المكتب استخدم الأزرار داخل نافذة العرض نفسها.
+
+### كيف تعمل لوحة الدول؟
+- المتابع يكتب **اسم دولته** (عربي/إنجليزي) أو رمزها أو **علمها** 🇪🇬 في تعليق فيُسجَّل لها، وأول دولة يذكرها في اللايف **تُقفل عليه لآخر اللايف**
+- النقاط: تعليق بالدولة **٥**، متابعة **٨**، مشاركة **١٠**، لايك **نقطة كل ٥**، وهدية **ألماساتها ×٢**
+- تظهر **الخمس الأولى** في عمود أيمن عريض (٥٢٠px) بعلم حقيقي واسم ونقاط وأكثر داعم — والأولى بتاج ذهبي 👑
+- قبل أول دولة تدور **مجرّتا أعلام** في الخلفية (عربية رئيسية + أوروبية مصغّرة تتحولان دوريًا لقطار أعلام يعبر مكان صندوق الأرورا) ثم تذوبان خلف اللوحة
+- صندوق الأرورا يردّ بذكاء على التحيات والصلاة على النبي **بنفس لغة التعليق** عربي/إنجليزي وبصيغ متعددة
+
+### بناء تطبيقات سطح المكتب (اختياري)
+من مجلد `apps/printerS-app` أو `apps/countries-app` شغّل في PowerShell:
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+```
+ينتج `IslamPrinterS.exe` / `IslamCountries.exe` في جذر المجلد مع اختصار على سطح المكتب. تحتاج .NET Framework المدمجة في ويندوز (لا حاجة لأي SDK).
+
+### استكشاف الأخطاء
+| المشكلة | الحل |
+|---|---|
+| صفحة بيضاء / لا تعمل الروابط | الجسر غير شغال — شغّل `START.bat` واترك نافذته مفتوحة |
+| لا أحداث من تيك توك | تحقق من اسم المستخدم في لوحة التحكم ومن أن البث مباشر فعليًا |
+| الأعلام تظهر رموزًا (EG) | لا إنترنت — تُجلب الأعلام من FlagCDN، وبدون نت تظهر الرموز بدلًا منها |
+| الأزرار ظاهرة على البث | استخدم رابط `?clean=1` كمصدر متصفح |
+| منفذ 8080 مشغول | أغلق أي جسر آخر شغال ثم أعد التشغيل |
+
+---
+
+## English — Setup Guide
+
+### Requirements
+- Windows + **Node.js (LTS)** from <https://nodejs.org>
+- Chrome or Edge (for preview), a TikTok account you stream from
+- Internet connection (country flag images + profile avatars)
+
+### Quick start (easiest way)
+1. Unzip the folder anywhere (e.g. `C:\IslamPrinterS-Countries`) — **no username is preset**, the field is empty for you.
+2. Run **`START.bat`** — on first run it installs bridge dependencies automatically (`npm install`), then opens the control panel: <http://localhost:8080/control>
+3. In the control panel enter **your TikTok username** (without `@`) and press **Connect**. It is saved locally in `bridge/bridge-settings.json` and auto-connects on future launches. (Or edit `"tiktokUser": "your_name"` in that file manually.)
+4. Start your TikTok live, then add the overlay in your streaming tool (next step).
+
+### Adding the overlay to your stream
+**Recommended — TikTok LIVE Studio or OBS (Browser Source):**
+- Add a new Browser Source sized **1080×1920** with one of:
+  - Printer S: `http://localhost:8080/printerS?clean=1&live=1`
+  - Countries: `http://localhost:8080/countries?clean=1&live=1`
+- `?clean=1` hides control buttons from viewers; `live=1` enables **Live Mode** (instant responses, no queue wait).
+
+**Alternative — desktop apps:** build either one from `apps/` (see below), run the exe, and capture its window in your stream.
+
+### Controls
+Every overlay window has on-screen controls at the bottom-left (hidden with `?clean=1`):
+- **5 theme dots** + **auto-cycle button** — saved per overlay
+- **⚡ Live mode**, **▶ Simulate events** (full demo without going live)
+- Countries only: **🧪 Test countries** (full tour) and **🏳️ Reset board**
+
+The **web control panel** (`/control`) shows bridge/TikTok status, remote-controls same-browser windows (theme/live/simulate/test/reset), and includes a live preview of both overlays. With the desktop apps, use the buttons inside the overlay window itself.
+
+### How the Countries board works
+- A viewer writes their **country name** (Arabic/English), its **code**, or sends its **flag** 🇪🇬 in a comment to register for that country — their **first choice locks for the whole live**
+- Points: country comment **5**, follow **8**, share **10**, likes **1 per 5**, gifts **diamonds ×2**
+- The **top 5** show in a wide right column with a real flag image, name, points, follower count and top supporter — the leader gets a 👑 golden effect
+- Before the first country, two rotating **flag galaxies** (Arab main + smaller European) fill the space, periodically forming a flag train that crosses the aurora strip area, then melt behind the board
+- The aurora box replies intelligently to greetings and blessings on the Prophet **in the commenter's own language** (Arabic/English), with varied wordings
+
+### Building the desktop apps (optional)
+From `apps/printerS-app` or `apps/countries-app` run in PowerShell:
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+```
+Produces `IslamPrinterS.exe` / `IslamCountries.exe` in the folder root plus a desktop shortcut. Uses Windows' built-in .NET Framework (no SDK needed).
+
+### Troubleshooting
+| Problem | Fix |
+|---|---|
+| Blank page / links don't load | Bridge isn't running — launch `START.bat` and keep its window open |
+| No TikTok events | Check your username in the control panel and that you are actually live |
+| Flags show as letters (EG) | No internet — flags come from FlagCDN; offline they fall back to codes |
+| Buttons visible on stream | Use the `?clean=1` URL as your browser source |
+| Port 8080 busy | Close any other running bridge, then relaunch |
+
+---
+
+## هيكل الملفات / Structure
+
+```
+IslamPrinterS-Countries/
+├─ START.bat                  ← شغّل هذا أولًا / Run this first
+├─ README.md                  ← هذا الدليل / This guide
+├─ bridge/                    ← خادم الجسر (تيك توك ← ويب) / Bridge server (TikTok → web)
+│  ├─ server.js  tiktok.js  package.json  bridge-settings.json (username = "" فارغ لك)
+├─ overlay/
+│  ├─ printerS.html           ← الطابعة الخاصة / Printer S
+│  ├─ countries.html          ← لوحة الدول / Countries board
+│  ├─ control.html            ← لوحة التحكم الويب / Web control panel
+│  └─ assets/ (printerS.*, countries.*, control.*, fonts/)
+├─ apps/
+│  ├─ printerS-app/           ← مصدر IslamPrinterS.exe
+│  └─ countries-app/          ← مصدر IslamCountries.exe
+└─ images/                    ← صور التوثيق / Documentation screenshots
+```
+
+![Countries galaxies](images/countries-galaxies.png)
+![Flag train crossing the aurora area](images/countries-snake.png)
+![Controls + themes](images/countries-controls.png)

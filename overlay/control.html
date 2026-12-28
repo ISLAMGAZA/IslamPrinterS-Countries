@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة التحكم — Islam Printer S + Countries</title>
+<link rel="stylesheet" href="assets/control.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <div>
+      <h1>لوحة التحكم <span>Control Panel</span></h1>
+      <p class="sub">Islam Printer S + لوحة الدول — إعداد وتشغيل وتحكم</p>
+    </div>
+    <div class="status-pills">
+      <span class="pill" id="bridgePill"><i class="dot"></i>الجسر <b>Bridge</b></span>
+      <span class="pill" id="ttPill"><i class="dot"></i>تيك توك <b>TikTok</b></span>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>١) اسم مستخدم تيك توك <small>TikTok username</small></h2>
+    <form id="userForm" class="user-row">
+      <input id="ttUser" type="text" dir="ltr" placeholder="your_username (without @)" autocomplete="off" spellcheck="false">
+      <button type="submit" class="btn primary">اتصال <small>Connect</small></button>
+      <button type="button" id="disconnectBtn" class="btn">قطع الاتصال <small>Disconnect</small></button>
+    </form>
+    <p class="hint" id="userHint">يُحفظ الاسم محليًا في ملف <code dir="ltr">bridge/bridge-settings.json</code> — اتركه فارغًا افتراضيًا واملأه هنا عند أول تشغيل. <span class="en">Saved locally; leave empty by default and fill it here on first run.</span></p>
+  </section>
+
+  <section class="card">
+    <h2>٢) فتح العرضين على البث <small>Open overlays for streaming</small></h2>
+    <div class="open-row">
+      <a class="btn primary" href="/printerS" target="_blank" rel="noopener">الطابعة الخاصة <small>Printer S</small></a>
+      <a class="btn primary" href="/countries" target="_blank" rel="noopener">لوحة الدول <small>Countries</small></a>
+      <a class="btn" href="/printerS?clean=1&amp;live=1" target="_blank" rel="noopener">رابط نظيف للبث <small>Clean stream (Printer)</small></a>
+      <a class="btn" href="/countries?clean=1&amp;live=1" target="_blank" rel="noopener">رابط نظيف للبث <small>Clean stream (Countries)</small></a>
+    </div>
+    <p class="hint">أضف الرابط النظيف كمصدر متصفح (Browser Source) في TikTok LIVE Studio أو OBS بأبعاد 1080×1920، أو شغّل تطبيقات سطح المكتب من مجلد <code dir="ltr">apps/</code>. <span class="en">Add the clean URL as a 1080×1920 Browser Source in LIVE Studio/OBS, or build the desktop apps from <code dir="ltr">apps/</code>.</span></p>
+  </section>
+
+  <section class="card">
+    <h2>٣) التحكم عن بُعد <small>Remote control (same browser windows)</small></h2>
+    <div class="ctrl-row">
+      <span class="ctrl-label">الثيم <small>Theme</small></span>
+      <div class="dots" id="themeDots">
+        <button type="button" class="dot-btn" data-theme="emerald" title="Emerald" style="background:linear-gradient(135deg,#34e0b0,#ffd98a)"></button>
+        <button type="button" class="dot-btn" data-theme="blue" title="Blue" style="background:linear-gradient(135deg,#3aa0ff,#7dd3fc)"></button>
+        <button type="button" class="dot-btn" data-theme="purple" title="Purple" style="background:linear-gradient(135deg,#a855f7,#e879f9)"></button>
+        <button type="button" class="dot-btn" data-theme="rose" title="Rose" style="background:linear-gradient(135deg,#f472b6,#fb7185)"></button>
+        <button type="button" class="dot-btn" data-theme="amber" title="Amber" style="background:linear-gradient(135deg,#fb923c,#facc15)"></button>
+      </div>
+    </div>
+    <div class="ctrl-row btns">
+      <button type="button" id="liveToggleBtn" class="btn toggle">⚡ الوضع المباشر <small>Live mode</small></button>
+      <button type="button" id="simToggleBtn" class="btn toggle">▶ محاكاة الأحداث <small>Simulate</small></button>
+      <button type="button" id="testBtn" class="btn">🧪 تيست الدول <small>Test countries</small></button>
+      <button type="button" id="resetBtn" class="btn danger">🏳️ تصفير الدول <small>Reset board</small></button>
+    </div>
+    <p class="hint">تصل الأوامر للنوافذ المفتوحة من نفس المتصفح فورًا. مع تطبيقات سطح المكتب استخدم الأزرار الظاهرة أسفل يسار نافذة العرض نفسها. <span class="en">Commands reach same-browser windows instantly. With the desktop apps, use the on-screen buttons inside the overlay window itself.</span></p>
+  </section>
+
+  <section class="card">
+    <h2>٤) معاينة حية <small>Live preview</small></h2>
+    <div class="tabs">
+      <button type="button" class="tab on" data-preview="printer">الطابعة الخاصة</button>
+      <button type="button" class="tab" data-preview="countries">لوحة الدول</button>
+      <span class="spacer"></span>
+      <button type="button" id="pvTestBtn" class="btn small">🧪 تيست</button>
+      <button type="button" id="pvResetBtn" class="btn small danger">🏳️ تصفير</button>
+    </div>
+    <div class="preview-stage" id="previewStage">
+      <iframe id="previewFrame" title="Overlay preview" src="/printerS?debug=1"></iframe>
+    </div>
+    <p class="hint" id="pvHint">المعاينة تعمل بالمحاكاة/التيست ودون بث حقيقي. <span class="en">Preview runs with simulation/test events, no real stream needed.</span></p>
+  </section>
+
+  <footer class="foot">
+    <span>Islam Printer S + Countries — vertical TikTok LIVE overlays (1080×1920)</span>
+    <span>راجع README.md لشرح الإعداد الكامل بالعربية والإنجليزية</span>
+  </footer>
+</main>
+<script src="assets/control.js"></script>
+</body>
+</html>
