@@ -2091,6 +2091,8 @@
           /* كتلة المفاجآت: 10 حركات عرض مختلفة متسلسلة (6.2 ثوانٍ لكل حركة) لكسر الملل */
           let sX = o.cx, sY = o.cy, sScale = 1, sFade = 1, surpriseFade = 1;
           {
+            o._bhRot = 0;
+            if (o.clip) o.clip.style.transform = '';
             let sSlot = cycM < 207100 ? 0 : Math.min(20, Math.floor((cycM - 207100) / 6200));
             /* خلط الحركات: نافذتا المعينة والشبكة تعرضان حركتين مخلوطتين، وكتلة المفاجآت متناوبة جديد/قديم */
             if (cycM >= 19500 && cycM < 28500) sSlot = 16;
@@ -2214,7 +2216,15 @@
             } else if (sSlot === 20) { /* ثقب أسود ختامي: ابتلاع حلزوني متسارع نحو المركز ثم انفجار للخارج */
               const bhSub = ((cycM - 207100) % 6200 + 6200) % 6200;
               const bhBase = 95 + (oi % 5) * 36;
-              const bhAng = oi * (Math.PI * 2 / Math.max(1, nOrbs)) + bhSub * 0.0028;
+              /* التفاف متسارع: الزاوية تزداد سرعتها كلما صغُر نصف القطر (سقوط حلزوني كأقراص التراكم) ثم تتباطأ عند الانفجار */
+              const bhBaseAng = oi * (Math.PI * 2 / Math.max(1, nOrbs));
+              let bhAng;
+              if (bhSub < 2600) { const u4 = bhSub / 2600; bhAng = bhBaseAng + bhSub * 0.0016 + 3.4 * u4 * u4 * u4; }
+              else if (bhSub < 3400) { bhAng = bhBaseAng + 7.56 + (bhSub - 2600) * 0.004; }
+              else { const u5 = Math.min(1, (bhSub - 3400) / 2800); bhAng = bhBaseAng + 10.76 + 3.4 * (1 - Math.pow(1 - u5, 3)); }
+              o._bhRot = bhAng;
+              /* تدوير الصورة داخل إطارها بنصف زاوية المدار: التفاف محسوس بلا دوران عنيف للوجوه، والاسم/الشارة يبقيان مستقيمين */
+              if (o.clip) o.clip.style.transform = 'rotate(' + (bhAng * 0.5 * 180 / Math.PI).toFixed(1) + 'deg)';
               let bhR, bhFade2;
               if (bhSub < 2600) { const u2 = bhSub / 2600; const pp2 = u2 * u2; bhR = bhBase * (1 - pp2) + 16 * pp2; bhFade2 = 1 - 0.8 * ss((bhSub - 2100) / 500); }
               else if (bhSub < 3400) { bhR = 16 + (oi % 3) * 5; bhFade2 = 0.2; }
