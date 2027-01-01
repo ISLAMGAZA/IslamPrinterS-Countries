@@ -1,5 +1,5 @@
 @echo off
-title Islam Printer S + Countries - Bridge
+title IslamGalaxyPro - Bridge
 cd /d "%~dp0bridge"
 
 REM --- Check Node.js ---
@@ -28,14 +28,14 @@ if not exist "node_modules" (
 REM --- Is the server already running? ---
 curl -s -o nul --max-time 10 http://localhost:8080/api/status
 if not errorlevel 1 (
-  echo Server already running - opening control panel...
-  start http://localhost:8080/control
+  echo Server already running - opening Galaxy Pro...
+  start http://localhost:8080/galaxypro
   exit /b 0
 )
 
-echo Starting Islam Printers bridge server...
-start "Islam Printers Bridge" /min node server.js
-echo Waiting for the bridge to be ready, then opening the web control panel...
+echo Starting Galaxy Pro bridge server...
+start "IslamGalaxyPro Bridge" /min node server.js
+echo Waiting for the bridge to be ready, then opening Galaxy Pro...
 set _tries=0
 :waitloop
 curl -s -o nul --max-time 2 http://localhost:8080/api/status
@@ -45,11 +45,10 @@ if %_tries% GEQ 15 goto ready
 timeout /t 1 /nobreak >nul
 goto waitloop
 :ready
-start http://localhost:8080/control
+start http://localhost:8080/galaxypro
 echo.
-echo Started. Control panel: http://localhost:8080/control
-echo Printer S overlay:   http://localhost:8080/printerS
-echo Countries overlay:   http://localhost:8080/countries
+echo Started. Galaxy Pro preview: http://localhost:8080/galaxypro
+echo Clean capture (OBS):      http://localhost:8080/galaxypro?clean=1
 echo Keep the minimized server window open during streaming.
 echo.
 pause

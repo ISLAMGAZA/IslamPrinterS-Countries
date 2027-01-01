@@ -1,10 +1,10 @@
-# Render Blueprint — free cloud bridge for the mobile method.
+# Render Blueprint - free cloud bridge for Galaxy Pro.
 # Flow: render.com -> New -> Blueprint -> pick this repo -> set TIKTOK_USER -> Deploy.
-# The service URL (https://islam-printers-bridge.onrender.com) then serves:
-#   /control  /countries?clean=1&live=1  /printerS?clean=1&live=1
+# The service URL then serves:
+#   /galaxypro?clean=1&live=1
 services:
   - type: web
-    name: islam-printers-bridge
+    name: islam-galaxypro-bridge
     runtime: node
     plan: free
     region: singapore

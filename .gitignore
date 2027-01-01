@@ -2,3 +2,4 @@ node_modules/
 bridge/*.log
 bridge/bridge-settings.json
 *.log
+overlay/assets/bg/

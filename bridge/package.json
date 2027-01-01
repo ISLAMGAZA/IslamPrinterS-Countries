@@ -1,8 +1,8 @@
 {
-  "name": "islam-printers-bridge",
+  "name": "islam-arena-bridge",
   "version": "1.0.0",
   "private": true,
-  "description": "Islam Printer S + Countries — TikTok LIVE bridge (comments/gifts/likes -> vertical overlays)",
+  "description": "TikTok live -> Ikemen GO gauntlet -> overlay bridge",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

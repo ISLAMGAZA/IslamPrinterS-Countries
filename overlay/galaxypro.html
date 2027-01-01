@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Galaxy Pro — مجرة برو</title>
-<link rel="stylesheet" href="assets/galaxypro.css?v=20261230l">
+<link rel="stylesheet" href="assets/galaxypro.css?v=20270102e">
 </head>
 <body>
 <div class="scene" id="scene">
@@ -15,6 +15,8 @@
   <div class="p2-aurora a2" aria-hidden="true"></div>
   <div class="p2-aurora a3" aria-hidden="true"></div>
   <div class="p2-grid" aria-hidden="true"></div>
+  <div class="geo-decor" aria-hidden="true"></div>
+  <div class="theme-float" id="themeFloat" aria-hidden="true"></div>
   <div class="p2-rings" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="dust" id="dust" aria-hidden="true"></div>
   <div class="p2-vignette" aria-hidden="true"></div>
@@ -92,7 +94,7 @@
   <!-- ============ صندوق المسابقة الدينية (يظهر بعد 10 طلبات «مسابقة») ============ -->
   <div class="contest-box" id="contestBox" hidden>
     <div class="contest-title">مسابقة دينية</div>
-    <span class="contest-sub">جوائز قيمة</span>
+    <span class="contest-sub">مكافآت معنوية</span>
     <div class="contest-wait" id="contestWait"></div>
     <div id="contestMain" hidden>
       <div class="contest-q" id="contestQ"></div>
@@ -142,15 +144,30 @@
     <button class="theme-dot" type="button" data-set-theme="peach" title="خوخي ناعم" style="background:linear-gradient(135deg,#fb923c,#fdba74)"></button>
     <button class="theme-dot" type="button" data-set-theme="mint" title="نعناعي" style="background:linear-gradient(135deg,#34d399,#a7f3d0)"></button>
     <button class="theme-dot" type="button" data-set-theme="lavender" title="لافندر" style="background:linear-gradient(135deg,#a78bfa,#c4b5fd)"></button>
+    <button class="theme-dot" type="button" data-set-theme="crimson" title="قلوب كرسمون" style="background:linear-gradient(135deg,#fb4d6d,#fda4af)"></button>
+    <button class="theme-dot" type="button" data-set-theme="royal" title="ملكي سينمائي" style="background:linear-gradient(135deg,#e8b93e,#8b5cf6)"></button>
+    <button class="theme-dot" type="button" data-set-theme="garden" title="حديقة ورود" style="background:linear-gradient(135deg,#f472b6,#4ade80)"></button>
   </div>
 
   <!-- زر محاكاة الأحداث (يظهر في المعاينة فقط — يُخفى مع ?obs=1 أو ?clean=1) -->
+  <div class="bg-controls" id="bgControls">
+    <label class="bg-slider">🕌 الأذكار<select id="adhkarModeSel" class="bg-select">
+      <option value="general">عام</option>
+      <option value="morning">☀️ صباح</option>
+      <option value="evening">🌙 مساء</option>
+      <option value="auto">تلقائي</option>
+    </select></label>
+    <label class="bg-slider">🌫 صورة مخلة<select id="blurPersonSel" class="bg-select"><option value="">اختر صورة…</option></select></label>
+    <button class="bg-btn" id="blurToggleBtn" type="button">🌫 بلور</button>
+    <label class="bg-slider">شدة البلور<span id="blurLevelVal">70%</span><input type="range" id="blurLevel" min="0" max="100" value="70"></label>
+    <div class="blur-chips" id="blurChips"></div>
+  </div>
   <button class="sim-btn countries-test-btn" id="countriesTestBtn" type="button">🧪 تيست الدول</button>
   <button class="sim-btn countries-reset-btn" id="countriesResetBtn" type="button">🏳️ تصفير الدول</button>
   <button class="sim-btn live-btn" id="liveBtn" type="button">⚡ الوضع المباشر</button>
   <button class="sim-btn" id="simBtn" type="button">▶ محاكاة الأحداث</button>
 
 </div>
-<script src="assets/galaxypro.js?v=20261230l"></script>
+<script src="assets/galaxypro.js?v=20270102e"></script>
 </body>
 </html>

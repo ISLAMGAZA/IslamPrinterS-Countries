@@ -25,7 +25,7 @@
   const SIMULATE = params.has('simulate');   // خيار المحاكاة: أحداث متنوعة بأسماء وصور حقيقية (?simulate=1)
 
   /* ---------------- ثيمات الألوان الخمس (تُحفظ محليًا، ويمكن تثبيتها بـ ?theme=blue مثلًا للبث) ---------------- */
-  const THEMES = ['emerald', 'blue', 'purple', 'rose', 'amber', 'snow', 'velvet', 'midnight', 'desert', 'forest', 'neon', 'cyberpunk', 'winter', 'aurora', 'peach', 'mint', 'lavender'];
+  const THEMES = ['emerald', 'crimson', 'blue', 'garden', 'purple', 'rose', 'royal', 'amber', 'snow', 'velvet', 'midnight', 'desert', 'forest', 'neon', 'cyberpunk', 'winter', 'aurora', 'peach', 'mint', 'lavender'];
   const THEME_KEY = 'galaxypro-theme-v1';
   const themeDotsEl = $('themeDots');
   function paintThemeDots() {
@@ -37,7 +37,27 @@
     if (scene) scene.dataset.theme = name;
     if (save !== false) { try { localStorage.setItem(THEME_KEY, name); } catch (e) {} }
     paintThemeDots();
+    if (typeof updateThemeFloat === 'function') updateThemeFloat(name);
     return name;
+  }
+  /* عائمات الثيمات الخاصة: قلوب للكرمسون، ورود للحديقة والوردي، نجوم سينمائية للملكي */
+  function updateThemeFloat(name) {
+    const box = $('themeFloat');
+    if (!box) return;
+    const glyphs = { crimson: '♥', garden: '❀', rose: '❀', royal: '✦' };
+    const g = glyphs[name];
+    box.innerHTML = '';
+    if (!g) return;
+    for (let i = 0; i < 14; i++) {
+      const sp = document.createElement('span');
+      sp.textContent = g;
+      sp.style.left = (3 + Math.random() * 92) + '%';
+      sp.style.fontSize = (20 + Math.random() * 30) + 'px';
+      sp.style.animationDuration = (9 + Math.random() * 9) + 's';
+      sp.style.animationDelay = (-Math.random() * 14) + 's';
+      sp.style.opacity = (0.25 + Math.random() * 0.4).toFixed(2);
+      box.appendChild(sp);
+    }
   }
   const THEME_AUTO_KEY = 'galaxypro-theme-auto-v1';
   let themeAuto = false;
@@ -530,38 +550,38 @@
   const auroraDuaEl = $('auroraDua');
   const auroraKickerEl = $('auroraKicker');
   const AURORA_DUAS = [
-    'ما شاء الله تبارك الله، بارك الله لك في عمرك ورزقك',
+    'ما شاء الله تبارك الله، بارك الله لك في عمرك وحالك',
     'جزاك الله خيراً وبارك الله فيك وفي أهلك',
-    'اللهم بارك له في رزقه وصحته وعمره',
-    'بارك الله لك في أيامك ورزقك، وجزاك عنا خيراً',
+    'اللهم بارك له في صحته وعمره وحاله',
+    'بارك الله لك في أيامك وحالك، وجزاك عنا خيراً',
     'الله أكبر، بارك الله لك ولأهلك وولدك',
     'سبحان الله، حفظ الله لك أهلك وولدك من كل شر',
-    'الحمد لله، رزقك الله برّ والديك وبارك في ذريتك',
+    'الحمد لله، أحسن الله إليك وبارك في ذريتك',
     'اللهم صل وسلم على نبينا محمد ﷺ، واجعل له من كل همٍّ فرجًا ومن كل ضيقٍ مخرجًا',
     'أجرك الله خيرًا، وكتب لك به الأجر والثواب العظيم',
     'بارك الله في أهلك وولدك، وجمعكم على الخير دائمًا',
-    'اللهم احفظ أهله وولده، وارزقه برّهم وحبّهم',
+    'اللهم احفظ أهله وولده، وألّف بينهم بالمحبة',
     'ما شاء الله، لا قوة إلا بالله، حفظكم الله جميعًا',
     'SubhanAllah — Glory be to Allah, may He protect your family',
     'Alhamdulillah — All praise is due to Allah, may He reward you',
-    'May Allah bless you and your children, and grant you provision',
+    'May Allah bless you and your children, and grant you blessings',
     'Praise be to Allah for you and your family',
-    'May Allah grant you success, health, and provision',
+    'May Allah grant you success, health, and blessings',
     'سبحان الله — SubhanAllah, glory be to Allah',
     'الحمد لله — Alhamdulillah, all praise is due to Allah',
     'الله أكبر — Allahu Akbar, Allah is the Greatest',
     'ما شاء الله — Ma sha Allah, may Allah bless you and your family',
     'السلام عليكم — Peace be upon you, may Allah protect you and your children',
   ];
-  /* دعاء السلام: بالرزق والحفظ والشفاء */
+  /* دعاء السلام: بالحفظ والشفاء */
   const AURORA_SALAM_DUAS = [
-    'وعليكم السلام ورحمة الله وبركاته، بارك الله لك في رزقك',
-    'اللهم ارزقه رزقًا واسعًا طيبًا مباركًا، واحفظه من كل سوء',
+    'وعليكم السلام ورحمة الله وبركاته، بارك الله لك في حالك',
+    'اللهم وفقه للخير كله، واحفظه من كل سوء',
     'أسأل الله أن يشفيك ويعافيك، وأن يحفظك من كل مكروه',
-    'بارك الله في رزقك وصحتك، وحفظك الله بحفظه ورعايته',
-    'وعليكم السلام ورحمة الله، بارك الله في أهلك وولدك ورزقك',
+    'بارك الله في صحتك وحالك، وحفظك الله بحفظه ورعايته',
+    'وعليكم السلام ورحمة الله، بارك الله في أهلك وولدك وحالك',
     'حفظ الله لك أهلك وولدك، وكتب أجرك وضاعف ثوابك',
-    'اللهم اشفِ مرضانا ومرضى المسلمين، وارزق أهلنا الصحة والعافية',
+    'اللهم اشفِ مرضانا ومرضى المسلمين، وعافِ أهلنا ومتعهم بالصحة والعافية',
     'بارك الله في والديك وأهلك، وجعلك قرة عينٍ لهم',
     'Peace be upon you — may Allah bless you and your family',
     'May Allah provide for you, protect you, and heal you',
@@ -573,7 +593,7 @@
     'أهلاً وسهلاً بك، نور البث بوجودك، بارك الله فيك',
     'حيّاك الله وبيّاك، سعدنا بقدومك، بارك الله لك وفي أهلك',
     'أهلاً بأهل الخير، زاد البث نورًا بقدومك المبارك',
-    'مرحبًا بك، بارك الله في عمرك ورزقك وولدك',
+    'مرحبًا بك، بارك الله في عمرك وحالك وولدك',
   ];
   let auroraIdx = -1;
   let auroraSalamIdx = -1;
@@ -589,43 +609,43 @@
   const AURORA_REPLIES = {
     salam: {
       ar: [
-        'وعليكم السلام ورحمة الله وبركاته، أسعد الله يومك وبارك في رزقك',
+        'وعليكم السلام ورحمة الله وبركاته، أسعد الله يومك وبارك في حالك',
         'وعليكم السلام ورحمة الله، حيّاك الله وبيّاك وجعل يومك مباركًا',
-        'وعليكم السلام، بارك الله فيك وفي أهلك ورزقك من حيث لا تحتسب',
+        'وعليكم السلام، بارك الله فيك وفي أهلك وفتح لك أبواب الخير',
         'وعليكم السلام ورحمة الله وبركاته، حفظك الله ورعاك وأسعد قلبك',
         'وعليكم السلام، جزاك الله خيرًا على السلام، وجعل يومك نورًا وبركة',
-        'وعليكم السلام ورحمة الله، رزقك الله سعادة لا تنتهي وعافية لا تزول',
+        'وعليكم السلام ورحمة الله، أسعد الله قلبك سعادة لا تنتهي وعافية لا تزول',
       ],
       en: [
-        'Peace be upon you too, may Allah bless your day and your provision',
+        'Peace be upon you too, may Allah bless your day and your blessings',
         'Wa alaikum assalam, welcome — may Allah protect you and your family',
-        'Peace be upon you, may Allah grant you happiness and abundant provision',
+        'Peace be upon you, may Allah grant you happiness and abundant blessings',
         'Wa alaikum assalam wa rahmatullah, may your day be filled with blessings',
       ],
     },
     morning: {
       ar: [
-        'صباح النور والسرور، أسعد الله صباحك ورزقك يومًا مباركًا',
-        'صباح الخير والبركة، جعل الله صباحك نورًا ورزقك واسعًا',
-        'أسعد الله صباحك، وفتح لك أبواب الخير والرزق',
-        'صباحك مبارك، رزقك الله فيه كل خير وبركة',
+        'صباح النور والسرور، أسعد الله صباحك وجعله يومًا مباركًا',
+        'صباح الخير والبركة، جعل الله صباحك نورًا وبركة واسعة',
+        'أسعد الله صباحك، وفتح لك أبواب الخير والبركة',
+        'صباحك مبارك، جعل الله لك فيه كل خير وبركة',
       ],
       en: [
-        'Good morning! May Allah bless your morning and grant you provision',
+        'Good morning! May Allah bless your morning and grant you blessings',
         'Good morning, may your day be full of light and blessings',
-        'May Allah make your morning bright and your provision abundant',
+        'May Allah make your morning bright and your blessings abundant',
       ],
     },
     evening: {
       ar: [
-        'مساء النور والبركة، أسعد الله مساءك ورزقك راحة البال',
-        'مساء الخير، جعل الله مساءك سكينة ورزقًا طيبًا مباركًا',
-        'أسعد الله مساءك، وبارك لك في أهلك ورزقك',
+        'مساء النور والبركة، أسعد الله مساءك وملأه راحة البال',
+        'مساء الخير، جعل الله مساءك سكينة وبركة طيبة مباركة',
+        'أسعد الله مساءك، وبارك لك في أهلك وحالك',
         'مساؤك مبارك، حفظك الله وأسعد قلبك',
       ],
       en: [
         'Good evening! May Allah bless your evening and your family',
-        'May Allah make your evening calm and your provision abundant',
+        'May Allah make your evening calm and your blessings abundant',
         'Good afternoon, may Allah fill your day with blessings',
       ],
     },
@@ -644,45 +664,45 @@
     },
     salawat: {
       ar: [
-        'صلى الله عليه وسلم، اللهم ارزقه رزقًا واسعًا طيبًا مباركًا',
-        'صلى الله عليه وسلم، وبارك الله لك في رزقك وعمرك وأهلك',
-        'اللهم صل وسلم على نبينا محمد ﷺ، وارزق كاتبها من حيث لا يحتسب',
-        'صلى الله عليه وسلم، رزقك الله فرجًا من كل همٍّ ورزقًا واسعًا من حيث لا تحتسب',
-        'صلى الله عليه وسلم، رزقك الله رزقًا لا ينقطع وسعادة لا تنتهي',
+        'صلى الله عليه وسلم، اللهم وفقه للخير كله وبارك له',
+        'صلى الله عليه وسلم، وبارك الله لك في حالك وعمرك وأهلك',
+        'اللهم صل وسلم على نبينا محمد ﷺ، واكتب لقائلها الخير من حيث لا يحتسب',
+        'صلى الله عليه وسلم، فرّج الله همك وفتح لك أبواب الخير',
+        'صلى الله عليه وسلم، أسعد الله قلبك سعادة لا تنتهي وراحة لا تنقطع',
       ],
       en: [
-        'Peace be upon him, may Allah grant you abundant provision',
+        'Peace be upon him, may Allah grant you abundant blessings',
         'Peace and blessings upon him, may Allah bless you and your family',
-        'Peace be upon him, may Allah reward you and widen your provision',
+        'Peace be upon him, may Allah reward you and expand your blessings',
       ],
     },
     thanks: {
       ar: [
-        'جزاك الله خيرًا، وبارك الله فيك وفي رزقك',
+        'جزاك الله خيرًا، وبارك الله فيك وفي حالك',
         'الشكر لله وحده، بارك الله لك وعليك',
-        'وجزاك الله خيرًا، رزقك الله من فضله الواسع',
+        'وجزاك الله خيرًا، أحسن الله إليك من فضله الواسع',
       ],
       en: [
-        'Thank you too, may Allah bless you and your provision',
+        'Thank you too, may Allah bless you and your blessings',
         'All thanks to Allah, may He reward you abundantly',
       ],
     },
     dhikr: {
       ar: [
-        'ما شاء الله تبارك الله، بارك الله لك في عمرك ورزقك',
+        'ما شاء الله تبارك الله، بارك الله لك في عمرك وحالك',
         'جزاك الله خيراً وبارك الله فيك وفي أهلك',
-        'اللهم بارك له في رزقه وصحته وعمره',
-        'بارك الله لك في أيامك ورزقك، وجزاك عنا خيراً',
+        'اللهم بارك له في صحته وعمره وحاله',
+        'بارك الله لك في أيامك وحالك، وجزاك عنا خيراً',
         'الله أكبر، بارك الله لك ولأهلك وولدك',
         'سبحان الله، حفظ الله لك أهلك وولدك من كل شر',
-        'الحمد لله، رزقك الله برّ والديك وبارك في ذريتك',
+        'الحمد لله، أحسن الله إليك وبارك في ذريتك',
         'بارك الله في أهلك وولدك، وجمعكم على الخير دائمًا',
       ],
       en: [
         'SubhanAllah — Glory be to Allah, may He protect your family',
         'Alhamdulillah — All praise is due to Allah, may He reward you',
-        'May Allah bless you and your children, and grant you provision',
-        'May Allah grant you success, health, and provision',
+        'May Allah bless you and your children, and grant you blessings',
+        'May Allah grant you success, health, and blessings',
         'MashaAllah, may Allah bless you and your family',
       ],
     },
@@ -691,7 +711,7 @@
         'أهلاً وسهلاً بك، نور البث بوجودك، بارك الله فيك',
         'حيّاك الله وبيّاك، سعدنا بقدومك، بارك الله لك وفي أهلك',
         'أهلاً بأهل الخير، زاد البث نورًا بقدومك المبارك',
-        'مرحبًا بك، بارك الله في عمرك ورزقك وولدك',
+        'مرحبًا بك، بارك الله في عمرك وحالك وولدك',
       ],
       en: [
         'Welcome, your presence lights up the stream — may Allah bless you',
@@ -705,18 +725,18 @@
       'جزاك الله خيرًا',
       'أحسن الله إليك',
       'أسعد الله قلبك',
-      'رزقك الله برّه',
+      'بارك الله فيك',
       'أصلح الله حالك',
-      'اللهم ارزقه رزقًا واسعًا طيبًا مباركًا من حيث لا يحتسب',
+      'اللهم وفقه للخير كله من حيث لا يحتسب',
       'اللهم اشفه وعافه واشف مرضانا ومرضى المسلمين',
       'اللهم احفظه وأهله وولده بحفظك ورعايتك',
       'اللهم وفقه لما تحب وترضى وسدد خطاه',
       'اللهم اغفر ذنبه واقبل عمله وبارك في عمره',
-      'بارك الله في رزقه وماله وأهله وولده',
+      'بارك الله في ماله وأهله وولده وحاله',
       'اللهم اجعل حياته سعادة وراحة بال وطمأنينة',
       'اللهم فرج همه واكشف غمه ويسر أمره',
       'اللهم نور قلبه وثبت قلبه على دينك',
-      'اللهم ارزقه بر والديه ورضاهما ودعاءهما',
+      'اللهم وفقه لبر والديه ورضاهما ودعاءهما',
       'اللهم احفظه من كل سوء ومكروه ومن شر خلقك',
       'اللهم اجعل له من كل ضيق مخرجًا ومن كل هم فرجًا',
       'اللهم تقبل منه صالح الأعمال وضاعف له الأجر',
@@ -725,7 +745,7 @@
       'اللهم اسق قلبه من حوض نبيك محمد ﷺ شربة لا يظمأ بعدها',
     ],
     en: [
-      'May Allah grant you abundant lawful provision from where you do not expect',
+      'May Allah grant you abundant lawful blessings from where you do not expect',
       'May Allah heal you and all the sick among the Muslims',
       'May Allah protect you, your family and your children',
       'May Allah guide you to success and straighten your path',
@@ -803,7 +823,21 @@
     }, 650);
   }
 
+  /* وضع الصورة فقط في الأرورا: هالة دائرية بالصورة بلا اسم ولا نص */
+  function showAuroraPhoto(user, avatar) {
+    if (!auroraStripEl || !auroraAvInEl) return;
+    auroraStripEl.classList.add('photo-only');
+    auroraStripEl.hidden = false;
+    fillAvatar(auroraAvInEl, avatar || '', cleanName(user));
+    requestAnimationFrame(() => auroraStripEl.classList.add('show'));
+  }
+  function hideAuroraPhoto() {
+    if (!auroraStripEl) return;
+    auroraStripEl.classList.remove('show');
+    setTimeout(() => { if (!auroraStripEl.classList.contains('show')) { auroraStripEl.hidden = true; auroraStripEl.classList.remove('photo-only'); } }, 650);
+  }
   function showAurora(user, avatar, kind, levelNum, langHint) {
+    return; /* الأرورا النصية موقوفة للاختبار — التفاعل بالصورة والشريط فقط */
     if (!auroraStripEl || !auroraAvInEl || !auroraNameEl || !auroraDuaEl) return;
     const isVip = kind === 'vip' || kind === 'mid';
     /* لغة الرد: من التعليق نفسه أو آخر لغة للمستخدم أو العربية افتراضيًا */
@@ -1169,7 +1203,7 @@
     let p = persons[k];
     if (!p) {
       p = { name: cleanName(user), avatar: avatar || '', score: 0, carry: 0, lastC: 0, lastF: 0, lastS: 0, lastAt: Date.now() };
-      persons[k] = p;
+      persons[k] = p; sortedCache = null;
     } else {
       p.name = cleanName(user);
       if (avatar) p.avatar = avatar;
@@ -1179,6 +1213,7 @@
   function personAward(p, add) {
     if (!add) return 0;
     p.score += add;
+    sortedCache = null;
     p.lastAt = Date.now();
     renderBoard();
     saveBoardSoon();
@@ -1242,8 +1277,10 @@
     }
     return 0;
   }
+  let sortedCache = null;
   function sortedPersons() {
-    return Object.keys(persons).map((k) => persons[k]).sort((a, b) => b.score - a.score);
+    if (!sortedCache) sortedCache = Object.keys(persons).map((k) => persons[k]).sort((a, b) => b.score - a.score);
+    return sortedCache;
   }
   /* القائمة اليمنى: صفوف أشخاص عائمة بلا صناديق (صورة + اسم + نقاط فقط،
      بلا خلفية ولا حدود ولا ظل صندوق) فوق مجرة الصور */
@@ -1261,7 +1298,7 @@
       try { localStorage.setItem(BOARD_KEY, JSON.stringify(persons)); } catch (e) {}
     }, 250);
   }
-  function loadBoard() {
+  function loadBoard() { sortedCache = null;
     try {
       const raw = localStorage.getItem(BOARD_KEY);
       if (raw) { persons = JSON.parse(raw) || {}; return; }
@@ -1286,7 +1323,7 @@
     } catch (e) { /* تجاهل بيانات قديمة تالفة */ }
   }
   function resetBoard() {
-    persons = {};
+    persons = {}; sortedCache = null;
     try { localStorage.removeItem(BOARD_KEY); } catch (e) {}
     renderBoard();
     clearGalaxyOrbs();
@@ -1305,16 +1342,94 @@
   ];
   let cycleShift = 48000, snakeTriggeredCycle = -1, snakeReactAt = 0; /* يبدأ العرض من الكاروسيل مباشرة حتى تظهر الحركات فورًا بدل انتظار المدار الطويل */
   const galaxyOrbs = [];
+  const dyingOrbs = []; /* صور مخلاة تخرج للأعلى متلاشية ثم تُزال، وتحل الجديدة محلها بانزلاقها */
   /* مسرح انتظار الداخلين الجدد فوق صندوق الأرورا: لا يقتحمون التشكيل الحالي،
      ويندمجون في المجرة عند انتقالة الحركة التالية (أو فور تفاعلهم) */
   const stagingOrbs = [];
   const galaxyByUser = new Map();
+  /* بلور الصور المخلة: قائمة دائمة (تُحفظ لكل شخص) + شدة ٧٠٪ افتراضيًا، والاسترجاع من لوحة التحكم في أي وقت */
+  const BLUR_KEY = 'galaxypro-blurred-v1';
+  const BLUR_LEVEL_KEY = 'galaxypro-blurlevel-v1';
+  const blurredSet = new Set();
+  try { const bl = JSON.parse(localStorage.getItem(BLUR_KEY) || '[]'); if (Array.isArray(bl)) bl.forEach((k) => blurredSet.add(String(k))); } catch (e) {}
+  let blurLevel = 70;
+  try { const bvRaw = localStorage.getItem(BLUR_LEVEL_KEY); if (bvRaw !== null && bvRaw !== '') { const bv = Number(bvRaw); if (isFinite(bv)) blurLevel = Math.max(0, Math.min(100, bv)); } } catch (e) {}
+  function saveBlurred() { try { localStorage.setItem(BLUR_KEY, JSON.stringify([...blurredSet])); } catch (e) {} }
+  function applyBlurredClass(o) { if (o && o.el) o.el.classList.toggle('orb-blurred', blurredSet.has(o.userKey)); }
   let galaxySeq = 0;
   let galaxyFlashT = null;
   function updateGalaxy() {
     /* بلا قائمة بعد الآن: المجرة تبقى كاملة الوضوح دائمًا (لا ذوبان خلف شيء) */
     if (!galaxyEl) return;
     galaxyEl.classList.remove('galaxy-dim', 'galaxy-flash');
+  }
+  /* وضوح أعلى للصور باحترام كامل لسياسة تيك توك: نأخذ الصورة بالرابط كما ورد من حدث البث تمامًا
+     (عبر وكيل الجسر المحلي الموجود أصلًا /api/avatar لنطاقات تيك توك فقط)، ونعالجها محليًا في الذاكرة
+     بحِدّة خفيفة (Unsharp) — بلا أي تعديل على الروابط الموقعة، بلا تخزين على القرص، وبلا أي نشر خارجي.
+     عند أي فشل تبقى الصورة الأصلية المعروضة فورًا كما هي (المعالجة خلفية متسلسلة بلا أي تأخير عرض) */
+  const avatarSharpCache = new Map();
+  /* طابور معالجة متسلسل خفيف: صورة واحدة في كل مرة وبينها فواصل قصيرة حتى لا تتأثر الفريمات أبدًا */
+  const avatarSharpQueue = [];
+  let avatarSharpBusy = false;
+  function pumpSharpQueue() {
+    if (avatarSharpBusy) return;
+    const job = avatarSharpQueue.shift();
+    if (!job) return;
+    avatarSharpBusy = true;
+    const finish = (v) => { avatarSharpBusy = false; job.done(v); setTimeout(pumpSharpQueue, 90); };
+    sharpenAvatarNow(job.src, finish);
+  }
+  function sharpenAvatar(src, done) {
+    if (avatarSharpCache.has(src)) { done(avatarSharpCache.get(src)); return; }
+    avatarSharpQueue.push({ src: src, done: done });
+    pumpSharpQueue();
+  }
+  function sharpenAvatarNow(src, done) {
+    if (avatarSharpCache.has(src)) { done(avatarSharpCache.get(src)); return; }
+    /* عبر وكيل الجسر المحلي (/api/avatar) لنفس الأصل فتُقرأ الصورة في Canvas بلا مشكلة CORS؛
+       الرابط نفسه كما هو دون أي تعديل. وإن كان أصلًا وكيلًا أو فشل الوكيل نرجع للرابط المباشر ثم للأصل المعروض */
+    const viaProxy = (u) => '/api/avatar?u=' + encodeURIComponent(u);
+    const candidates = (src.indexOf('/api/avatar') >= 0) ? [src] : [viaProxy(src), src];
+    let ci = 0;
+    const tryNext = () => {
+      if (ci >= candidates.length) { done(null); return; }
+      const url = candidates[ci++];
+      const probe = new Image();
+      probe.crossOrigin = 'anonymous';
+      const to = setTimeout(() => tryNext(), 5000);
+      probe.onload = () => {
+        clearTimeout(to);
+        try {
+          const S = 320, cv = document.createElement('canvas');
+          cv.width = S; cv.height = S;
+          const cx = cv.getContext('2d', { willReadFrequently: true });
+          cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
+          cx.filter = 'contrast(1.10) saturate(1.16) brightness(1.03)';
+          const sc = Math.max(S / probe.naturalWidth, S / probe.naturalHeight);
+          const dw = probe.naturalWidth * sc, dh = probe.naturalHeight * sc;
+          cx.drawImage(probe, (S - dw) / 2, (S - dh) / 2, dw, dh);
+          cx.filter = 'none';
+          /* حِدّة Unsharp خفيفة (نواة التفاف) مرة واحدة عند التحميل فقط */
+          const idd = cx.getImageData(0, 0, S, S), d8 = idd.data, src8 = new Uint8ClampedArray(d8);
+          const amt = 0.42;
+          for (let y = 1; y < S - 1; y++) for (let x = 1; x < S - 1; x++) {
+            const pi = (y * S + x) * 4;
+            for (let ch = 0; ch < 3; ch++) {
+              const c0 = src8[pi + ch];
+              d8[pi + ch] = c0 + amt * (4 * c0 - src8[pi - 4 + ch] - src8[pi + 4 + ch] - src8[pi - S * 4 + ch] - src8[pi + S * 4 + ch]);
+            }
+          }
+          cx.putImageData(idd, 0, 0);
+          const out = cv.toDataURL('image/jpeg', 0.88);
+          avatarSharpCache.set(src, out);
+          if (avatarSharpCache.size > 60) avatarSharpCache.delete(avatarSharpCache.keys().next().value);
+          done(out);
+        } catch (e) { tryNext(); }
+      };
+      probe.onerror = () => { clearTimeout(to); tryNext(); };
+      probe.src = url;
+    };
+    tryNext();
   }
   function setOrbPhoto(o, avatar) {
     const old = o.clip.querySelector('img');
@@ -1327,29 +1442,81 @@
       img.addEventListener('error', () => img.remove());
       o.clip.appendChild(img);
       o.img = img;
+      sharpenAvatar(avatar, (sharpSrc) => {
+        if (sharpSrc && o.img === img && img.isConnected) img.src = sharpSrc;
+      });
     }
   }
+  /* حد صور المجرة: 16 صورة (تشكيلات مقروءة بلا ازدحام: القلب والهرم 15 + الصدارة) مع تدوير عادل */
+  const GALAXY_CAP = 16;
+  let galaxyRotateAt = performance.now();
   function evictLowestGalaxyOrb() {
-    if (!galaxyOrbs.length) return;
-    let mi = 0;
-    for (let i = 1; i < galaxyOrbs.length; i++) {
-      const si = persons[galaxyOrbs[i].userKey] ? persons[galaxyOrbs[i].userKey].score : 0;
-      const sm = persons[galaxyOrbs[mi].userKey] ? persons[galaxyOrbs[mi].userKey].score : 0;
-      if (si < sm) mi = i;
+    if (!galaxyOrbs.length) return -1;
+    /* إخلاء عادل: الأقدم بقاءً في المجرة يخرج أولًا (خارج التوب 3، وبعد minimum بقاء ٢٠ ثانية وبلا نبضة حديثة)؛ الأدنى نقاطًا عند التساوي */
+    const now = performance.now();
+    const top3 = new Set(sortedPersons().slice(0, 3).map((p) => boardKeyOf(p.name)));
+    let mi = -1, bestAge = -1, bestScore = Infinity;
+    for (let i = 0; i < galaxyOrbs.length; i++) {
+      const o = galaxyOrbs[i];
+      if (top3.has(o.userKey)) continue;
+      const age = now - (o.enteredAt || 0);
+      if (age < 20000) continue;
+      if (o.pulseAt && now - o.pulseAt < 6000) continue;
+      const sc = persons[o.userKey] ? persons[o.userKey].score : 0;
+      if (age > bestAge || (age === bestAge && sc < bestScore)) { mi = i; bestAge = age; bestScore = sc; }
     }
+    if (mi < 0) { /* الكل محمي حديثًا أو توب3: أقدم غير التوب3 على أي حال */
+      let oldest = Infinity;
+      for (let i = 0; i < galaxyOrbs.length; i++) {
+        const o = galaxyOrbs[i];
+        if (top3.has(o.userKey)) continue;
+        if ((o.enteredAt || 0) < oldest) { oldest = o.enteredAt || 0; mi = i; }
+      }
+    }
+    if (mi < 0) mi = 0;
     const ev = galaxyOrbs.splice(mi, 1)[0];
-    ev.el.remove();
     galaxyByUser.delete(ev.userKey);
+    /* خروج للأعلى متلاشيًا بدل الاختفاء الفوري، والجديدة تحل محلها في اللحظة نفسها بانزلاقها */
+    ev.el.style.zIndex = '25';
+    dyingOrbs.push({ el: ev.el, x: (ev.x !== undefined ? ev.x : 540), y: (ev.y !== undefined ? ev.y : 440), sc: (ev._sc || 1), vx: (ev.vx || 0), vy: (ev.vy || 0), born: performance.now() });
+    return mi; /* خانة الفراغ: الصورة الجديدة تحل هنا بالضبط فلا تنزاح بقية الصور خانة */
+  }
+  /* تدوير المجرة كل ١٤ ثانية: تدور أماكن الصور الحالية خانة، ويدخل الأعلى نقاطًا ممن خارجها (من الأسفل بانزلاق قصير) فيرى المشاهدون صور الجميع بالتناوب */
+  function rotateGalaxyFair(t) {
+    if (t - galaxyRotateAt < 14000) return;
+    galaxyRotateAt = t;
+    /* لا إعادة ترقيم للصور الحالية: ترتيب المصفوفة ثابت حتى لا تقفز الصور لأماكن مجاورة أثناء التشكيل الجاري؛
+       التبديل يكون بإدخال المرشح وإخلاء الأقدم فقط */
+    const cand = sortedPersons().find((p) => p.score > 0 && !galaxyByUser.has(boardKeyOf(p.name)));
+    if (!cand) return;
+    const wasFull = galaxyOrbs.length >= GALAXY_CAP;
+    const o = addGalaxyOrb(cand, false);
+    if (!o) return;
+    if (wasFull) {
+      const sx = 120 + Math.random() * 840, sy = 900 + Math.random() * 420;
+      o.x = sx; o.y = sy; o._sc = 0.9;
+      o.joinAt = performance.now();
+      o.joinFrom = { x: sx, y: sy, sc: 0.9 };
+      o.vx = 0; o.vy = 0;
+    }
+    if (typeof updateLeaderFx === 'function') updateLeaderFx();
   }
   /* نقل صورة من مسرح الانتظار إلى المجرة: تنساب من مكانها الحالي إلى تشكيلها */
   function promoteStagedOrb(o) {
     const i = stagingOrbs.indexOf(o);
     if (i < 0) return;
     stagingOrbs.splice(i, 1);
-    if (galaxyOrbs.length >= 20) evictLowestGalaxyOrb();
+    let insertIdx = -1;
+    if (galaxyOrbs.length >= GALAXY_CAP) insertIdx = evictLowestGalaxyOrb();
+    o.enteredAt = performance.now();
+    /* اندماج طبيعي: نقطة البداية مكان الانتظار الحالي، والانزلاق ممتد ٢.٢ ثانية ثم يتسلم النابض بسرعته المشتقة */
+    o.joinAt = performance.now();
+    o.joinFrom = (o.x !== undefined) ? { x: o.x, y: o.y, sc: o._sc || 1.2 } : null;
+    o.vx = 0; o.vy = 0;
     o.staged = false;
     o.el.classList.remove('galaxy-staged');
-    galaxyOrbs.push(o);
+    /* تحل في خانة المخلاة نفسها (بلا إزاحة للبقية)، وإلا تُضاف للنهاية */
+    if (insertIdx >= 0) galaxyOrbs.splice(insertIdx, 0, o); else galaxyOrbs.push(o);
     o.pulseAt = performance.now();
     if (typeof updateLeaderFx === 'function') updateLeaderFx();
   }
@@ -1357,7 +1524,8 @@
     const key = boardKeyOf(person.name);
     let o = galaxyByUser.get(key);
     if (o) return o;
-    if (!staged && galaxyOrbs.length >= 20) evictLowestGalaxyOrb();
+    let insertIdx = -1;
+    if (!staged && galaxyOrbs.length >= GALAXY_CAP) insertIdx = evictLowestGalaxyOrb();
     const orb = div(staged ? 'galaxy-orb galaxy-photo galaxy-staged' : 'galaxy-orb galaxy-photo');
     const clip = span('galaxy-photo-clip');
     const init = span('av-init');
@@ -1374,12 +1542,26 @@
     galaxyEl.appendChild(orb);
     const idx = galaxySeq++;
     const rx = 70 + (idx % 5) * 34 + (idx % 3) * 8;
-    o = { el: orb, clip: clip, img: null, userKey: key, name: person.name, nameEl: nm, rankEl: rankBadge, rankNumEl: rankBadge.querySelector('b'), idx: idx, cx: 260, cy: 425, rx: rx, ry: Math.round(rx * 0.58), speed: 0.00012 * (1 + (idx % 4) * 0.18), phase: idx * (Math.PI * 2 / 24) };
+    o = { el: orb, clip: clip, img: null, userKey: key, name: person.name, nameEl: nm, rankEl: rankBadge, rankNumEl: rankBadge.querySelector('b'), idx: idx, cx: 260, cy: 425, rx: rx, ry: Math.round(rx * 0.8), speed: 0.00009 * (1 + (idx % 4) * 0.18), phase: idx * (Math.PI * 2 / 24), enteredAt: performance.now() };
+    applyBlurredClass(o);
     if (person.avatar) setOrbPhoto(o, person.avatar);
     if (staged) {
       o.staged = true;
       o.stagedAt = performance.now();
+      /* منطقة الانتظار في الثلث الأسفل حصرًا (إحداثيات محلية: الشاشة = +480): توزيع عشوائي بعيد عن المنتظرين الحاليين */
+      let hx = 90 + Math.random() * 900, hy = 880 + Math.random() * 460;
+      for (let tr = 0; tr < 8; tr++) {
+        let ok = true;
+        for (const q of stagingOrbs) { const dx = (q.stHX || 540) - hx, dy = (q.stHY || 1100) - hy; if (dx * dx + dy * dy < 170 * 170) { ok = false; break; } }
+        if (ok) break;
+        hx = 90 + Math.random() * 900; hy = 880 + Math.random() * 460;
+      }
+      o.stHX = hx; o.stHY = hy; o.x = hx; o.y = hy;
+      const sp = 26 + Math.random() * 30, an = Math.random() * Math.PI * 2;
+      o.stVx = Math.cos(an) * sp; o.stVy = Math.sin(an) * sp;
       stagingOrbs.push(o);
+    } else if (insertIdx >= 0) {
+      galaxyOrbs.splice(insertIdx, 0, o); /* تحل في خانة الفراغ: بقية الصور لا تنزاح */
     } else {
       galaxyOrbs.push(o);
     }
@@ -1387,12 +1569,11 @@
     return o;
   }
   function ensureGalaxyOrb(person, kind, isNewPerson) {
-    /* الداخل الجديد (join لأول مرة) ينتظر في مسرح الانتظار فوق الأرورا،
-       ومن يتفاعل فعليًا (تعليق/هدية/متابعة/مشاركة) أثناء انتظاره يندمج فورًا */
+    /* الداخل الجديد (join لأول مرة) ينتظر في منطقة الاستقبال السفلية، ويدخل المجرة عند انتهاء
+       الحركة الجارية (واحد كل نهاية تشكيل) حتى لو تفاعل أثناء انتظاره — تفاعله يظهر كنبضة في مكانه */
     const wantStaged = kind === 'join' && isNewPerson;
     let o = addGalaxyOrb(person, wantStaged);
     if (!o) return null;
-    if (o.staged && kind && kind !== 'join') promoteStagedOrb(o);
     o.pulseAt = performance.now(); /* نبضة تفاعل فورية عند كل حدث من هذا الشخص (نفس ساعة rAF) */
     o.name = person.name;
     if (o.nameEl) o.nameEl.textContent = person.name;
@@ -1402,6 +1583,8 @@
   function clearGalaxyOrbs() {
     for (const o of galaxyOrbs) o.el.remove();
     galaxyOrbs.length = 0;
+    for (const d of dyingOrbs) d.el.remove();
+    dyingOrbs.length = 0;
     galaxyByUser.clear();
   }
   function seedGalaxyFromBoard() {
@@ -1441,8 +1624,9 @@
     const heartPts = [], heartCum = [0];
     for (let hi = 0; hi < 360; hi++) {
       const ht2 = (hi / 360) * Math.PI * 2 - Math.PI / 2;
-      const hx2 = 260 + (16 * Math.pow(Math.sin(ht2), 3)) * 12.6;
-      const hy2 = 425 - (13 * Math.cos(ht2) - 5 * Math.cos(2 * ht2) - 2 * Math.cos(3 * ht2) - Math.cos(4 * ht2)) * 12.1 + 12;
+      const hx2 = 260 + (16 * Math.pow(Math.sin(ht2), 3)) * 14.2;
+      /* القلب موسّع ومعاد توسيطه حول المركز (كان صغيرًا ومزاحًا للأسفل): يملأ الثلث الأوسط كاملًا بلا تغيير شكله */
+      const hy2 = 286.3 - (13 * Math.cos(ht2) - 5 * Math.cos(2 * ht2) - 2 * Math.cos(3 * ht2) - Math.cos(4 * ht2)) * 23.0;
       heartPts.push([hx2, hy2]);
       if (hi > 0) heartCum.push(heartCum[hi - 1] + Math.hypot(hx2 - heartPts[hi - 1][0], hy2 - heartPts[hi - 1][1]));
     }
@@ -1460,8 +1644,8 @@
     const rosePts = [];
     for (let ri = 0; ri < 360; ri++) {
       const rth = (ri / 360) * Math.PI * 2;
-      const rr2 = 175 * Math.sin(2 * rth);
-      rosePts.push([260 + rr2 * Math.cos(rth) * 1.05, 425 + rr2 * Math.sin(rth) * 0.66]);
+      const rr2 = 215 * Math.sin(2 * rth);
+      rosePts.push([260 + rr2 * Math.cos(rth) * 1.05, 425 + rr2 * Math.sin(rth) * 0.8]);
     }
     /* رسم الأسماء بالصور: عينة بكسلات النص العربي من لوحة رسم مؤقتة ثم توزيع الصور عليها */
     function textShapePoints(word) {
@@ -1510,8 +1694,10 @@
       return pathPointAt(cum, pts, dist);
     }
     /* حدود انتقالات الحركات: عند كل انتقالة يندمج منتظرو مسرح الدخول في المجرة */
-    const SEG_BOUNDS = [0, 10500, 12000, 19500, 21000, 28500, 30000, 37500, 39000, 46500, 48000, 57000, 58500, 67500, 69000, 78000, 79500, 88500, 90000, 99000, 100500, 109500, 111000, 132000, 133500, 136500, 138000, 143500, 144700, 150500, 151700, 155700, 156900, 159900, 161100, 163500, 164700, 170700, 171900, 193900, 195100, 205900, 207100, 269100, 270300, 286300, 287500];
-    for (let sb = 1; sb < 10; sb++) SEG_BOUNDS.push(207100 + sb * 6200);
+    const SEG_BOUNDS = [0, 10500, 12000, 19500, 21000, 28500, 30000, 37500, 39000, 46500, 48000, 57000, 58500, 67500, 69000, 78000, 79500, 88500, 90000, 99000, 100500, 109500, 111000, 132000, 133500, 136500, 138000, 143500, 144700, 150500, 151700, 155700, 156900, 159900, 161100, 163500, 164700, 170700, 171900, 193900, 195100, 205900, 207100, 337300, 338500];
+    for (let sb = 1; sb < 21; sb++) SEG_BOUNDS.push(207100 + sb * 6200);
+    /* خلط القديم والجديد في كتلة المفاجآت: تناوب حركات جديدة (١٠-١٩) وقديمة (٠-٩) */
+    const SURPRISE_ORDER = [10, 0, 11, 1, 12, 2, 13, 3, 14, 4, 15, 5, 16, 6, 17, 7, 18, 8, 19, 9];
     SEG_BOUNDS.sort((a, b) => a - b);
     let loopSegmentIdx = -1;
     const gpEls = { arch: $('gpArch'), photo: $('gpPhoto'), name: $('gpName'), label: $('gpLabel'), rank: $('gpRank'), rankNum: document.querySelector('#gpRank b'), adhkarBox: $('gpAdhkar'), dhkrAr: $('gpDhkrAr'), dhkrEn: $('gpDhkrEn'), dhkrDots: $('gpDhkrDots'), top5Box: $('gpTop5'), top5List: $('gpTop5List'), safaa: $('gpSafaa'), fan: $('fanEntry'), fanIc: $('fanEntryBadge'), fanName: $('fanEntryName'), fanTag: $('fanEntryLvl') };
@@ -1529,26 +1715,62 @@
       { ar: 'سُبْحَانَ اللَّه', en: 'SubhanAllah — Glory be to Allah' },
       { ar: 'الْحَمْدُ لِلَّه', en: 'Alhamdulillah — Praise be to Allah' },
       { ar: 'اللَّهُ أَكْبَرُ', en: 'Allahu Akbar — Allah is the Greatest' },
-      { ar: 'صَلُّوا عَلَى النَّبِيِّ ﷺ', en: 'Send blessings upon the Prophet ﷺ' },
+      { ar: 'مُحَمَّدٌ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ', en: 'Muhammad ﷺ — peace and blessings be upon him' },
       { ar: 'أَسْتَغْفِرُ اللَّهَ', en: 'Astaghfirullah — I seek Allah’s forgiveness' },
       { ar: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ', en: 'Hasbunallahu wa ni‘mal wakeel — Allah is sufficient for us' },
     ];
+    /* أذكار الصباح والمساء: قصيرة محفوظة قريبة من الأدعية المأثورة (لا تُطيل على المنظر) */
+    const GP_ADHKAR_MORNING = [
+      { ar: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ', en: 'We have entered the morning, and sovereignty is Allah’s' },
+      { ar: 'اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا', en: 'O Allah, by You we enter morning and evening' },
+      { ar: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', en: 'SubhanAllahi wa bihamdih — Glory be to Allah and praise Him' },
+      { ar: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ', en: 'In Allah’s name, with whose name nothing can harm' },
+      { ar: 'رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا', en: 'I am pleased with Allah as Lord and Islam as religion' },
+      { ar: 'حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ', en: 'Allah is sufficient for me; upon Him I rely' },
+      { ar: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ', en: 'La ilaha illallah wahdahu la shareeka lah' },
+      { ar: 'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ', en: 'O Ever-Living, O Self-Subsisting, by Your mercy I seek help' },
+      { ar: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ', en: 'O Allah, I ask You for well-being in this world and the next' },
+      { ar: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَعَمَلًا مُتَقَبَّلًا', en: 'O Allah, I ask You for beneficial knowledge and accepted deeds' },
+    ];
+    const GP_ADHKAR_EVENING = [
+      { ar: 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ', en: 'We have entered the evening, and sovereignty is Allah’s' },
+      { ar: 'اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا', en: 'O Allah, by You we enter evening and morning' },
+      { ar: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', en: 'SubhanAllahi wa bihamdih — Glory be to Allah and praise Him' },
+      { ar: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ', en: 'In Allah’s name, with whose name nothing can harm' },
+      { ar: 'رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا', en: 'I am pleased with Allah as Lord and Islam as religion' },
+      { ar: 'حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ', en: 'Allah is sufficient for me; upon Him I rely' },
+      { ar: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ', en: 'I seek refuge in Allah’s perfect words from the evil He created' },
+      { ar: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ', en: 'La ilaha illallah wahdahu la shareeka lah' },
+      { ar: 'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ', en: 'O Ever-Living, O Self-Subsisting, by Your mercy I seek help' },
+      { ar: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ', en: 'O Allah, I ask You for well-being in this world and the next' },
+    ];
+    let gpDhkrPoolKey = '';
+    function activeAdhkarPool() {
+      const mode = (typeof adhkarMode !== 'undefined') ? adhkarMode : 'general';
+      if (mode === 'morning') return { pool: GP_ADHKAR_MORNING, key: 'morning' };
+      if (mode === 'evening') return { pool: GP_ADHKAR_EVENING, key: 'evening' };
+      if (mode === 'auto') {
+        const hh = new Date().getHours();
+        if (hh >= 4 && hh < 12) return { pool: GP_ADHKAR_MORNING, key: 'auto-morning' };
+        if (hh >= 15 || hh < 4) return { pool: GP_ADHKAR_EVENING, key: 'auto-evening' };
+      }
+      return { pool: GP_ADHKAR, key: 'general' };
+    }
     function segmentIndexAt(cm) { let idx = 0; while (idx < SEG_BOUNDS.length && cm >= SEG_BOUNDS[idx]) idx++; return idx; }
     const loop = (t) => {
-      if (!document.hidden && galaxyOrbs.length) {
+      if (!document.hidden) {
         const ss = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
         /* تشكيلات هندسية هادئة متزامنة (دورة 280 ثانية):
            مدار ← حلقة ← شبكة ← نجمة ← أذرع ← كاروسيل دوّار ← أزواج متسلسلة ← ربعة ← قلب ← هلال ← زهرة لوتس ← ثعبان ← تسليط الضوء ←
            مشهد الفراشات (ابتعاد ← قلب دوّار ← تجمّع للمركز ← ثماني ← سداسي) ←
            عرض الكل مكبّرًا في القائمة اليمنى ← شريط عرض متسلسل (صورة تكبر ثم التالية) ← رول حلزوني أحادي ← عودة */
         const tt = t + cycleShift;
-        const cycM = tt % 288500;
-        /* عند انتقالة حركة جديدة: دمج منتظري مسرح الدخول (بعد مهلة مشاهدتهم 4 ثوانٍ) */
+        const cycM = tt % 338500;
+        /* دخول الجدد عند انتهاء الحركة فقط: مع كل نهاية تشكيل يصعد واحد (الأقدم انتظارًا) بانسياب،
+           والباقي ينتظرون بالأسفل بحركتهم الهادئة المنسابة حتى دورهم عند نهاية الحركة التالية */
         const segNow = segmentIndexAt(cycM);
         if (loopSegmentIdx >= 0 && segNow !== loopSegmentIdx) {
-          for (let si = stagingOrbs.length - 1; si >= 0; si--) {
-            if (t - stagingOrbs[si].stagedAt > 4000) promoteStagedOrb(stagingOrbs[si]);
-          }
+          if (stagingOrbs.length) promoteStagedOrb(stagingOrbs[0]);
         }
         loopSegmentIdx = segNow;
         while (stagingOrbs.length > 8) promoteStagedOrb(stagingOrbs[0]);
@@ -1556,9 +1778,9 @@
         if (cycM < 10500) wO = 1;
         else if (cycM < 12000) { const f = ss((cycM - 10500) / 1500); wO = 1 - f; wRing = f; }
         else if (cycM < 19500) wRing = 1;
-        else if (cycM < 21000) { const f = ss((cycM - 19500) / 1500); wRing = 1 - f; wDia = f; }
-        else if (cycM < 28500) wDia = 1;
-        else if (cycM < 30000) { const f = ss((cycM - 28500) / 1500); wDia = 1 - f; wStar = f; }
+        else if (cycM < 21000) { const f = ss((cycM - 19500) / 1500); wRing = 1 - f; wSurprise = f; }
+        else if (cycM < 28500) wSurprise = 1; /* نافذة المعينة تعرض حركة مفاجآت مخلوطة (انفجار الشرارات) */
+        else if (cycM < 30000) { const f = ss((cycM - 28500) / 1500); wSurprise = 1 - f; wStar = f; }
         else if (cycM < 37500) wStar = 1;
         else if (cycM < 39000) { const f = ss((cycM - 37500) / 1500); wStar = 1 - f; wSpiral = f; }
         else if (cycM < 46500) wSpiral = 1;
@@ -1588,20 +1810,19 @@
         else if (cycM < 159900) wOct = 1;
         else if (cycM < 161100) { const f = ss((cycM - 159900) / 1200); wOct = 1 - f; wHex = f; }
         else if (cycM < 163500) wHex = 1;
-        else if (cycM < 164700) { const f = ss((cycM - 163500) / 1200); wHex = 1 - f; wGrid = f; }
-        else if (cycM < 170700) wGrid = 1;
-        else if (cycM < 171900) { const f = ss((cycM - 170700) / 1200); wGrid = 1 - f; wShow = f; }
+        else if (cycM < 164700) { const f = ss((cycM - 163500) / 1200); wHex = 1 - f; wSurprise = f; }
+        else if (cycM < 170700) wSurprise = 1; /* نافذة الشبكة تعرض الحلقات الثلاثية المخلوطة */
+        else if (cycM < 171900) { const f = ss((cycM - 170700) / 1200); wSurprise = 1 - f; wShow = f; }
         else if (cycM < 193900) wShow = 1;
         else if (cycM < 195100) { const f = ss((cycM - 193900) / 1200); wShow = 1 - f; wRoll = f; }
         else if (cycM < 205900) wRoll = 1;
         else if (cycM < 207100) { const f = ss((cycM - 205900) / 1200); wRoll = 1 - f; wSurprise = f; }
-        else if (cycM < 269100) wSurprise = 1;
-        else if (cycM < 270300) { const f = ss((cycM - 269100) / 1200); wSurprise = 1 - f; wSafaa = f; }
-        else if (cycM < 286300) wSafaa = 1; /* حدث الصفاء: تختفي المجرة ويظهر الذكر (16 ثانية) */
-        else if (cycM < 287500) { const f = ss((cycM - 286300) / 1200); wSafaa = 1 - f; wO = f; }
+        else if (cycM < 337300) wSurprise = 1;
+        /* ختام الدورة: حركة الثقب الأسود (خانة ٢٠) ثم عودة للمدار (الدورة ٣٣٨.٥ ثانية) */
+        else if (cycM < 338500) { const f = ss((cycM - 337300) / 1200); wSurprise = 1 - f; wO = f; }
         else wO = 1;
         /* هدف الثعبان الحالي وحلقة الهدف */
-        const wpNow = SNAKE_WAYPOINTS[Math.floor(tt / 288500) % SNAKE_WAYPOINTS.length];
+        const wpNow = SNAKE_WAYPOINTS[Math.floor(tt / 338500) % SNAKE_WAYPOINTS.length];
         /* التوب 3 الحاضرون لحركة تسليط الضوء */
         let spotCount = 0;
         if (wSpot > 0) {
@@ -1639,7 +1860,7 @@
             if (!so.el.classList.contains('galaxy-orb-leader')) snakeSeqMap.set(so, seqCounter++);
           }
           /* أول لمسة بين رأس الثعبان والتوب ون = بدء مشهد التسليط التالي فورًا */
-          const cycId = Math.floor(tt / 288500);
+          const cycId = Math.floor(tt / 338500);
           if (cycM >= 111000 && cycM < 132000 && snakeSeqMap.size > 0 && snakeTriggeredCycle !== cycId) {
             const hp = snakePathPoint(snakePathCum, snakePathPts, snakeHeadDist);
             if (Math.hypot(hp[0] - wpNow.x, hp[1] - wpNow.y) < 58) {
@@ -1668,8 +1889,8 @@
         const starPts = [];
         for (let vi = 0; vi < 10; vi++) {
           const va = -Math.PI / 2 + vi * Math.PI / 5;
-          const vr = (vi % 2 === 0) ? 212 : 92;
-          starPts.push([260 + Math.cos(va) * vr, 425 + Math.sin(va) * vr * 0.62]);
+          const vr = (vi % 2 === 0) ? 245 : 105;
+          starPts.push([260 + Math.cos(va) * vr, 425 + Math.sin(va) * vr * 0.78]);
         }
         const starCum = [0];
         for (let vi = 0; vi < 10; vi++) {
@@ -1701,9 +1922,14 @@
         const hexPer = (wHex > 0) ? polyPerimeter(6, -Math.PI / 2, 205, 322) : null;
         /* تناغم الانتقالات: في بداية كل حركة من المفاجآت تبطئ حركة الصور مؤقتًا فتنساب بسلاسة من التشكيل السابق */
         const surpriseSlotAge = wSurprise > 0 ? (((cycM - 207100) % 6200) + 6200) % 6200 : 99999;
-        let orbK = 0.34;
-        if (surpriseSlotAge < 1400) orbK = 0.2 + 0.14 * ss(surpriseSlotAge / 1400);
+        /* حركة طبيعية للعين: نابض مخمّد (Spring-Damper) مستقل عن معدل الإطارات بدل معامل ثابت لكل فريم */
+        const dtL = (loop._lastT === undefined) ? 0.016 : Math.min(0.05, Math.max(0.001, (t - loop._lastT) / 1000));
+        loop._lastT = t;
+        const springStiff = surpriseSlotAge < 1400 ? 18 + 16 * ss(surpriseSlotAge / 1400) : 34;
+        const springDamp = 2 * Math.sqrt(springStiff) * 1.08;
         /* بلا أي نزول للأسفل بعد الآن: المجرة تبقى في مكانها باليمين وتتنوع حركتها فيه فقط */
+        rotateGalaxyFair(t);
+        if (galaxyEl) galaxyEl.classList.toggle('blackhole-on', cycM >= 331100 && cycM < 337300);
         for (let oi = 0; oi < galaxyOrbs.length; oi++) {
           const o = galaxyOrbs[oi];
           if (!o.el.isConnected) continue;
@@ -1718,13 +1944,13 @@
           const nOrbs = galaxyOrbs.length;
           /* حلقة هندسية متساوية */
           const ringA = oi * (Math.PI * 2 / Math.max(1, nOrbs)) - Math.PI / 2;
-          const ringX = o.cx + Math.cos(ringA) * 212, ringY = o.cy + Math.sin(ringA) * 132;
+          const ringX = o.cx + Math.cos(ringA) * 240, ringY = o.cy + Math.sin(ringA) * 205;
           /* شبكة معينة منتظمة (٦ أعمدة) */
           const gCols = 6, gRows = Math.max(1, Math.ceil(nOrbs / gCols));
           const gCol = oi % gCols, gRow = Math.floor(oi / gCols);
           const rowCount = (gRow === gRows - 1) ? Math.max(1, nOrbs - (gRows - 1) * gCols) : gCols;
-          const diaX = o.cx + (gCol - (rowCount - 1) / 2) * 102;
-          const diaY = o.cy + (gRow - (gRows - 1) / 2) * 92;
+          const diaX = o.cx + (gCol - (rowCount - 1) / 2) * 104;
+          const diaY = o.cy + (gRow - (gRows - 1) / 2) * (gRows <= 2 ? 175 : 152);
           /* نجمة خماسية: توزيع الصور على محيطها بالتساوي */
           let starX = ringX, starY = ringY;
           {
@@ -1742,9 +1968,9 @@
           }
           /* أذرع حلزونية ثلاثية */
           const armId = oi % 3, armRank = Math.floor(oi / 3);
-          const armRad = 24 + armRank * 34, armAng = armId * (Math.PI * 2 / 3) + armRank * 0.55;
+          const armRad = 24 + armRank * 38, armAng = armId * (Math.PI * 2 / 3) + armRank * 0.55;
           const spiralX = o.cx + Math.cos(armAng) * armRad * 1.05;
-          const spiralY = o.cy + Math.sin(armAng) * armRad * 0.8;
+          const spiralY = o.cy + Math.sin(armAng) * armRad * 0.95;
           /* أُزيلت تشكيلات الأعلام من المجرة: التلوين الذهبي يبقى للربعة الإسلامية فقط */
           let zone = '';
           if (wRub > 0.05) zone = 'zone-gold';
@@ -1766,17 +1992,17 @@
           let cresX, cresY;
           if (oi < cresSplit) {
             const ca = (-60 + 300 * (oi / Math.max(1, cresSplit - 1))) * Math.PI / 180;
-            cresX = o.cx + Math.cos(ca) * 170; cresY = o.cy + Math.sin(ca) * 170 * 0.92;
+            cresX = o.cx + Math.cos(ca) * 205; cresY = o.cy + Math.sin(ca) * 205 * 0.92;
           } else {
             const cj = oi - cresSplit;
             const ca = (240 - 300 * (cj / Math.max(1, nOrbs - cresSplit - 1))) * Math.PI / 180;
-            cresX = o.cx + 60 + Math.cos(ca) * 132; cresY = o.cy + Math.sin(ca) * 132 * 0.92;
+            cresX = o.cx + 70 + Math.cos(ca) * 160; cresY = o.cy + Math.sin(ca) * 160 * 0.92;
           }
           /* زهرة لوتس: وردة قطبية خماسية البتلات */
           const lotTh = (oi / Math.max(1, nOrbs)) * Math.PI * 2;
-          const lotR = 200 * Math.sin(5 * lotTh);
+          const lotR = 235 * Math.sin(5 * lotTh);
           const lotusX = o.cx + Math.cos(lotTh) * lotR * 1.05;
-          const lotusY = o.cy + Math.sin(lotTh) * lotR * 0.66;
+          const lotusY = o.cy + Math.sin(lotTh) * lotR * 0.85;
           /* مشهد الفراشات: ابتعاد واسع ← قلب يدور دورة كاملة متناسقة ← تجمّع حول النواة ← ثماني ← سداسي */
           const expA = oi * (Math.PI * 2 / Math.max(1, nOrbs)) - Math.PI / 2;
           const expandX = o.cx + Math.cos(expA) * 205, expandY = o.cy + Math.sin(expA) * 325;
@@ -1785,8 +2011,8 @@
           const dhx = heartX - o.cx, dhy = heartY - o.cy;
           const heartSpinX = o.cx + dhx * Math.cos(spinAng) - dhy * Math.sin(spinAng);
           const heartSpinY = o.cy + dhx * Math.sin(spinAng) + dhy * Math.cos(spinAng);
-          const gatA = oi * (Math.PI * 2 / Math.max(1, nOrbs)) - Math.PI / 2 + t * 0.0006;
-          const gatherX = o.cx + Math.cos(gatA) * 122, gatherY = o.cy + Math.sin(gatA) * 94;
+          const gatA = oi * (Math.PI * 2 / Math.max(1, nOrbs)) - Math.PI / 2 + t * 0.0003;
+          const gatherX = o.cx + Math.cos(gatA) * 165, gatherY = o.cy + Math.sin(gatA) * 135;
           let octX = expandX, octY = expandY, hexX = expandX, hexY = expandY;
           if (octPer) { const op = pathPointAt(octPer.cum, octPer.pts, (oi / Math.max(1, nOrbs)) * octPer.total); octX = op[0]; octY = op[1]; }
           if (hexPer) { const hp2 = pathPointAt(hexPer.cum, hexPer.pts, (oi / Math.max(1, nOrbs)) * hexPer.total); hexX = hp2[0]; hexY = hp2[1]; }
@@ -1795,7 +2021,7 @@
           const gAllRows = Math.max(1, Math.ceil(nOrbs / gAllCols));
           const gAllRow = Math.floor(oi / gAllCols), gAllCol = oi % gAllCols;
           const gAllRowCount = (gAllRow === gAllRows - 1) ? Math.max(1, nOrbs - (gAllRows - 1) * gAllCols) : gAllCols;
-          const gAllSpX = gAllCols === 4 ? 132 : 158, gAllSpY = gAllRows <= 4 ? 155 : 140;
+          const gAllSpX = gAllCols === 4 ? 150 : 165, gAllSpY = gAllRows <= 4 ? 175 : 150;
           const gridX = 260 + (gAllCol - (gAllRowCount - 1) / 2) * gAllSpX;
           const gridY = 425 + (gAllRow - (gAllRows - 1) / 2) * gAllSpY;
           const gridScale = 1.28;
@@ -1823,7 +2049,7 @@
           }
           let showFade = 1;
           /* كاروسيل دوّار: الصور تدور حول المركز والصورة الأمامية (أسفل الدائرة) تكبر بوضوح أثناء مرورها */
-          const carA = oi * (Math.PI * 2 / Math.max(1, nOrbs)) - Math.PI / 2 + t * 0.00045;
+          const carA = oi * (Math.PI * 2 / Math.max(1, nOrbs)) - Math.PI / 2 + t * 0.00022;
           const carFront = (Math.sin(carA) + 1) / 2;
           const carouselX = o.cx + Math.cos(carA) * 192, carouselY = o.cy + Math.sin(carA) * 302;
           const carScale = 0.95 + 0.95 * carFront;
@@ -1856,7 +2082,7 @@
             }
           }
           /* رول حلزوني أحادي الخط: الصور في خط واحد ملتف على شكل رول يدور ببطء بلون موحّد هادئ */
-          const rollTh = oi * 0.85 + t * 0.00035;
+          const rollTh = oi * 0.85 + t * 0.0002;
           const rollRMax = Math.min(310, 90 + nOrbs * 13);
           const rollR = 28 + (oi / Math.max(1, nOrbs - 1)) * (rollRMax - 28);
           const rollX = o.cx + Math.cos(rollTh) * rollR * 0.62;
@@ -1865,19 +2091,25 @@
           /* كتلة المفاجآت: 10 حركات عرض مختلفة متسلسلة (6.2 ثوانٍ لكل حركة) لكسر الملل */
           let sX = o.cx, sY = o.cy, sScale = 1, sFade = 1, surpriseFade = 1;
           {
-            const sSlot = cycM < 207100 ? 0 : Math.min(9, Math.floor((cycM - 207100) / 6200));
+            let sSlot = cycM < 207100 ? 0 : Math.min(20, Math.floor((cycM - 207100) / 6200));
+            /* خلط الحركات: نافذتا المعينة والشبكة تعرضان حركتين مخلوطتين، وكتلة المفاجآت متناوبة جديد/قديم */
+            if (cycM >= 19500 && cycM < 28500) sSlot = 16;
+            else if (cycM >= 163500 && cycM < 170700) sSlot = 10;
+            else if (sSlot >= 10 && sSlot <= 19) sSlot = SURPRISE_ORDER[sSlot];
             if (sSlot === 0) { /* نفق النجوم: حلقة تتموّج كأنها تتقدم نحو المشاهد */
-              const sa2 = oi * (Math.PI * 2 / Math.max(1, nOrbs)) - Math.PI / 2 + t * 0.0003;
+              const sa2 = oi * (Math.PI * 2 / Math.max(1, nOrbs)) - Math.PI / 2 + t * 0.00018;
               const srad = 1 + 0.18 * Math.sin(t * 0.002 + oi * 0.7);
               sX = o.cx + Math.cos(sa2) * 205 * srad; sY = o.cy + Math.sin(sa2) * 325 * srad;
               sScale = 1.02 + 0.28 * ((Math.sin(sa2) + 1) / 2);
-            } else if (sSlot === 1) { /* شلال: أعمدة تنهمر لأسفل وتعود من الأعلى */
+            } else if (sSlot === 1) { /* شلال: أعمدة تنهمر لأسفل وتعود من الأعلى بتلاشٍ تدريجي عند الحافتين فلا تُرى قفزة الالتفاف */
               const wCol = oi % 4, wRow = Math.floor(oi / 4);
               sX = o.cx + (wCol - 1.5) * 128 + Math.sin(t * 0.002 + oi) * 6;
-              sY = (o.cy - 340) + ((wRow * 170 + t * 0.07) % 680);
-              sScale = 1.02;
+              const wy1 = (wRow * 170 + t * 0.07) % 680;
+              sY = (o.cy - 340) + wy1;
+              sFade = Math.min(ss(wy1 / 80), ss((680 - wy1) / 80));
+              sScale = 0.7 + 0.32 * sFade;
             } else if (sSlot === 2) { /* دوّامة: خط واحد يلتف ويدور حول المركز */
-              const va2 = oi * 0.85 - t * 0.0011;
+              const va2 = oi * 0.85 - t * 0.0005;
               const vr2 = 30 + (oi / Math.max(1, nOrbs - 1)) * 265;
               sX = o.cx + Math.cos(va2) * vr2 * 0.72; sY = o.cy + Math.sin(va2) * vr2;
               sScale = 1.1 - (oi / Math.max(1, nOrbs)) * 0.25;
@@ -1888,7 +2120,7 @@
               sY = o.cy - 170 + (1 - Math.cos(pPh)) * 58;
               sScale = 1.06;
             } else if (sSlot === 4) { /* موجة: شبكة تتموّج بموجة سفرية */
-              sX = gridX; sY = gridY + Math.sin(gAllCol * 0.9 - t * 0.004) * 42;
+              sX = gridX; sY = gridY + Math.sin(gAllCol * 0.9 - t * 0.0022) * 42;
               sScale = 1.18;
             } else if (sSlot === 5) { /* وردة: الصور على منحنى وردة رباعي البتلات */
               const rosePt = rosePts[Math.floor((oi / Math.max(1, nOrbs)) * rosePts.length) % rosePts.length];
@@ -1914,6 +2146,82 @@
               const mohPt = mohPts.length ? mohPts[Math.floor((oi / Math.max(1, nOrbs)) * mohPts.length) % mohPts.length] : [o.cx, o.cy];
               sX = mohPt[0]; sY = mohPt[1];
               sScale = 0.92;
+            } else if (sSlot >= 10) { /* حركات المفاجآت ١٠-١٩ في المنتصف كالمجرة (بعد تأكيد المستخدم: الثلث الأسفل للاستقبال/الانتظار فقط) */
+              const midY = o.cy;
+              if (sSlot === 10) { /* حلقات متداخلة ثلاثية تدور ببطء */
+                const ringId10 = oi % 3;
+                const perRing10 = Math.max(1, Math.ceil(nOrbs / 3));
+                const rA10 = (Math.floor(oi / 3) / perRing10) * Math.PI * 2 - Math.PI / 2 + t * 0.00035;
+                const rR10 = 80 + ringId10 * 75;
+                sX = o.cx + Math.cos(rA10) * rR10 * 1.05; sY = midY + Math.sin(rA10) * rR10 * 0.8;
+                sScale = 1.05;
+              } else if (sSlot === 11) { /* حلزون مزدوج عمودي يملأ ارتفاع المنتصف */
+                const hx11 = (oi % 2 === 0 ? 1 : -1);
+                const hy11 = -230 + (oi / Math.max(1, nOrbs - 1)) * 460;
+                const hw11 = Math.sin(hy11 * 0.02 + t * 0.002) * 70;
+                sX = o.cx + hx11 * 85 + hw11 * 0.35; sY = midY + hy11;
+                sScale = 1.05;
+              } else if (sSlot === 12) { /* موجة جيبية أفقية مسافرة عبر المنتصف */
+                const wFr12 = oi / Math.max(1, nOrbs - 1);
+                sX = o.cx + (wFr12 * 2 - 1) * 240;
+                sY = midY + Math.sin(wFr12 * 9 - t * 0.0022) * 105;
+                sScale = 1.08;
+              } else if (sSlot === 13) { /* شبكة سداسية مائلة في المنتصف */
+                const hCols13 = 5, hCol13 = oi % hCols13, hRow13 = Math.floor(oi / hCols13);
+                const hRows13 = Math.max(1, Math.ceil(nOrbs / hCols13));
+                sX = o.cx + (hCol13 - (hCols13 - 1) / 2) * 104 + (hRow13 % 2 ? 52 : 0);
+                sY = midY + (hRow13 - (hRows13 - 1) / 2) * 92;
+                sScale = 1.02;
+              } else if (sSlot === 14) { /* قوس قزح مفتوح يستقر في المنتصف */
+                const arcA14 = Math.PI - (oi / Math.max(1, nOrbs - 1)) * Math.PI;
+                sX = o.cx + Math.cos(arcA14) * 235; sY = midY - Math.sin(arcA14) * 220 + 110;
+                sScale = 1.08;
+              } else if (sSlot === 15) { /* نجمة دوّارة بلفّ ثلاثي في المنتصف */
+                const stA15 = (oi / Math.max(1, nOrbs)) * Math.PI * 6 + t * 0.0004;
+                const stR15 = 145 + Math.sin(oi * 2.4) * 50;
+                sX = o.cx + Math.cos(stA15) * stR15 * 1.05; sY = midY + Math.sin(stA15) * stR15 * 0.8;
+                sScale = 1.0;
+              } else if (sSlot === 16) { /* انفجار شرارات نابض من مركز المنتصف بالزاوية الذهبية */
+                const bA16 = oi * 2.39996;
+                const bPulse16 = 0.55 + 0.45 * Math.sin(t * 0.0022 - oi * 0.55);
+                const bR16 = (40 + (oi % 7) * 32) * bPulse16;
+                sX = o.cx + Math.cos(bA16) * bR16 * 1.05; sY = midY + Math.sin(bA16) * bR16 * 0.8;
+                sScale = 0.85 + 0.35 * bPulse16;
+              } else if (sSlot === 17) { /* صفّان متوازيان متموّجان في المنتصف */
+                const rowId17 = oi % 2, colId17 = Math.floor(oi / 2);
+                const cols17 = Math.max(1, Math.ceil(nOrbs / 2));
+                sX = o.cx + ((colId17 / Math.max(1, cols17 - 1)) - 0.5) * 470;
+                sY = midY + (rowId17 === 0 ? -85 : 85) + Math.sin(t * 0.0022 - colId17 * 0.85) * 16;
+                sScale = 1.05;
+              } else if (sSlot === 18) { /* دوّامة مزدوجة الأذرع في المنتصف */
+                const arm18 = oi % 2;
+                const rank18 = Math.floor(oi / 2);
+                const ang18 = arm18 * Math.PI + t * 0.00035 + rank18 * 0.62;
+                const rad18 = 30 + rank18 * 26;
+                sX = o.cx + Math.cos(ang18) * rad18 * 1.05; sY = midY + Math.sin(ang18) * rad18 * 0.8;
+                sScale = Math.max(0.85, 1.1 - rank18 * 0.02);
+              } else { /* إطار مستطيل كامل محيط بالمنتصف */
+                const hw19 = 235, hh19 = 235, per19 = 2 * (2 * hw19 + 2 * hh19);
+              let pd19 = (oi / Math.max(1, nOrbs)) * per19;
+              let fx19, fy19;
+              if (pd19 < 2 * hw19) { fx19 = -hw19 + pd19; fy19 = -hh19; }
+              else if ((pd19 -= 2 * hw19) < 2 * hh19) { fx19 = hw19; fy19 = -hh19 + pd19; }
+              else if ((pd19 -= 2 * hh19) < 2 * hw19) { fx19 = hw19 - pd19; fy19 = hh19; }
+              else { fy19 = hh19 - (pd19 - 2 * hw19); fx19 = -hw19; }
+                sX = o.cx + fx19; sY = midY + fy19;
+                sScale = 1.05;
+              }
+            } else if (sSlot === 20) { /* ثقب أسود ختامي: ابتلاع حلزوني متسارع نحو المركز ثم انفجار للخارج */
+              const bhSub = ((cycM - 207100) % 6200 + 6200) % 6200;
+              const bhBase = 95 + (oi % 5) * 36;
+              const bhAng = oi * (Math.PI * 2 / Math.max(1, nOrbs)) + bhSub * 0.0028;
+              let bhR, bhFade2;
+              if (bhSub < 2600) { const u2 = bhSub / 2600; const pp2 = u2 * u2; bhR = bhBase * (1 - pp2) + 16 * pp2; bhFade2 = 1 - 0.8 * ss((bhSub - 2100) / 500); }
+              else if (bhSub < 3400) { bhR = 16 + (oi % 3) * 5; bhFade2 = 0.2; }
+              else { const u3 = Math.min(1, (bhSub - 3400) / 2800); const e3 = 1 - Math.pow(1 - u3, 3); bhR = 16 + (bhBase - 16) * e3; bhFade2 = 0.2 + 0.8 * ss(Math.min(1, u3 * 1.5)); }
+              sX = o.cx + Math.cos(bhAng) * bhR * 1.05; sY = o.cy + Math.sin(bhAng) * bhR * 0.82;
+              sScale = Math.max(0.22, Math.min(1.05, bhR / bhBase));
+              sFade = bhFade2;
             } else { /* تاج هرمي مكتمل بـ15 صورة (1+2+3+4+5)؛ ما زاد عنها خلفية خافتة أسفل الهرم */
               if (oi >= 15) {
                 const extraN = Math.max(1, nOrbs - 15);
@@ -2010,43 +2318,106 @@
             }
           }
           /* نبضة التفاعل: تكبر صورة الفاعل لحظيًا عند حدثه ثم تعود */
-          if (o.pulseAt) { const pp = Math.max(0, 1 - (t - o.pulseAt) / 700); sc *= 1 + 0.22 * pp * pp; }
+          if (o.pulseAt) { const pp = Math.sin(Math.PI * Math.min(1, Math.max(0, (t - o.pulseAt) / 700))); sc *= 1 + 0.22 * pp * pp; }
           if (wSafaa > 0) sc *= 1 - 0.35 * wSafaa; /* حدث الصفاء: الصور تنكمش وتذوب في مكانها */
           /* Galaxy Pro: تحويل إحداثيات التشكيلات من النظام العمودي الأصلي إلى نطاق المجرة العريض (الثلث الأوسط) */
           tx = 540 + (tx - 260) * 1.62;
           ty = 440 + (ty - 425) * 1.05;
           if (o.x === undefined) { o.x = tx; o.y = ty; }
           if (o._sc === undefined) o._sc = sc;
-          const k = orbK;
-          o.x += (tx - o.x) * k;
-          o.y += (ty - o.y) * k;
-          /* تنعيم الحجم أيضًا: لا قفزات حجمية عند تبدل الحركات */
-          o._sc += (sc - o._sc) * 0.35;
+          /* دخول القادمين: انزلاق ممتد ٢.٢ ثانية نحو الهدف المتحرك بسرعة جرسية (Smoothstep)،
+             وسرعة الاشتقاق تُحفظ للنابض عند التسليم فلا قفزة سرعة عند الوصول */
+          if (o.vx === undefined) { o.vx = 0; o.vy = 0; }
+          if (o.joinFrom && o.joinAt && t - o.joinAt < 2200) {
+            const ju = Math.min(1, Math.max(0, (t - o.joinAt) / 2200));
+            const jf = ss(ju);
+            o.x = o.joinFrom.x + (tx - o.joinFrom.x) * jf;
+            o.y = o.joinFrom.y + (ty - o.joinFrom.y) * jf;
+            o._sc = o.joinFrom.sc + (sc - o.joinFrom.sc) * jf;
+            const dF = (6 * ju * (1 - ju)) / 2.2;
+            o.vx = dF * (tx - o.joinFrom.x);
+            o.vy = dF * (ty - o.joinFrom.y);
+            o._joinFrac = jf;
+          } else {
+            o.joinFrom = null;
+            /* تكامل النابض المخمّد للتشكيلات: تسارع نحو الهدف مع تخميد شبه حرج — وصول طبيعي بلا تجاوز،
+               وسرعة زمنية مستقلة عن معدل الإطارات (٦٠/١٢٠ هرتز تعطي نفس الحركة) */
+            o.vx += ((tx - o.x) * springStiff - o.vx * springDamp) * dtL;
+            o.vy += ((ty - o.y) * springStiff - o.vy * springDamp) * dtL;
+            o.x += o.vx * dtL;
+            o.y += o.vy * dtL;
+            /* تنعيم الحجم أيضًا بمعامل زمني مستقل عن الإطارات: لا قفزات حجمية عند تبدل الحركات */
+            o._sc += (sc - o._sc) * (1 - Math.exp(-dtL * 10));
+            if (o.joinAt) {
+              o._joinFrac = undefined;
+              if (t - o.joinAt >= 2200) o.joinAt = 0;
+            }
+          }
           o.el.style.transform = 'translate(' + o.x.toFixed(1) + 'px,' + o.y.toFixed(1) + 'px) scale(' + o._sc.toFixed(3) + ')';
           /* صورة الشريط وصورتا الأزواج بكامل الوضوح وفي المقدمة دائمًا أثناء عرضهما */
-          o.el.style.opacity = focusFull ? '1' : ((isL ? 1 : (0.88 + front * 0.12)) * spotFade * showFade * carFade * pairsFade * surpriseFade * (1 - wSafaa)).toFixed(2);
+          const baseOp = focusFull ? 1 : (isL ? 1 : (0.88 + front * 0.12)) * spotFade * showFade * carFade * pairsFade * surpriseFade * (1 - wSafaa);
+          /* أثناء الاندماج: الشفافية تذوب من وضوح المسرح (1) إلى شفافية التشكيل بهدوء */
+          o.el.style.opacity = (o._joinFrac === undefined ? baseOp : (1 - o._joinFrac) + o._joinFrac * baseOp).toFixed(2);
           o.el.style.zIndex = focusFull ? '30' : (isL ? '20' : String(1 + Math.round(front * 10)));
         }
-        /* مسرح انتظار الداخلين الجدد: صف فوق صندوق الأرورا مباشرة حتى يُرحَّب بهم ثم يندمجون */
+        /* خروج المخلاة للأعلى متلاشية: تسارع للأعلى وذوبان شفافية خلال ٠.٩ ثانية ثم إزالة من الـDOM */
+        if (dyingOrbs.length) {
+          const nowMs = performance.now();
+          for (let di2 = dyingOrbs.length - 1; di2 >= 0; di2--) {
+            const d = dyingOrbs[di2];
+            const age = (nowMs - d.born) / 1000;
+            d.vy -= 650 * dtL;
+            d.x += d.vx * dtL; d.y += d.vy * dtL;
+            const fade = Math.max(0, 1 - age / 0.9);
+            d.el.style.transform = 'translate(' + d.x.toFixed(1) + 'px,' + d.y.toFixed(1) + 'px) scale(' + (d.sc * (0.85 + 0.15 * fade)).toFixed(3) + ')';
+            d.el.style.opacity = fade.toFixed(2);
+            if (age >= 0.9) { d.el.remove(); dyingOrbs.splice(di2, 1); }
+          }
+        }
+        /* منطقة انتظار الداخلين الجدد في الثلث الأسفل حصرًا: توزيع عشوائي متحرك بانسيابية (بلا تنافر)،
+           ثم يندمجون للأعلى إلى تشكيل المجرة بالمنتصف عند انتهاء الحركة حتى لا يُمسّ جو الكتابة في الأعلى */
         if (stagingOrbs.length) {
-          /* ترحيب الداخلين الجدد واحدًا تلو الآخر يسار الأرورا أعلى قليلًا بحجم التوب الأول، ثم يدخل المجرة */
-          if (t - stagingOrbs[0].stagedAt > 3500) promoteStagedOrb(stagingOrbs[0]);
+          /* لا ترقية زمنية هنا: الدخول للمجرة مرتبط بنهاية الحركة (انظر segmentIndexAt أعلاه) */
+          const dtS = (loop._stLastT === undefined) ? 0.016 : Math.min(0.05, Math.max(0, (t - loop._stLastT) / 1000));
+          loop._stLastT = t;
+          const BX = [80, 1000], BY = [870, 1362]; /* حدود الثلث الأسفل على الشاشة: x ضمن العرض، y مراكز 1350..1842 */
+          /* قوى ناعمة متراكمة عبر الزمن: انحراف لطيف + دفع جدران ناعم فقط (بلا تنافر بين الصور)،
+             ثم تكامل المواضع مرة واحدة — بلا أي نقل موضعي فوري أو قلب سرعة لحظي */
+          for (const so of stagingOrbs) {
+            if (!so.el.isConnected || so.x === undefined || so.stVx === undefined) continue;
+            so.stVx += Math.sin(t * 0.0011 + so.phase * 7) * 5 * dtS;
+            so.stVy += Math.cos(t * 0.0009 + so.phase * 5) * 4 * dtS;
+            /* جدران ناعمة: تسارع للداخل يشتد قرب الحد بدل الارتداد الفوري */
+            const wM = 46, wK = 22;
+            if (so.x < BX[0] + wM) so.stVx += (BX[0] + wM - so.x) * wK * dtS;
+            if (so.x > BX[1] - wM) so.stVx -= (so.x - (BX[1] - wM)) * wK * dtS;
+            if (so.y < BY[0] + wM) so.stVy += (BY[0] + wM - so.y) * wK * dtS;
+            if (so.y > BY[1] - wM) so.stVy -= (so.y - (BY[1] - wM)) * wK * dtS;
+            /* سرعة مبحرة ناعمة: تسريع لطيف تحت الحد الأدنى وكبح لطيف فوق الأقصى (بلا إعادة ضبط فورية) */
+            const spd = Math.hypot(so.stVx, so.stVy);
+            if (spd > 0.01 && spd < 22) { so.stVx += (so.stVx / spd) * 70 * dtS; so.stVy += (so.stVy / spd) * 70 * dtS; }
+            else if (spd > 72) { const f0 = 1 - Math.min(1, 4 * dtS); so.stVx *= f0; so.stVy *= f0; }
+          }
+          /* بلا تنافر بين المنتظرين (ملغي بطلب المستخدم): انحراف لطيف وجدران ناعمة فقط، وتكامل سلس للمواضع */
+          for (const so of stagingOrbs) {
+            if (!so.el.isConnected || so.x === undefined || so.stVx === undefined) continue;
+            so.x += so.stVx * dtS; so.y += so.stVy * dtS;
+          }
           for (let si = 0; si < stagingOrbs.length; si++) {
             const so = stagingOrbs[si];
-            if (!so.el.isConnected) continue;
-            const stTx = 205 + si * 118;
-            const stTy = 605 - si * 10 + Math.sin(t * 0.003 + si * 1.3) * 4;
-            if (so.x === undefined) { so.x = stTx; so.y = stTy; }
-            so.x += (stTx - so.x) * 0.16;
-            so.y += (stTy - so.y) * 0.16;
-            const gIn = ss((t - so.stagedAt) / 600);
-            const stScale = (si === 0 ? 1.55 : 1.2) * gIn;
+            if (!so.el.isConnected || so.x === undefined) continue;
+            so.x = Math.max(BX[0], Math.min(BX[1], so.x));
+            so.y = Math.max(BY[0], Math.min(BY[1], so.y));
+            /* دخول هادئ متدرج منذ لحظة الظهور (١.٥ ثانية) كما في الاندماج */
+            const gIn = ss(Math.min(1, (t - so.stagedAt) / 1500));
+            const stScale = (si === 0 ? 1.35 : 1.02) * (0.68 + 0.32 * gIn) * (1 + 0.18 * Math.pow(so.pulseAt ? Math.sin(Math.PI * Math.min(1, Math.max(0, (t - so.pulseAt) / 700))) : 0, 2));
+            so._sc = stScale;
             so.el.style.transform = 'translate(' + so.x.toFixed(1) + 'px,' + so.y.toFixed(1) + 'px) scale(' + stScale.toFixed(3) + ')';
             so.el.style.opacity = gIn.toFixed(2);
             so.el.style.zIndex = String(26 - si);
             if (so.nameEl) { so.nameEl.style.display = si === 0 ? '' : 'none'; if (si === 0) so.nameEl.textContent = so.name; }
           }
-        }
+        } else { loop._stLastT = t; }
         /* مسرح الصورة: بطل اللحظة ببورتريه مقوّس كبير — ثعبان (الصدارة) ← شريط ← أزواج ← توب3 ← آخر متفاعل ← تناوب التوب3 */
         if (gpEls.arch && gpEls.photo && galaxyOrbs.length) {
           let hero = null;
@@ -2059,7 +2430,7 @@
           };
           /* الصورة العلوية: شكر التكبيس/الهدايا/المشاركة أولًا (مرة واحدة لكل شخص)، ثم التوب 3 بالترتيب وقت الفراغ — بلا أي مما يحدث في حركات المجرة */
           if (archCurrent && t >= archCurrentUntil) { archShownAt[archCurrent.userKey] = archCurrentUntil; archCurrent = null; }
-          if (archCurrent && (!archCurrent.o.el.isConnected || archCurrent.o.staged)) archCurrent = null;
+          if (archCurrent && (!archCurrent.o.el.isConnected || (archCurrent.o.staged && archCurrent.kind !== 'welcome'))) archCurrent = null;
           if (archCurrent && archCurrent.kind !== 'gift' && archThankQueue.length && archThankQueue[0].kind === 'gift') {
             /* الهدية تظهر فورًا: العرض الحالي يعود للطابور ليكمل بعدها */
             const backQ = { userKey: archCurrent.userKey, kind: archCurrent.kind };
@@ -2071,10 +2442,10 @@
             for (let qi = 0; qi < archThankQueue.length && qi < 3; qi++) {
               const q0 = archThankQueue[qi];
               const ho = galaxyByUser.get(q0.userKey);
-              if (ho && !ho.staged && ho.el.isConnected) {
+              if (ho && (q0.kind === 'welcome' || !ho.staged) && ho.el.isConnected) {
                 archThankQueue.splice(qi, 1);
                 archCurrent = { o: ho, kind: q0.kind, userKey: q0.userKey, lvl: q0.lvl || 0 };
-                archCurrentUntil = t + 4000;
+                archCurrentUntil = t + 2500;
                 break;
               }
             }
@@ -2089,13 +2460,14 @@
                 welShownKey = fk;
                 const fanIcons = { welcome: '👋', like: '❤️', share: '↗', gift: '🎁' };
                 gpEls.fan.hidden = false;
+                showAuroraPhoto(archCurrent.o.name, archCurrent.o.img ? archCurrent.o.img.getAttribute('src') : '');
                 gpEls.fan.dataset.kind = archCurrent.kind;
                 if (gpEls.fanIc) gpEls.fanIc.textContent = fanIcons[archCurrent.kind] || '✦';
                 if (gpEls.fanName) gpEls.fanName.textContent = archCurrent.o.name;
                 if (gpEls.fanTag) gpEls.fanTag.textContent = archCurrent.kind === 'welcome' ? 'أهلاً بك' : (archCurrent.lvl > 0 ? 'عضو النادي' : '');
                 requestAnimationFrame(() => gpEls.fan.classList.add('show'));
               }
-            } else if (welShownKey) { welShownKey = ''; gpEls.fan.classList.remove('show'); }
+            } else if (welShownKey) { welShownKey = ''; gpEls.fan.classList.remove('show'); hideAuroraPhoto(); }
           }
           /* تفاعل فوري: حتى لو البطل نفسه، أي حدث جديد منه يُحدّث البطاقة ويعيد نبضتها فورًا */
           const heroPulse = hero ? (hero.pulseAt || 0) : 0;
@@ -2127,7 +2499,7 @@
               gpEls.rank.classList.toggle('rb1', hrank === 1);
               gpEls.rank.classList.toggle('rb2', hrank === 2);
               gpEls.rank.classList.toggle('rb3', hrank === 3);
-              if (gpEls.rankNum && hrank <= 3) gpEls.rankNum.textContent = String(hrank);
+              if (gpEls.rankNum) gpEls.rankNum.textContent = ''; /* تيجان فقط */
             }
             gpEls.photo.classList.remove('kb-on');
             void gpEls.photo.offsetWidth;
@@ -2136,18 +2508,21 @@
           }
         }
         /* لوحة الأذكار الشفافة: أذكار عربي/إنجليزي متناوبة، وكل فترة احتفال قصير بالتوب 5 ثم تعود الأذكار */
-        if (gpEls.dhkrAr && gpEls.top5Box && galaxyOrbs.length) {
+        if (gpEls.dhkrAr && gpEls.top5Box) {
           const ph = t % 72000; /* مكان الذكر: أذكار فقط — أُلغي احتفال التوب 3 هنا */
           if (ph < 72000) {
             if (!gpEls.top5Box.hidden) { gpEls.top5Box.hidden = true; gpEls.adhkarBox.hidden = false; gpDhkrIdx = -1; gpTop5Sig = ''; }
-            const di = Math.floor(ph / 6000) % GP_ADHKAR.length;
+            const adh = activeAdhkarPool();
+            if (adh.key !== gpDhkrPoolKey) { gpDhkrPoolKey = adh.key; gpDhkrIdx = -1; if (gpEls.dhkrDots) gpEls.dhkrDots.innerHTML = ''; }
+            const di = Math.floor(ph / 6000) % adh.pool.length;
             if (di !== gpDhkrIdx) {
               gpDhkrIdx = di;
-              const it = GP_ADHKAR[di];
+              const it = adh.pool[di];
               gpEls.dhkrAr.textContent = it.ar;
               gpEls.dhkrEn.textContent = it.en;
-              if (gpEls.dhkrDots && !gpEls.dhkrDots.children.length) {
-                for (let dI = 0; dI < GP_ADHKAR.length; dI++) gpEls.dhkrDots.appendChild(document.createElement('i'));
+              if (gpEls.dhkrDots && gpEls.dhkrDots.children.length !== adh.pool.length) {
+                gpEls.dhkrDots.innerHTML = '';
+                for (let dI = 0; dI < adh.pool.length; dI++) gpEls.dhkrDots.appendChild(document.createElement('i'));
               }
               if (gpEls.dhkrDots) {
                 for (let dI = 0; dI < gpEls.dhkrDots.children.length; dI++) gpEls.dhkrDots.children[dI].classList.toggle('on', dI === di);
@@ -2227,7 +2602,7 @@
         if (gpEls.safaa) {
           if (wSafaa > 0.02) {
             const sfTexts = ['اللَّهُ', 'لَا إِلَهَ إِلَّا اللَّهُ', 'مُحَمَّد', 'صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ'];
-            const sfPh = Math.max(0, cycM - 270300);
+            const sfPh = Math.max(0, cycM - 337300);
             const sfIdx = Math.max(0, Math.min(3, Math.floor(sfPh / 4000)));
             const sfLoc = sfPh - sfIdx * 4000;
             const sfFade = Math.min(ss(sfLoc / 700), ss((4000 - sfLoc) / 700)) * Math.min(1, wSafaa * 1.5);
@@ -2244,12 +2619,10 @@
   /* تأثير الأبرز في المجرة: صورته أكبر بحلقة ذهبية واسمه معروض تحتها في المنتصف */
   function updateLeaderFx() {
     const sorted = sortedPersons();
-    const rankOf = (key) => {
-      for (let i = 0; i < sorted.length; i++) if (boardKeyOf(sorted[i].name) === key) return i + 1;
-      return 99;
-    };
+    const rankMap = new Map();
+    sorted.forEach((p, i) => { const rk = boardKeyOf(p.name); if (!rankMap.has(rk)) rankMap.set(rk, i + 1); });
     for (const o of galaxyOrbs) {
-      const rank = rankOf(o.userKey);
+      const rank = rankMap.get(o.userKey) || 99;
       o.el.classList.toggle('galaxy-orb-leader', rank === 1);
       o.el.classList.toggle('galaxy-orb-top2', rank === 2);
       o.el.classList.toggle('galaxy-orb-top3', rank === 3);
@@ -2263,7 +2636,7 @@
         o.rankEl.classList.toggle('rb1', rank === 1);
         o.rankEl.classList.toggle('rb2', rank === 2);
         o.rankEl.classList.toggle('rb3', rank === 3);
-        if (rank <= 3 && o.rankNumEl) o.rankNumEl.textContent = String(rank);
+        if (o.rankNumEl) o.rankNumEl.textContent = ''; /* تيجان فقط بلا أرقام */
       }
     }
   }
@@ -3170,6 +3543,7 @@
     return contestState;
   }
   function contestVoteCheck(rawText, user) {
+    return; /* المسابقة ملغاة نهائيًا — لا إطلاق ولا صندوق */
     if (contestState !== 'idle') return;
     const norm = normalizeAr(rawText);
     if (norm.indexOf('مسابقه') < 0 && norm.indexOf('مسابقة') < 0) return;
@@ -3213,6 +3587,89 @@
   });
 
   /* (بطاقة الدخول اليسرى تُقاد الآن من طابور أحداث الصورة العلوية) */
+
+  if ((params.has('obs') || params.has('clean') || params.has('app')) && !params.has('presenter') && !params.has('preview')) {
+    const bc = $('bgControls'); if (bc) bc.style.display = 'none';
+  }
+  /* وضع الأذكار العلوية: عام / صباح / مساء / تلقائي (محفوظ) — أعيد بعد حذف نظام الخلفية */
+  const ADHKAR_MODE_KEY = 'galaxypro-adhkar-mode-v1';
+  let adhkarMode = 'general';
+  try { const am = localStorage.getItem(ADHKAR_MODE_KEY); if (['general', 'morning', 'evening', 'auto'].includes(am)) adhkarMode = am; } catch (e) {}
+  function setAdhkarMode(m) {
+    if (!['general', 'morning', 'evening', 'auto'].includes(m)) return adhkarMode;
+    adhkarMode = m;
+    try { localStorage.setItem(ADHKAR_MODE_KEY, m); } catch (e) {}
+    const sel = $('adhkarModeSel'); if (sel) sel.value = m;
+    return adhkarMode;
+  }
+  const adhSel = $('adhkarModeSel');
+  if (adhSel) { adhSel.value = adhkarMode; adhSel.addEventListener('change', () => setAdhkarMode(adhSel.value)); }
+
+  /* ===== بلور الصور المخلة: اختيار من القائمة أو بالنقر على الصورة (معاينة فقط)، حفظ دائم واسترجاع فوري ===== */
+  let blurSelectedKey = '';
+  const blurSelEl = $('blurPersonSel'), blurBtnEl = $('blurToggleBtn'), blurRangeEl = $('blurLevel'), blurValEl = $('blurLevelVal'), blurChipsEl = $('blurChips');
+  function blurApplyLevel() {
+    if (scene) scene.style.setProperty('--blur-px', (blurLevel / 10).toFixed(1) + 'px');
+    if (blurValEl) blurValEl.textContent = Math.round(blurLevel) + '%';
+    if (blurRangeEl && document.activeElement !== blurRangeEl) blurRangeEl.value = String(Math.round(blurLevel));
+  }
+  function blurMarkSelected() {
+    for (const o of galaxyByUser.values()) o.el.classList.toggle('orb-selected', o.userKey === blurSelectedKey);
+    if (blurBtnEl) {
+      const on = blurSelectedKey && blurredSet.has(blurSelectedKey);
+      blurBtnEl.textContent = on ? '↩ إرجاع الصورة' : '🌫 بلور';
+      blurBtnEl.classList.toggle('on', !!on);
+      blurBtnEl.disabled = !blurSelectedKey;
+    }
+    if (blurSelEl && blurSelEl.value !== blurSelectedKey) blurSelEl.value = blurSelectedKey || '';
+  }
+  function blurRefreshUI() {
+    if (blurSelEl && document.activeElement !== blurSelEl) {
+      const shown = [...galaxyByUser.values()].sort((a, b) => ((persons[b.userKey] || {}).score || 0) - ((persons[a.userKey] || {}).score || 0));
+      if (!shown.some((o) => o.userKey === blurSelectedKey)) blurSelectedKey = '';
+      blurSelEl.innerHTML = '<option value="">اختر صورة…</option>' + shown.map((o) => '<option value="' + o.userKey + '">' + (blurredSet.has(o.userKey) ? '🌫 ' : '') + o.name + '</option>').join('');
+      blurSelEl.value = blurSelectedKey || '';
+    }
+    if (blurChipsEl) {
+      blurChipsEl.innerHTML = '';
+      for (const k of blurredSet) {
+        const chip = document.createElement('button');
+        chip.type = 'button'; chip.className = 'blur-chip'; chip.dataset.unblur = k;
+        chip.textContent = '🌫 ' + ((persons[k] || {}).name || k) + ' ✕';
+        chip.title = 'إرجاع الصورة';
+        blurChipsEl.appendChild(chip);
+      }
+    }
+    blurMarkSelected();
+  }
+  function blurSelect(key) { blurSelectedKey = key || ''; blurMarkSelected(); }
+  function blurSetPerson(key, on) {
+    if (!key) return;
+    if (on) blurredSet.add(key); else blurredSet.delete(key);
+    saveBlurred();
+    applyBlurredClass(galaxyByUser.get(key));
+    blurRefreshUI();
+  }
+  if (blurSelEl) blurSelEl.addEventListener('change', () => blurSelect(blurSelEl.value));
+  if (blurBtnEl) blurBtnEl.addEventListener('click', () => { if (blurSelectedKey) blurSetPerson(blurSelectedKey, !blurredSet.has(blurSelectedKey)); });
+  if (blurRangeEl) blurRangeEl.addEventListener('input', () => {
+    blurLevel = Number(blurRangeEl.value);
+    try { localStorage.setItem(BLUR_LEVEL_KEY, String(Math.round(blurLevel))); } catch (e) {}
+    blurApplyLevel();
+  });
+  if (blurChipsEl) blurChipsEl.addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-unblur]');
+    if (chip) blurSetPerson(chip.dataset.unblur, false);
+  });
+  if (galaxyEl) galaxyEl.addEventListener('click', (e) => {
+    const orbEl = e.target.closest ? e.target.closest('.galaxy-orb') : null;
+    if (!orbEl) return;
+    for (const o of galaxyByUser.values()) if (o.el === orbEl) { blurSelect(o.userKey); break; }
+  });
+  if (scene && !((params.has('obs') || params.has('clean') || params.has('app')) && !params.has('presenter') && !params.has('preview'))) scene.classList.add('preview-pick');
+  blurApplyLevel();
+  blurRefreshUI();
+  setInterval(() => { if (!document.hidden && document.activeElement !== blurSelEl) blurRefreshUI(); }, 5000);
 
   function handleActivity(msg) {
     const kind = msg.kind;
@@ -3340,10 +3797,12 @@
       countryOf: (t) => detectCountry(t),
       resetBoard: () => { resetBoard(); return true; },
       testNow: () => { testCountriesBoard(); return true; },
-      galaxyMode: () => { const c = (performance.now() + cycleShift) % 288500; return c < 12000 ? 'orbit' : c < 21000 ? 'ring' : c < 30000 ? 'diamond' : c < 39000 ? 'star' : c < 48000 ? 'spiral' : c < 57000 ? 'carousel' : c < 67500 ? 'pairs' : c < 79500 ? 'rub' : c < 90000 ? 'heart' : c < 100500 ? 'crescent' : c < 111000 ? 'lotus' : c < 133500 ? 'snake' : c < 138000 ? 'spotlight' : c < 144700 ? 'expand' : c < 151700 ? 'heartspin' : c < 156900 ? 'gather' : c < 161100 ? 'octagon' : c < 164700 ? 'hexagon' : c < 171900 ? 'gridall' : c < 195100 ? 'showcase' : c < 207100 ? 'roll' : c < 270300 ? 'surprise' : c < 287500 ? 'safaa' : 'orbit'; },
+      galaxyMode: () => { const c = (performance.now() + cycleShift) % 338500; return c < 12000 ? 'orbit' : c < 21000 ? 'ring' : c < 28500 ? 'diamond-sparkle' : c < 39000 ? 'star' : c < 48000 ? 'spiral' : c < 57000 ? 'carousel' : c < 67500 ? 'pairs' : c < 79500 ? 'rub' : c < 90000 ? 'heart' : c < 100500 ? 'crescent' : c < 111000 ? 'lotus' : c < 133500 ? 'snake' : c < 138000 ? 'spotlight' : c < 144700 ? 'expand' : c < 151700 ? 'heartspin' : c < 156900 ? 'gather' : c < 161100 ? 'octagon' : c < 164700 ? 'hexagon' : c < 171900 ? 'gridall-rings' : c < 195100 ? 'showcase' : c < 207100 ? 'roll' : c < 331100 ? 'surprise' : c < 338500 ? 'blackhole' : 'orbit'; },
       contest: (cmd) => contestCommand(cmd),
       contestState: () => ({ state: contestState, voters: contestVoters.size, winner: contestWinnerUser, counts: contestCounts.slice(), q: contestQ ? contestQ.q : '' }),
-      jumpCycle: (targetMs) => { const cur = (performance.now() + cycleShift) % 288500; cycleShift += (Number(targetMs) || 0) - cur; return true; },
+      adhkar: (m) => { if (m) setAdhkarMode(m); const el = document.getElementById('gpDhkrAr'); const txt = el ? el.textContent : ''; return { mode: adhkarMode, current: txt, arWords: txt.trim() ? txt.trim().split(/\s+/).length : 0 }; },
+      blur: (key, on) => { if (key) { blurSelect(key); if (on !== undefined) blurSetPerson(key, !!on); } const o = key ? galaxyByUser.get(key) : null; const img = o && o.clip ? o.clip.querySelector('img') : null; return { blurred: [...blurredSet], level: blurLevel, selected: blurSelectedKey, orbBlurred: o ? o.el.classList.contains('orb-blurred') : false, imgFilter: img ? getComputedStyle(img).filter : '' }; },
+      jumpCycle: (targetMs) => { const cur = (performance.now() + cycleShift) % 338500; cycleShift += (Number(targetMs) || 0) - cur; return true; },
       maskName: (t) => maskSensitive(t),
       auroraTrigger: (t) => isAuroraTrigger(t),
       auroraKind: (t) => auroraTriggerKind(t),

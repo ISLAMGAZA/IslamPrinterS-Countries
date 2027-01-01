@@ -13,7 +13,7 @@ const path = require('path');
 const { spawn } = require('child_process');
 const tiktok = require('./tiktok');
 
-const ROOT = path.resolve(__dirname, '..'); /* نسخة النشر: الجسر في جذر الحزمة مباشرة */
+const ROOT = path.resolve(__dirname, '..', '..');
 const OVERLAY_DIR = path.join(ROOT, 'overlay');
 const IKE = path.join(ROOT, 'ikemen');
 const MOD = path.join(IKE, 'external', 'mods', 'giftarena');
@@ -44,7 +44,7 @@ const store = {
     diamonds: 0, gifts: 0, combo: 0, comboAt: 0, maxCombo: 0, goal: 1000,
     goalHits: 0, comments: 0, joins: 0, shares: 0, likes: 0, startedAt: Date.now(),
   },
-  settings: { rounds: 1, champion: 'Scorp', roundTime: 75, aiLevel: 7, tiktokUser: process.env.TIKTOK_USER || '' },
+  settings: { rounds: 1, champion: 'Scorp', roundTime: 75, aiLevel: 7, tiktokUser: 'ps4easytool' },
   seq: 0,
   lastRosterKey: '',
   roster: [],
@@ -136,7 +136,7 @@ function saveConfig(patch) {
     readConfig(),
     patch || {}
   );
-  /* نسخة النشر: لا محرك ألعاب — لا كتابة لأي ملفات خارجية */
+  writeJSONAtomic(P.config, cfg);
   return cfg;
 }
 
@@ -754,33 +754,63 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  /* ---- صفحة الذِّكر المستقلة ---- */
+  if (p === '/dhikr') return serveFile(res, path.join(OVERLAY_DIR, 'dhikr.html'));
 
+  /* ---- صفحة ويلكم لايف المستقلة (رولات المتابعين) ---- */
+  if (p === '/welcome') return serveFile(res, path.join(OVERLAY_DIR, 'welcome.html'));
 
+  /* ---- جزيرة الناجي التفاعلية ---- */
+  if (p === '/island') return serveFile(res, path.join(OVERLAY_DIR, 'island.html'));
 
+  /* ---- ذكر ٢ (نسخة مستقلة قيد التعديل) ---- */
+  if (p === '/dhikr2') return serveFile(res, path.join(OVERLAY_DIR, 'dhikr2.html'));
 
+  /* ---- ذِكْر ٣ — مِحْرابُ النُّور (مشروع مستقل: خلفية فيديو قابلة للتبديل + أعلى الثلثين) ---- */
+  if (p === '/dhikr3') return serveFile(res, path.join(OVERLAY_DIR, 'dhikr3.html'));
 
+  /* ---- ذِكْر ٤ (نسخة مستقلة من الذِّكر الأول + صورة البث الحرة الموضع والحجم) ---- */
+  if (p === '/dhikr4') return serveFile(res, path.join(OVERLAY_DIR, 'dhikr4.html'));
 
+  /* ---- ذكر ٥ (نسخة من ذكر ٤ + سطر لغات العالم: صوت يأخذك حيث السلام والطمأنينة والراحة والسكون) ---- */
+  if (p === '/dhikr5') return serveFile(res, path.join(OVERLAY_DIR, 'dhikr5.html'));
 
+  /* ---- طابعة الأذكار (مشهد OBS مستقل) ---- */
+  if (p === '/printer') return serveFile(res, path.join(OVERLAY_DIR, 'printer.html'));
 
+  /* ---- طابعة الأذكار 2: حفر ليزري عصري (لا يغيّر الطابعة الأولى) ---- */
+  if (p === '/printer2') return serveFile(res, path.join(OVERLAY_DIR, 'printer2.html'));
 
+  /* ---- طابعة الأبطال (بلا أذكار — بطاقات أبطال اللعبة) ---- */
+  if (p === '/printer3') return serveFile(res, path.join(OVERLAY_DIR, 'printer3.html'));
 
+  /* ---- أرورا (نسخة جديدة مستقلة من الطابعة الخاصة للعمل والتطوير عليها) ---- */
+  if (p === '/aurora') return serveFile(res, path.join(OVERLAY_DIR, 'aurora.html'));
 
+  /* ---- أرورا ٢ (نسخة ثالثة: بلا إطار للصورة + صورة بلا اسم بحركات دخول + خلفية موجة) ---- */
+  if (p === '/aurora2') return serveFile(res, path.join(OVERLAY_DIR, 'aurora2.html'));
 
+  /* ---- أرورا ٣ (المسرح السينمائي: لوحة عريضة تحت كشّاف ضوئي — أسلوب عرض جديد كليًا) ---- */
+  if (p === '/aurora3') return serveFile(res, path.join(OVERLAY_DIR, 'aurora3.html'));
 
+  /* ---- أرورا ٤ (الشاشة المفتوحة: بلا صندوق — اسم عائم + صورة بحلقة ضوء + شريط حدث صغير + موجة زمنية) ---- */
+  if (p === '/aurora4') return serveFile(res, path.join(OVERLAY_DIR, 'aurora4.html'));
 
   /* ---- طابعة خاصة (نسخة من الطابعة ٢: ٤ ثوانٍ لكل حدث + ملاءمة الخط + أحداث جانبية بلا صناديق) ---- */
   if (p === '/printerS') return serveFile(res, path.join(OVERLAY_DIR, 'printerS.html'));
 
   /* ---- لوحة الدول (نسخة من الطابعة الخاصة: التعليق بالدولة/العلم يسجّل صاحبه والعمود الأيسر لوحة ترتيب بالأعلام) ---- */
   if (p === '/countries') return serveFile(res, path.join(OVERLAY_DIR, 'countries.html'));
-
-  /* ---- Galaxy Pro (المجرة الاحترافية: أذكار + تفاعل + مسابقة دينية + حدث صفاء) ---- */
   if (p === '/galaxypro') return serveFile(res, path.join(OVERLAY_DIR, 'galaxypro.html'));
 
-  /* ---- لوحة التحكم الويب (واجهة الإعداد والتحكم النظيفة) ---- */
+  /* ---- لوحة تحكم الويب (حالة الجسر/تيك توك + ثيمات + معاينة حية) ---- */
   if (p === '/control') return serveFile(res, path.join(OVERLAY_DIR, 'control.html'));
 
+  /* ---- صناديق المصير (لعبة توقعات الجمهور — فكرة مستقلة) ---- */
+  if (p === '/mystery') return serveFile(res, path.join(OVERLAY_DIR, 'mystery.html'));
 
+  /* ---- مسابقة التاريخ الإسلامي (سؤال و3 إجابات) ---- */
+  if (p === '/quiz') return serveFile(res, path.join(OVERLAY_DIR, 'quiz.html'));
 
   /* ---- API ---- */
   if (p === '/api/status') {
@@ -894,14 +924,14 @@ const server = http.createServer(async (req, res) => {
 
   /* ---- routes ---- */
   if (p === '/live' || p === '/live/') {
-    return serveFile(res, path.join(OVERLAY_DIR, 'countries.html'));
+    return serveFile(res, path.join(OVERLAY_DIR, 'index.html'));
   }
   if (p === '/preview') {
     res.writeHead(302, { location: '/live?demo=1' });
     return res.end();
   }
   if (p === '/panel' || p === '/') {
-    return serveFile(res, path.join(OVERLAY_DIR, 'control.html'));
+    return serveFile(res, path.join(OVERLAY_DIR, 'panel.html'));
   }
 
   /* ---- static ---- */
@@ -988,10 +1018,10 @@ server.listen(PORT, () => {
   }
   console.log('');
   console.log('  ╔══════════════════════════════════════════════╗');
-  console.log('  ║   ISLAM PRINTERS — جسر البث                     ║');
+  console.log('  ║   ISLAM ARENA — جسر البث                     ║');
   console.log('  ╚══════════════════════════════════════════════╝');
   console.log('');
-  console.log(`  لوحة التحكم : http://localhost:${PORT}/control`);
+  console.log(`  لوحة التحكم : http://localhost:${PORT}/panel`);
   console.log(`  العارض OBS  : http://localhost:${PORT}/live?obs=1`);
   console.log('');
 });
