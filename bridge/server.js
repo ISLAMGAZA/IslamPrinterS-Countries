@@ -774,6 +774,9 @@ const server = http.createServer(async (req, res) => {
   /* ---- لوحة الدول (نسخة من الطابعة الخاصة: التعليق بالدولة/العلم يسجّل صاحبه والعمود الأيسر لوحة ترتيب بالأعلام) ---- */
   if (p === '/countries') return serveFile(res, path.join(OVERLAY_DIR, 'countries.html'));
 
+  /* ---- Galaxy Pro (المجرة الاحترافية: أذكار + تفاعل + مسابقة دينية + حدث صفاء) ---- */
+  if (p === '/galaxypro') return serveFile(res, path.join(OVERLAY_DIR, 'galaxypro.html'));
+
   /* ---- لوحة التحكم الويب (واجهة الإعداد والتحكم النظيفة) ---- */
   if (p === '/control') return serveFile(res, path.join(OVERLAY_DIR, 'control.html'));
 

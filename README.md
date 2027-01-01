@@ -159,12 +159,14 @@ IslamPrinterS-Countries/
 ├─ mobile/termux/             ← سكربتات أندرويد Termux / Android scripts
 ├─ overlay/
 │  ├─ printerS.html           ← الطابعة الخاصة / Printer S
+│  ├─ galaxypro.html          ← Galaxy Pro (المجرة الاحترافية)
 │  ├─ countries.html          ← لوحة الدول / Countries board
 │  ├─ control.html            ← لوحة التحكم الويب / Web control panel
 │  └─ assets/ (printerS.*, countries.*, control.*, fonts/)
 ├─ apps/
 │  ├─ printerS-app/           ← مصدر IslamPrinterS.exe
-│  └─ countries-app/          ← مصدر IslamCountries.exe
+│  ├─ countries-app/          ← مصدر IslamCountries.exe
+│  └─ galaxypro-app/          ← مصدر IslamGalaxyPro.exe
 └─ images/                    ← صور التوثيق / Documentation screenshots
 ```
 
