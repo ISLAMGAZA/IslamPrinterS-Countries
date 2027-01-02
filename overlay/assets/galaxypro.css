@@ -373,17 +373,75 @@ body{font-family:'PS Arabic','IBM Plex Sans Arabic','P2 Arabic','Segoe UI',Tahom
   --au-vel1:#0f3524;--au-vel2:#082416;--au-vel3:#04160d;--au-velEdge:rgba(134,239,172,.8);
   --th-ring1:rgba(134,239,172,.26);--th-ring3:rgba(244,114,182,.18);
 }
+.scene[data-theme="sakura"]{
+  --th-bg1:#2b1220;--th-bg2:#1a0b16;--th-bg3:#10060e;--th-glow1:rgba(249,168,212,.20);--th-glow2:rgba(255,255,255,.10);
+  --th-blob1:rgba(249,168,212,.5);--th-blob2:rgba(251,207,232,.46);--th-blob3:rgba(255,255,255,.30);
+  --th-grid:rgba(251,207,232,.16);--th-grid2:rgba(249,168,212,.12);
+  --th-acc:#f9a8d4;--th-acc2:#fbcfe8;--th-accSoft:rgba(249,168,212,.46);--th-accSoft2:rgba(251,207,232,.26);--th-accGlow:rgba(249,168,212,.22);--th-accGlow2:rgba(249,168,212,.58);--th-brand:rgba(255,228,242,.9);
+  --th-instr:#fff0f7;
+  --th-card1:#3d1a30;--th-card2:#28101f;--th-card3:#1a0a15;--th-card4:#120610;
+  --th-frame:rgba(251,207,232,.85);--th-frame2:rgba(249,168,212,.5);--th-soft:#ffe4f1;--th-dua:#fbcfe8;
+  --th-dz1:#331628;--th-dz2:#22101b;--th-dz3:#160911;--th-dzframe:rgba(249,168,212,.85);--th-dzpillbg:rgba(249,168,212,.15);--th-dzpillink:#ffe4f1;
+  --th-au1:rgba(249,168,212,.55);--th-au2:rgba(255,255,255,.4);--th-au3:rgba(251,207,232,.45);--th-au4:rgba(190,242,255,.35);
+  --au-vel1:#33182a;--au-vel2:#22101d;--au-vel3:#150812;--au-velEdge:rgba(249,168,212,.8);
+  --th-ring1:rgba(251,207,232,.28);--th-ring3:rgba(255,255,255,.16);
+}
+.scene[data-theme="desert-night"]{
+  --th-bg1:#261505;--th-bg2:#180d03;--th-bg3:#0f0702;--th-glow1:rgba(245,158,11,.20);--th-glow2:rgba(45,212,191,.10);
+  --th-blob1:rgba(245,158,11,.52);--th-blob2:rgba(234,88,12,.44);--th-blob3:rgba(45,212,191,.28);
+  --th-grid:rgba(252,211,77,.16);--th-grid2:rgba(251,146,60,.12);
+  --th-acc:#f59e0b;--th-acc2:#fcd34d;--th-accSoft:rgba(245,158,11,.46);--th-accSoft2:rgba(252,211,77,.26);--th-accGlow:rgba(245,158,11,.22);--th-accGlow2:rgba(245,158,11,.58);--th-brand:rgba(254,243,199,.9);
+  --th-instr:#fef3c7;
+  --th-card1:#3a2410;--th-card2:#261806;--th-card3:#1a1005;--th-card4:#120a03;
+  --th-frame:rgba(252,211,77,.85);--th-frame2:rgba(251,146,60,.5);--th-soft:#fde68a;--th-dua:#fcd34d;
+  --th-dz1:#33200d;--th-dz2:#221506;--th-dz3:#150d04;--th-dzframe:rgba(245,158,11,.85);--th-dzpillbg:rgba(245,158,11,.15);--th-dzpillink:#fef3c7;
+  --th-au1:rgba(245,158,11,.55);--th-au2:rgba(45,212,191,.4);--th-au3:rgba(234,88,12,.45);--th-au4:rgba(252,211,77,.4);
+  --au-vel1:#3a2008;--au-vel2:#261505;--au-vel3:#180d03;--au-velEdge:rgba(245,158,11,.85);
+  --th-ring1:rgba(252,211,77,.28);--th-ring3:rgba(45,212,191,.18);
+}
+.scene[data-theme="ocean"]{
+  --th-bg1:#04222e;--th-bg2:#031620;--th-bg3:#010d14;--th-glow1:rgba(34,211,238,.18);--th-glow2:rgba(45,212,191,.12);
+  --th-blob1:rgba(34,211,238,.5);--th-blob2:rgba(45,212,191,.46);--th-blob3:rgba(165,243,252,.32);
+  --th-grid:rgba(103,232,249,.16);--th-grid2:rgba(94,234,212,.12);
+  --th-acc:#22d3ee;--th-acc2:#a5f3fc;--th-accSoft:rgba(34,211,238,.44);--th-accSoft2:rgba(165,243,252,.26);--th-accGlow:rgba(34,211,238,.2);--th-accGlow2:rgba(34,211,238,.58);--th-brand:rgba(207,250,254,.9);
+  --th-instr:#ecfeff;
+  --th-card1:#0b3547;--th-card2:#072635;--th-card3:#041a26;--th-card4:#02121b;
+  --th-frame:rgba(165,243,252,.85);--th-frame2:rgba(94,234,212,.5);--th-soft:#cffafe;--th-dua:#a5f3fc;
+  --th-dz1:#0a2e3e;--th-dz2:#06202c;--th-dz3:#04141d;--th-dzframe:rgba(34,211,238,.85);--th-dzpillbg:rgba(34,211,238,.14);--th-dzpillink:#cffafe;
+  --th-au1:rgba(34,211,238,.55);--th-au2:rgba(45,212,191,.45);--th-au3:rgba(56,189,248,.45);--th-au4:rgba(165,243,252,.4);
+  --au-vel1:#073043;--au-vel2:#041f2d;--au-vel3:#02141d;--au-velEdge:rgba(34,211,238,.85);
+  --th-ring1:rgba(165,243,252,.28);--th-ring3:rgba(94,234,212,.18);
+}
+.scene[data-theme="pearl"]{
+  --th-bg1:#1d1d27;--th-bg2:#13131d;--th-bg3:#0b0b12;--th-glow1:rgba(251,207,232,.16);--th-glow2:rgba(224,242,254,.12);
+  --th-blob1:rgba(251,207,232,.48);--th-blob2:rgba(224,242,254,.44);--th-blob3:rgba(255,228,230,.34);
+  --th-grid:rgba(245,245,244,.15);--th-grid2:rgba(251,207,232,.12);
+  --th-acc:#e7e5e4;--th-acc2:#fda4af;--th-accSoft:rgba(231,229,228,.44);--th-accSoft2:rgba(253,164,175,.26);--th-accGlow:rgba(231,229,228,.2);--th-accGlow2:rgba(253,164,175,.55);--th-brand:rgba(255,228,230,.9);
+  --th-instr:#fff7ed;
+  --th-card1:#2c2c38;--th-card2:#1d1d28;--th-card3:#14141e;--th-card4:#0e0e16;
+  --th-frame:rgba(255,228,230,.85);--th-frame2:rgba(253,164,175,.5);--th-soft:#ffe4e6;--th-dua:#fda4af;
+  --th-dz1:#262430;--th-dz2:#1a1a24;--th-dz3:#111118;--th-dzframe:rgba(231,229,228,.85);--th-dzpillbg:rgba(231,229,228,.14);--th-dzpillink:#fff7ed;
+  --th-au1:rgba(251,207,232,.5);--th-au2:rgba(224,242,254,.42);--th-au3:rgba(253,164,175,.42);--th-au4:rgba(255,255,255,.38);
+  --au-vel1:#232330;--au-vel2:#171722;--au-vel3:#0f0f17;--au-velEdge:rgba(253,164,175,.8);
+  --th-ring1:rgba(255,228,230,.28);--th-ring3:rgba(224,242,254,.18);
+}
 /* زخرفة هندسية إسلامية: شبكة معينات ونقاط + ميدالية نجمة ثمانية خلف نواة المجرة (تشتد تحت الثيمات الخاصة) */
-.geo-decor{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.15;
-  background-image:
-    repeating-linear-gradient(45deg,color-mix(in srgb,var(--th-acc) 60%,transparent) 0 1.5px,transparent 1.5px 46px),
-    repeating-linear-gradient(-45deg,color-mix(in srgb,var(--th-acc) 60%,transparent) 0 1.5px,transparent 1.5px 46px),
-    radial-gradient(circle,color-mix(in srgb,var(--th-acc2) 80%,transparent) 2px,transparent 3px);
-  background-size:auto,auto,92px 92px;background-position:0 0,0 0,23px 23px}
+/* زخرفة عشوائية متغيرة (كسر بصمة التشابه): النمط والكثافة والشفافية والزاوية كلها عشوائية كل تبديل */
+.geo-decor{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.15;transition:opacity 1.2s ease}
+.geo-decor.pat-diamond{background-image:repeating-linear-gradient(45deg,color-mix(in srgb,var(--th-acc) 60%,transparent) 0 1.5px,transparent 1.5px 46px),repeating-linear-gradient(-45deg,color-mix(in srgb,var(--th-acc) 60%,transparent) 0 1.5px,transparent 1.5px 46px),radial-gradient(circle,color-mix(in srgb,var(--th-acc2) 80%,transparent) 2px,transparent 3px);background-size:auto,auto,92px 92px;background-position:0 0,0 0,23px 23px}
+.geo-decor.pat-dots{background-image:radial-gradient(circle,color-mix(in srgb,var(--th-acc2) 70%,transparent) 2.5px,transparent 3.5px);background-size:58px 58px;background-position:0 0}
+.geo-decor.pat-waves{background-image:radial-gradient(60px 26px at 50% 50%,transparent 62%,color-mix(in srgb,var(--th-acc) 55%,transparent) 63% 72%,transparent 74%);background-size:120px 52px}
+.geo-decor.pat-tiles{background-image:linear-gradient(color-mix(in srgb,var(--th-acc) 45%,transparent) 1.5px,transparent 1.5px),linear-gradient(90deg,color-mix(in srgb,var(--th-acc) 45%,transparent) 1.5px,transparent 1.5px);background-size:64px 64px}
+.geo-decor.pat-none{background:none}
 .geo-decor::before,.geo-decor::after{content:'';position:absolute;left:50%;top:47.9%;border:2px solid color-mix(in srgb,var(--th-acc2) 45%,transparent);border-radius:28px}
 .geo-decor::before{width:660px;height:660px;transform:translate(-50%,-50%) rotate(45deg)}
 .geo-decor::after{width:660px;height:660px;transform:translate(-50%,-50%);border-color:color-mix(in srgb,var(--th-acc) 35%,transparent)}
-.scene[data-theme="crimson"] .geo-decor,.scene[data-theme="royal"] .geo-decor,.scene[data-theme="garden"] .geo-decor{opacity:.3}
+.geo-decor.no-medal::before,.geo-decor.no-medal::after{display:none}
+.scene[data-theme="crimson"] .geo-decor.pat-diamond,.scene[data-theme="royal"] .geo-decor.pat-diamond,.scene[data-theme="garden"] .geo-decor.pat-diamond,.scene[data-theme="sakura"] .geo-decor.pat-diamond,.scene[data-theme="desert-night"] .geo-decor.pat-diamond,.scene[data-theme="ocean"] .geo-decor.pat-diamond,.scene[data-theme="pearl"] .geo-decor.pat-diamond{opacity:.3}
+/* مشهد طبيعي خافت عند غياب الزخرفة: غبار نجوم صاعد (بديل عشوائي يكسر ثبات الخلفية) */
+.geo-dust{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.geo-dust i{position:absolute;bottom:-3%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--th-acc2) 90%,transparent),transparent 70%);animation:geoDustRise linear infinite;opacity:0}
+@keyframes geoDustRise{0%{transform:translateY(0);opacity:0}12%{opacity:.8}85%{opacity:.5}100%{transform:translateY(-108vh);opacity:0}}
 /* عائمات الثيمات الخاصة: ورود/قلوب/نجوم صاعدة ببطء سينمائي */
 .theme-float{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .theme-float span{position:absolute;top:105%;color:var(--th-acc2);text-shadow:0 0 14px color-mix(in srgb,var(--th-acc) 70%,transparent);animation:themeFloatRise linear infinite;will-change:transform}
@@ -953,6 +1011,22 @@ body{font-family:'PS Arabic','IBM Plex Sans Arabic','P2 Arabic','Segoe UI',Tahom
 .country-galaxy.blackhole-on .galaxy-core{background:radial-gradient(circle,#000 0 30%,rgba(24,10,4,.97) 40%,color-mix(in srgb,var(--th-acc) 55%,transparent) 55%,transparent 72%);box-shadow:0 0 64px color-mix(in srgb,var(--th-acc) 55%,transparent)}
 .country-galaxy.blackhole-on .galaxy-core::after{content:'';position:absolute;inset:-48%;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,transparent 0 16%,color-mix(in srgb,var(--th-acc2) 80%,transparent) 30%,transparent 44%,rgba(255,176,58,.65) 58%,transparent 72%);animation:bhSpin 2.6s linear infinite;filter:blur(1px)}
 @keyframes bhSpin{to{transform:rotate(360deg)}}
+/* ثقب دوّار بالثلث الأسفل: بوابة ولادة الداخلين الجدد (يخرجون منه حلزونيًا لنقاط انتظارهم) */
+.portal-hole{position:absolute;left:50%;top:1600px;width:200px;height:200px;transform:translate(-50%,-50%);z-index:1;pointer-events:none}
+.portal-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 14%,color-mix(in srgb,var(--th-acc2) 80%,transparent) 28%,transparent 42%,color-mix(in srgb,var(--th-acc) 70%,transparent) 55%,transparent 70%,rgba(255,176,58,.5) 84%,transparent 96%);animation:bhSpin 7s linear infinite;filter:blur(.6px);opacity:.85}
+.portal-core{position:absolute;inset:26%;border-radius:50%;background:radial-gradient(circle,#000 0 55%,rgba(10,6,4,.96) 72%,color-mix(in srgb,var(--th-acc) 45%,transparent) 88%,transparent 100%);box-shadow:0 0 34px color-mix(in srgb,var(--th-acc) 45%,transparent);animation:portalPulse 3.4s ease-in-out infinite alternate}
+@keyframes portalPulse{from{transform:scale(.96)}to{transform:scale(1.05)}}
+/* السبحة الذكية: عمود خرز يميني (٣٣) يمتلئ ذهبيًا بعدّ المشاهدين، واحتفال توهج عند الاكتمال */
+.tasbih{position:absolute;right:30px;top:596px;width:52px;z-index:2;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.tasbih-beads{position:relative;display:flex;flex-direction:column;align-items:center;gap:3.5px;padding:6px 0}
+.tasbih-beads::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,color-mix(in srgb,var(--th-acc2) 70%,transparent),color-mix(in srgb,var(--th-acc) 55%,transparent));border-radius:2px}
+.tasbih-bead{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),rgba(90,80,95,.55));border:1px solid rgba(255,255,255,.25);transition:background .4s ease,box-shadow .4s ease,transform .4s ease;position:relative;z-index:1}
+.tasbih-bead.done{background:radial-gradient(circle at 35% 30%,#fff3c4,#e8b93e 55%,#a87c14);border-color:rgba(255,243,196,.9);box-shadow:0 0 10px color-mix(in srgb,var(--th-acc2) 65%,transparent)}
+.tasbih-bead.current{background:radial-gradient(circle at 35% 30%,#ffffff,#ffe9a8 60%,#e8b93e);border-color:#fff3c4;animation:tasbihPulse .9s ease-in-out infinite}
+@keyframes tasbihPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+.tasbih-medal{margin-top:8px;width:46px;height:46px;border-radius:50%;border:2px solid color-mix(in srgb,var(--th-acc2) 80%,#ffd76a);background:rgba(18,8,20,.82);color:#fff3c4;display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 0 16px color-mix(in srgb,var(--th-acc) 45%,transparent)}
+.scene.tasbih-complete .galaxy-core{box-shadow:0 0 90px 16px color-mix(in srgb,var(--th-acc2) 60%,transparent)}
+.scene.tasbih-complete .tasbih{filter:drop-shadow(0 0 16px rgba(255,215,106,.8))}
 .galaxy-core-text{font-family:'Amiri','Traditional Arabic',serif;font-size:58px;line-height:1.25;color:var(--th-soft);text-shadow:0 0 18px color-mix(in srgb,var(--th-acc) 65%,transparent),0 2px 10px rgba(0,0,0,.85);transform:translateY(3px)}
 /* الصلاة على النبي ﷺ فقط تتناوب بهدوء في قلب المجرة (6 ثوانٍ لكل عبارة) بلونين مميزين من الثيم */
 .galaxy-core .core-phrase{grid-area:1/1;place-self:center;max-width:172px;text-align:center;white-space:normal;opacity:0;animation:corePhraseCycle 12s ease-in-out infinite}
@@ -1172,6 +1246,8 @@ body{font-family:'PS Arabic','IBM Plex Sans Arabic','P2 Arabic','Segoe UI',Tahom
 .country-bub.rank-1 .person-av{animation:leaderFlagPulse 1.6s ease-in-out infinite;border-color:#ffd76a}
 .galaxy-orb-name{display:none!important;position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);font-size:19px;font-weight:900;line-height:1.2;color:#ffd76a;text-shadow:0 2px 8px rgba(0,0,0,.95),0 0 12px rgba(255,200,60,.6);white-space:nowrap}
 /* شارة صدارة التوب 3: تيجان فقط بلا أرقام (ذهبي/فضي/برونزي وبأحجام متدرجة) */
+/* التيجان مخفية من المشهد نهائيًا بعد حظر الهدايا (يبقى تمييز التوب 3 بإطار الصورة واسمها فوقها فقط) */
+.galaxy-rank{display:none!important}
 .galaxy-rank{position:absolute;top:-18px;right:-14px;width:48px;height:48px;border-radius:50%;display:none;flex-direction:column;align-items:center;justify-content:center;line-height:1;z-index:6;border:2px solid rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,0,0,.55)}
 .galaxy-rank.show{display:flex}
 .galaxy-rank i{font-style:normal;font-size:26px;line-height:1}

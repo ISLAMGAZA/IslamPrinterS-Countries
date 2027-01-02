@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galaxy Pro — لوحة التحكم | Web Control Panel</title>
+<link rel="stylesheet" href="assets/control.css?v=2">
+</head>
+<body>
+<header class="top">
+  <div class="logo">🌌</div>
+  <div>
+    <h1>Galaxy Pro — لوحة التحكم</h1>
+    <p>Web Control Panel · تُزامن فورًا مع الطبقة في المعاينة ومصدر TikTok Studio</p>
+  </div>
+  <div class="bridge-pill" id="bridgePill">● الجسر: <b id="bridgeState">جارٍ الاتصال…</b></div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>📡 حالة البث | Stream status</h2>
+    <div class="status-grid">
+      <div class="stat"><span>اتصال تيك توك</span><b id="ttState">—</b></div>
+      <div class="stat"><span>المستخدم</span><b id="ttUserStat">—</b></div>
+      <div class="stat"><span>المشاهدون</span><b id="ttViewers">—</b></div>
+      <div class="stat"><span>تعليقات</span><b id="stComments">0</b></div>
+      <div class="stat"><span>إعجاب</span><b id="stLikes">0</b></div>
+      <div class="stat"><span>هدايا</span><b id="stGifts">0</b></div>
+      <div class="stat"><span>مشاركات</span><b id="stShares">0</b></div>
+      <div class="stat"><span>دخول</span><b id="stJoins">0</b></div>
+    </div>
+    <p class="err" id="ttError"></p>
+    <div class="row">
+      <input id="ttUserInput" type="text" placeholder="@اسم مستخدم تيك توك" autocomplete="off">
+      <button id="ttConnectBtn" class="btn primary">اتصال</button>
+      <button id="ttDisconnectBtn" class="btn">قطع الاتصال</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎨 ثيم المجرة | Galaxy theme</h2>
+    <div class="row">
+      <select id="themeSel"></select>
+      <label class="check"><input type="checkbox" id="themeAutoChk"> تبديل تلقائي</label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🕌 الأذكار العلوية | Top adhkar</h2>
+    <div class="row">
+      <select id="adhkarSel">
+        <option value="general">عام</option>
+        <option value="morning">صباحًا</option>
+        <option value="evening">مساءً</option>
+        <option value="auto">تلقائي (حسب الوقت)</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🌫 بلور الصور المخلة | Image blur</h2>
+    <div class="row">
+      <label class="slider-label">شدة البلور <b id="blurVal">70%</b>
+        <input type="range" id="blurRange" min="0" max="100" value="70">
+      </label>
+    </div>
+    <div class="row">
+      <input id="blurNameInput" type="text" placeholder="اسم الشخص (كما يظهر في البث)" autocomplete="off">
+      <button id="blurAddBtn" class="btn primary">🌫 بلور هذا الاسم</button>
+    </div>
+    <div class="chips" id="blurChips"></div>
+    <p class="hint">القائمة دائمة ومحفوظة بالجسر — تصل لكل الطبقات، وإزالة الاسم ترجع صورته فورًا.</p>
+  </section>
+
+  <section class="card">
+    <h2>📿 السبحة الذكية | Smart tasbih</h2>
+    <div class="row">
+      <label class="check"><input type="checkbox" id="tasbihOnChk" checked> إظهار السبحة بالطبقة</label>
+      <select id="tasbihTargetSel">
+        <option value="33">دورة 33 (خرزة بخرزة)</option>
+        <option value="99">دورة 99 (٣ خرزات بالعدّ)</option>
+      </select>
+      <button class="btn" id="tasbihResetBtn">🧹 تصفير العدّاد</button>
+    </div>
+    <p class="hint">تتحرك بعدّ المشاهدين: كل من يكتب ذكر اللحظة بالتعليق (مرة بالدورة)، وكل دخول جديد، وكل ١٠٠ إعجاب. تُحفظ محليًا بالطبقة وتستكمل الجلسات.</p>
+  </section>
+
+  <section class="card">
+    <h2>🧪 اختبار المجرة | Galaxy test</h2>
+    <p class="hint" style="margin-top:0">حقن أحداث تجريبية في الطبقة عبر الجسر (محلي فقط — لا تصل لتيك توك). <b>للتجربة فقط، لا تستخدمها أثناء البث المباشر إلا بقصد.</b></p>
+    <div class="row">
+      <input id="testUserInput" type="text" placeholder="اسم المتفرج التجريبي" value="متفرج تجريبي" autocomplete="off">
+      <input id="testTextInput" type="text" placeholder="نص التعليق التجريبي" value="سبحان الله" autocomplete="off">
+      <button class="btn" data-test="join">🚪 دخول</button>
+      <button class="btn" data-test="comment">💬 تعليق</button>
+      <button class="btn" data-test="like15">❤️ إعجاب ×15</button>
+      <button class="btn" data-test="like100">❤️ إعجاب ×100</button>
+    </div>
+    <div class="row">
+      <button class="btn" data-test="giftRose">🌹 هدية وردة</button>
+      <button class="btn" data-test="giftLion">🦁 هدية أسد</button>
+      <button class="btn" data-test="follow">➕ متابعة</button>
+      <button class="btn" data-test="share">🔁 مشاركة</button>
+      <button class="btn primary" id="testSeqBtn">▶ اختبار شامل</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="resetStatsBtn">🧹 تصفير إحصائيات الجسر</button>
+      <button class="btn" id="resetBoardBtn">🧹 تصفير لوحة المجرة (الأسماء والنقاط)</button>
+      <button class="btn" id="testBoardBtn">🧪 اختبار الدول بالطبقة</button>
+    </div>
+    <p class="hint" id="testMsg"></p>
+  </section>
+
+  <section class="card">
+    <h2>🔗 الروابط | Links</h2>
+    <div class="row wrap">
+      <a class="btn" href="/galaxypro" target="_blank" rel="noopener">فتح المعاينة</a>
+      <button id="copyCleanBtn" class="btn primary">نسخ رابط الالتقاط النظيف (TikTok Studio / OBS)</button>
+    </div>
+    <p class="hint dir-ltr" id="cleanUrl"></p>
+    <div class="row">
+      <button id="saveAllBtn" class="btn save">💾 حفظ كل الإعدادات وتزامنها</button>
+      <span id="saveMsg" class="save-msg"></span>
+    </div>
+  </section>
+</main>
+
+<script src="assets/control.js?v=2"></script>
+</body>
+</html>

@@ -44,7 +44,7 @@ const store = {
     diamonds: 0, gifts: 0, combo: 0, comboAt: 0, maxCombo: 0, goal: 1000,
     goalHits: 0, comments: 0, joins: 0, shares: 0, likes: 0, startedAt: Date.now(),
   },
-  settings: { rounds: 1, champion: 'Scorp', roundTime: 75, aiLevel: 7, tiktokUser: 'ps4easytool' },
+  settings: { rounds: 1, champion: 'Scorp', roundTime: 75, aiLevel: 7, tiktokUser: 'ps4easytool', galaxyTheme: '', galaxyThemeAuto: false, adhkarMode: '', blurLevel: 70, blurNames: [], galaxyRev: 0, tasbihOn: true, tasbihTarget: 33, tasbihResetRev: 0 },
   seq: 0,
   lastRosterKey: '',
   roster: [],
@@ -73,6 +73,20 @@ function saveUser(user) {
 
 const savedUser = loadSavedUser();
 if (savedUser) store.settings.tiktokUser = savedUser;
+
+/* إعدادات Galaxy Pro المحفوظة (ثيم/أذكار/بلور) تُحمَّل من config عند الإقلاع وتُبث للطبقات عبر SSE */
+try {
+  const gc = readConfig();
+  if (gc && typeof gc.galaxyTheme === 'string') store.settings.galaxyTheme = gc.galaxyTheme.slice(0, 24);
+  if (gc && 'galaxyThemeAuto' in gc) store.settings.galaxyThemeAuto = !!gc.galaxyThemeAuto;
+  if (gc && ['general', 'morning', 'evening', 'auto'].includes(gc.adhkarMode)) store.settings.adhkarMode = gc.adhkarMode;
+  if (gc && isFinite(Number(gc.blurLevel))) store.settings.blurLevel = Math.max(0, Math.min(100, Math.round(Number(gc.blurLevel))));
+  if (gc && Array.isArray(gc.blurNames)) store.settings.blurNames = gc.blurNames.slice(0, 100).map((x) => String(x).slice(0, 60));
+  if (gc && isFinite(Number(gc.galaxyRev))) store.settings.galaxyRev = Number(gc.galaxyRev);
+  if (gc && 'tasbihOn' in gc) store.settings.tasbihOn = !!gc.tasbihOn;
+  if (gc && [33, 99].includes(Number(gc.tasbihTarget))) store.settings.tasbihTarget = Number(gc.tasbihTarget);
+  if (gc && isFinite(Number(gc.tasbihResetRev))) store.settings.tasbihResetRev = Number(gc.tasbihResetRev);
+} catch (e) { /* ignore */ }
 
 let engineChild = null;
 
@@ -845,12 +859,30 @@ const server = http.createServer(async (req, res) => {
     return json(res, 200, { ok: true, engine: eng });
   }
 
+  if (p === '/api/settings' && req.method === 'GET') {
+    return json(res, 200, { ok: true, settings: store.settings });
+  }
+
   if (p === '/api/settings' && req.method === 'POST') {
     const body = await bodyOf(req);
     if (body.champion !== undefined) store.settings.champion = String(body.champion);
     if (body.rounds !== undefined) store.settings.rounds = Math.max(1, Math.min(2, Number(body.rounds) || 1));
     if (body.aiLevel !== undefined) store.settings.aiLevel = Math.max(1, Math.min(8, Number(body.aiLevel) || 7));
     saveConfig({ p1: store.settings.champion, roundsToWin: store.settings.rounds, aiLevel: store.settings.aiLevel });
+    /* إعدادات Galaxy Pro (لوحة الويب): تُحفظ وتُبث فورًا لكل الطبقات المتصلة */
+    let galaxyTouched = false;
+    if (typeof body.galaxyTheme === 'string' && /^[a-z][a-z-]{1,23}$/.test(body.galaxyTheme)) { store.settings.galaxyTheme = body.galaxyTheme; galaxyTouched = true; }
+    if (body.galaxyThemeAuto !== undefined) { store.settings.galaxyThemeAuto = !!body.galaxyThemeAuto; galaxyTouched = true; }
+    if (['general', 'morning', 'evening', 'auto'].includes(body.adhkarMode)) { store.settings.adhkarMode = body.adhkarMode; galaxyTouched = true; }
+    if (body.blurLevel !== undefined && isFinite(Number(body.blurLevel))) { store.settings.blurLevel = Math.max(0, Math.min(100, Math.round(Number(body.blurLevel)))); galaxyTouched = true; }
+    if (Array.isArray(body.blurNames)) { store.settings.blurNames = body.blurNames.slice(0, 100).map((x) => String(x).trim().slice(0, 60)).filter(Boolean); galaxyTouched = true; }
+    if (body.tasbihOn !== undefined) { store.settings.tasbihOn = !!body.tasbihOn; galaxyTouched = true; }
+    if ([33, 99].includes(Number(body.tasbihTarget))) { store.settings.tasbihTarget = Number(body.tasbihTarget); galaxyTouched = true; }
+    if (isFinite(Number(body.tasbihResetRev)) && Number(body.tasbihResetRev) > 0) { store.settings.tasbihResetRev = Number(body.tasbihResetRev); galaxyTouched = true; }
+    if (galaxyTouched) {
+      store.settings.galaxyRev = Date.now();
+      saveConfig({ galaxyTheme: store.settings.galaxyTheme, galaxyThemeAuto: store.settings.galaxyThemeAuto, adhkarMode: store.settings.adhkarMode, blurLevel: store.settings.blurLevel, blurNames: store.settings.blurNames, galaxyRev: store.settings.galaxyRev, tasbihOn: store.settings.tasbihOn, tasbihTarget: store.settings.tasbihTarget, tasbihResetRev: store.settings.tasbihResetRev });
+    }
     emit('settings', store.settings);
     return json(res, 200, { ok: true, settings: store.settings });
   }
